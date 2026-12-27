@@ -1,0 +1,94 @@
+{
+  "id": "esp32s3-axs15231b-480x320",
+  "name": "ESP32-S3 N16R8 module with a 3.5 inch AXS15231B color LCD 480x320",
+  "status": "documented",
+  "note": "Example board: an RGB panel on a QSPI bus (the Colors row of the system menu appears), the panel reset on an I2C output expander (TCA9554). The pins follow a common ESP32-S3 touch-LCD board; change them to your wiring.",
+  "chip": "esp32s3",
+  "limits": {
+    "heap_kb": 2624,
+    "pool_kb": 768,
+    "file_max_kb": 448,
+    "body_kb": 1216,
+    "store_kb": 7168,
+    "save_kb": 64,
+    "wasm": true,
+    "modem": true
+  },
+  "hardware": {
+    "flash_mb": 16,
+    "psram": {
+      "mode": "octal",
+      "mhz": 80,
+      "mb": 8
+    },
+    "panels": [
+      {
+        "variant": "esp32s3-axs15231b-480x320",
+        "name": "ESP32-S3 + AXS15231B 480x320",
+        "panel": "axs15231b-35",
+        "bus": {
+          "host": 1,
+          "sclk": 5,
+          "cs": 12,
+          "d0": 1,
+          "d1": 2,
+          "d2": 3,
+          "d3": 4,
+          "bl": 6,
+          "reset": "EXIO1",
+          "hz": 40000000,
+          "rotate": 1
+        }
+      }
+    ],
+    "i2c": {
+      "sda": 8,
+      "scl": 7,
+      "hz": 400000
+    },
+    "expander": {
+      "chip": "tca9554",
+      "addr": 32,
+      "pins": {}
+    },
+    "buttons": {
+      "active": "low",
+      "pull": "internal",
+      "map": {
+        "up": 21,
+        "down": 38,
+        "left": 39,
+        "right": 40,
+        "a": 41,
+        "b": 42,
+        "x": 17,
+        "y": 18,
+        "start": 47,
+        "select": 46,
+        "menu": 48
+      }
+    },
+    "reserved": {
+      "19": "USB D-",
+      "20": "USB D+",
+      "43": "UART0 TX",
+      "44": "UART0 RX",
+      "35": "octal PSRAM",
+      "36": "octal PSRAM",
+      "37": "octal PSRAM",
+      "0": "strapping (BOOT)",
+      "45": "strapping",
+      "9": "SD card",
+      "10": "SD card",
+      "11": "SD card"
+    },
+    "allow_strapping": {
+      "46": "button to GND: low is the default of IO46",
+      "3": "QSPI data line 2 of the display (the Waveshare board wires it so): GPIO3 only picks the JTAG signal source at reset when its eFuse is not burned, the panel does not drive it then"
+    },
+    "sdkconfig": [
+      "CONFIG_FREERTOS_HZ=1000",
+      "CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y"
+    ]
+  }
+}

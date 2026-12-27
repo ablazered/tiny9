@@ -1,0 +1,8 @@
+# Carts for the read-only "carts" partition. Order matters: if the partition is too small, full.sh puts the last carts in the deletable "user" volume.
+launcher
+instruments
+chip8
+zxspectrum
+gameboy
+nes
+ngp

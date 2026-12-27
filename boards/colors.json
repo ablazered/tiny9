@@ -1,0 +1,263 @@
+{
+ "board_default": {
+  "en": "Board",
+  "ru": "Как на плате",
+  "uk": "Плата",
+  "zh": "主板",
+  "es": "Placa",
+  "pt": "Placa",
+  "de": "Platine",
+  "fr": "Carte",
+  "ja": "基板"
+ },
+ "note": "The colors of the Colors row of the system menu (boards whose panel is RGB). Ink is always the darker color and paper the lighter one; boards/tools/board_colors.py checks every pair (ink darker, WCAG contrast ratio >= 4). grade A: the values come from an emulator's or a vendor's own table for that device; B: a community palette, a calculation from a datasheet or a replica. Names: the nine menu languages, in the order of TC_LANG_* (core/tc.h).",
+ "presets": [
+  {
+   "id": "mac",
+   "device": "Apple Macintosh (1984), 1-bit screen",
+   "ink": "0x000000",
+   "paper": "0xffffff",
+   "grade": "A",
+   "source": "The two values of a 1-bit pixel: black 0, white 1 (the screen of the original Macintosh and every 1-bit bitmap).",
+   "name": {
+    "en": "Macintosh",
+    "ru": "Macintosh",
+    "uk": "Macintosh",
+    "zh": "Macintosh",
+    "es": "Macintosh",
+    "pt": "Macintosh",
+    "de": "Macintosh",
+    "fr": "Macintosh",
+    "ja": "Macintosh"
+   }
+  },
+  {
+   "id": "paper",
+   "device": "printed page (no device)",
+   "ink": "0x1a1a1a",
+   "paper": "0xfaebd7",
+   "grade": "B",
+   "source": "Design choice, not a measurement: the paper is the CSS color name antiquewhite (W3C CSS Color Module Level 3, #FAEBD7), the ink a near-black.",
+   "name": {
+    "en": "Paper",
+    "ru": "Бумага",
+    "uk": "Папір",
+    "zh": "纸",
+    "es": "Papel",
+    "pt": "Papel",
+    "de": "Papier",
+    "fr": "Papier",
+    "ja": "紙"
+   }
+  },
+  {
+   "id": "dmg",
+   "device": "Nintendo Game Boy (DMG-01)",
+   "ink": "0x081820",
+   "paper": "0xe0f8d0",
+   "grade": "A",
+   "source": "Darkest and lightest shade of the default color scheme of the bgb emulator (bgb.bircd.org), as listed by Lospec palette 'Nintendo Gameboy (bgb)' (lospec.com/palette-list/nintendo-gameboy-bgb).",
+   "name": {
+    "en": "Game Boy",
+    "ru": "Game Boy",
+    "uk": "Game Boy",
+    "zh": "Game Boy",
+    "es": "Game Boy",
+    "pt": "Game Boy",
+    "de": "Game Boy",
+    "fr": "Game Boy",
+    "ja": "Game Boy"
+   }
+  },
+  {
+   "id": "pocket",
+   "device": "Nintendo Game Boy Pocket (MGB-001)",
+   "ink": "0x2a3325",
+   "paper": "0xa7b19a",
+   "grade": "A",
+   "source": "Palette 'gb_pocket' of Beetle WonderSwan (libretro/beetle-wswan-libretro, libretro.c ws_mono_palettes: start 0x2A3325, end 0xA7B19A), the same shades as Gambatte's 'GB - Pocket'.",
+   "name": {
+    "en": "GB Pocket",
+    "ru": "GB Pocket",
+    "uk": "GB Pocket",
+    "zh": "GB Pocket",
+    "es": "GB Pocket",
+    "pt": "GB Pocket",
+    "de": "GB Pocket",
+    "fr": "GB Pocket",
+    "ja": "GB Pocket"
+   }
+  },
+  {
+   "id": "wsc",
+   "device": "Bandai WonderSwan Color (mono games)",
+   "ink": "0x1b201e",
+   "paper": "0xd7d49d",
+   "grade": "B",
+   "source": "Palette 'wondeswan_color' of Beetle WonderSwan (libretro.c ws_mono_palettes: start 0x1B201E, end 0xD7D49D): an emulator author's choice, not a measurement.",
+   "name": {
+    "en": "WS Color",
+    "ru": "WS Color",
+    "uk": "WS Color",
+    "zh": "WS Color",
+    "es": "WS Color",
+    "pt": "WS Color",
+    "de": "WS Color",
+    "fr": "WS Color",
+    "ja": "WS Color"
+   }
+  },
+  {
+   "id": "swan",
+   "device": "Bandai SwanCrystal (WonderSwan, TFT)",
+   "ink": "0x151108",
+   "paper": "0xfffcca",
+   "grade": "B",
+   "source": "Palette 'swancrystal' of Beetle WonderSwan (libretro.c ws_mono_palettes: start 0x151108, end 0xFFFCCA): an emulator author's choice, not a measurement.",
+   "name": {
+    "en": "SwanCrystal",
+    "ru": "SwanCrystal",
+    "uk": "SwanCrystal",
+    "zh": "SwanCrystal",
+    "es": "SwanCrystal",
+    "pt": "SwanCrystal",
+    "de": "SwanCrystal",
+    "fr": "SwanCrystal",
+    "ja": "SwanCrystal"
+   }
+  },
+  {
+   "id": "playdate",
+   "device": "Playdate (memory LCD 400x240)",
+   "ink": "0x322f28",
+   "paper": "0xb1aea7",
+   "grade": "A",
+   "source": "The gray pair the Playdate Simulator shows with 'Simulate Device Appearance': RGB 50,47,40 and 177,174,167 (Playdate Developer Forum, 'Custom colors when simulating device appearance', 2024-06; the same #312f28 / #b1aea7 on play.date). SDK 3.0.0 (2025-10) says the simulated colors were updated: the new values were not checked.",
+   "name": {
+    "en": "Playdate",
+    "ru": "Playdate",
+    "uk": "Playdate",
+    "zh": "Playdate",
+    "es": "Playdate",
+    "pt": "Playdate",
+    "de": "Playdate",
+    "fr": "Playdate",
+    "ja": "Playdate"
+   }
+  },
+  {
+   "id": "nokia",
+   "device": "Nokia 3310 (green backlit LCD)",
+   "ink": "0x43523d",
+   "paper": "0xc7f0d8",
+   "grade": "B",
+   "source": "Lospec palette 'Nokia 3310' (lospec.com/palette-list/nokia-3310): #43523d pixel, #c7f0d8 background; a community palette of the screen, not a measurement.",
+   "name": {
+    "en": "Nokia 3310",
+    "ru": "Nokia 3310",
+    "uk": "Nokia 3310",
+    "zh": "Nokia 3310",
+    "es": "Nokia 3310",
+    "pt": "Nokia 3310",
+    "de": "Nokia 3310",
+    "fr": "Nokia 3310",
+    "ja": "Nokia 3310"
+   }
+  },
+  {
+   "id": "ti83",
+   "device": "Texas Instruments TI-83 (Plus) calculator",
+   "ink": "0x000000",
+   "paper": "0x9eab88",
+   "grade": "A",
+   "source": "Wabbitemu (sputt/wabbitemu, gui/guilcd.c, the monochrome LCD palette): background 0x9E,0xAB,0x88, a lit pixel at full shade 0. The Beetle WonderSwan palette 'ti_83' (0x181810 on 0x9CA684) is close.",
+   "name": {
+    "en": "TI-83",
+    "ru": "TI-83",
+    "uk": "TI-83",
+    "zh": "TI-83",
+    "es": "TI-83",
+    "pt": "TI-83",
+    "de": "TI-83",
+    "fr": "TI-83",
+    "ja": "TI-83"
+   }
+  },
+  {
+   "id": "tama",
+   "device": "Bandai Tamagotchi generation 1 (32x16 LCD)",
+   "ink": "0x3c3838",
+   "paper": "0xf1f0f9",
+   "grade": "A",
+   "source": "MAME (src/mame/bandai/tamag1.cpp, tama_palette): background 0xF1F0F9, LCD pixel 0x3C3838.",
+   "name": {
+    "en": "Tamagotchi",
+    "ru": "Tamagotchi",
+    "uk": "Tamagotchi",
+    "zh": "Tamagotchi",
+    "es": "Tamagotchi",
+    "pt": "Tamagotchi",
+    "de": "Tamagotchi",
+    "fr": "Tamagotchi",
+    "ja": "Tamagotchi"
+   }
+  },
+  {
+   "id": "pokemini",
+   "device": "Nintendo Pokemon mini (96x64 LCD)",
+   "ink": "0x4e4e4e",
+   "paper": "0xfffb87",
+   "grade": "A",
+   "source": "MAME (src/mame/nintendo/pokemini.cpp, pokemini_palette): pen 0 0xFFFB87 (lightest), pen 3 0x4E4E4E (darkest).",
+   "name": {
+    "en": "Pokemon mini",
+    "ru": "Pokemon mini",
+    "uk": "Pokemon mini",
+    "zh": "Pokemon mini",
+    "es": "Pokemon mini",
+    "pt": "Pokemon mini",
+    "de": "Pokemon mini",
+    "fr": "Pokemon mini",
+    "ja": "Pokemon mini"
+   }
+  },
+  {
+   "id": "eink",
+   "device": "E Ink Carta (Kindle Paperwhite 2 and later e-readers)",
+   "ink": "0x2e2e2e",
+   "paper": "0xb6b6b6",
+   "grade": "B",
+   "source": "Derived from the E Ink Carta spec: white state L* 74 (min), dark state L* 19 (max) (E Ink Carta sell sheet as listed by MobileRead Wiki 'E Ink Carta'; PC Watch 2013-09-05); L* -> sRGB gray: 74 -> 182 (0xB6), 19 -> 46 (0x2E). A calculation, not a photo.",
+   "name": {
+    "en": "E-ink",
+    "ru": "Э-чернила",
+    "uk": "Е-чорнило",
+    "zh": "电子墨水",
+    "es": "E-ink",
+    "pt": "E-ink",
+    "de": "E-Ink",
+    "fr": "E-ink",
+    "ja": "電子ペーパー"
+   }
+  },
+  {
+   "id": "f91w",
+   "device": "Casio F-91W digital watch",
+   "ink": "0x181921",
+   "paper": "0xdededc",
+   "grade": "B",
+   "source": "manz, 'CASIO F-91W with Pure CSS' (codepen.io/manz/pen/KKWmWLb): --lcd-background-color #dededc, --lcd-color #181921; a hobby replica, not a measurement.",
+   "name": {
+    "en": "Casio F-91W",
+    "ru": "Casio F-91W",
+    "uk": "Casio F-91W",
+    "zh": "Casio F-91W",
+    "es": "Casio F-91W",
+    "pt": "Casio F-91W",
+    "de": "Casio F-91W",
+    "fr": "Casio F-91W",
+    "ja": "Casio F-91W"
+   }
+  }
+ ]
+}

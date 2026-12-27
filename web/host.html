@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Tiny9</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQAQAAAACmas8AAAAAAnRSTlMAAHaTzTgAAACHSURBVHjaY/h/gIGBgYGBgfk/EwMCfIAx+JFEmS7AWF+QRUlg4gH2H7Cp/WBDqhXoJtj/weoGis1l+IBNgf0F4n080sCBMzwHzv/BCLPvKgwfTVBEGRkYznxhYP7L4IAWkmcOG9gcxghfYx4eBjRzoRYewBYX9ugxdADGYCY3PWDNLQxYcxYAtY4gHPq+O8oAAAAASUVORK5CYII=">
+<style>
+/*CSS*/
+</style>
+</head>
+<body>
+<main id="app">
+  <div id="note" role="status" hidden></div>
+  <pre id="tiny9-report" data-i18n-attr="aria-label:report.aria" hidden></pre>
+  <div id="stage">
+    <div id="device" class="stack" role="group" aria-label="Tiny9">
+      <div id="case" aria-hidden="true"></div>
+      <div id="win">
+        <canvas id="screen" width="400" height="240" data-i18n-attr="aria-label:screen.aria"></canvas>
+        <canvas id="smooth" aria-hidden="true" hidden></canvas>
+        <div id="glass" aria-hidden="true"></div>
+        <div id="boot" class="vh" role="progressbar" aria-valuemin="0" aria-valuemax="100" data-i18n-attr="aria-label:boot.load"></div>
+      </div>
+      <div id="dpad" data-dpad data-i18n-attr="aria-label:dpad.aria">
+        <div class="cross"><i data-lit="UP"></i><i data-lit="LEFT"></i><i class="hub"></i><i data-lit="RIGHT"></i><i data-lit="DOWN"></i></div><b class="k">← ↑ → ↓</b>
+      </div>
+      <div id="face" data-i18n-attr="aria-label:face.aria">
+        <button class="round" data-btn="X" aria-label="X"><span>X</span><b class="k">A</b></button>
+        <button class="round" data-btn="Y" aria-label="Y"><span>Y</span><b class="k">S</b></button>
+        <button class="round" data-btn="A" aria-label="A"><span>A</span><b class="k">Z</b></button>
+        <button class="round" data-btn="B" aria-label="B"><span>B</span><b class="k">X</b></button>
+      </div>
+      <div id="center">
+        <button id="menu-btn" class="round" data-btn="MENU" data-i18n-attr="aria-label:menu.aria"><span>MENU</span><b class="k">Esc</b></button>
+        <button class="pill" data-btn="SELECT" aria-label="SELECT"><span>SELECT</span><b class="k">Shift</b></button>
+        <button class="pill" data-btn="START" aria-label="START"><span>START</span><b class="k">Enter</b></button>
+      </div>
+    </div>
+    <div id="view">
+      <button id="view-btn" class="btn" type="button" aria-expanded="false" aria-controls="view-box" data-i18n="view.btn"></button>
+      <div id="view-box"><label><span data-i18n="board.screen"></span> <select id="board-select" data-i18n-attr="aria-label:board.aria;title:board.screen"></select></label> <label><span data-i18n="colors.label"></span> <select id="colors-select" data-i18n-attr="aria-label:colors.label;title:colors.label"></select></label> <label id="pic-label"><span data-i18n="pic.label"></span> <select id="pic-select" data-i18n-attr="aria-label:pic.label;title:pic.label"></select></label></div>
+      <button id="full" class="btn" type="button" data-i18n="full.on" hidden></button>
+    </div>
+  </div>
+  <button id="unfull" class="btn" type="button" data-i18n-attr="aria-label:full.off"><b aria-hidden="true">×</b><span data-i18n="full.off"></span></button>
+  <a id="embed-open" target="_blank" rel="noopener" data-i18n="embed.open"></a>
+  <aside id="panel" data-i18n-attr="aria-label:panel.aria">
+    <header id="head"><h1>Tiny9</h1><div id="lang" role="group" data-i18n-attr="aria-label:lang.aria"><button type="button" class="btn" data-lang="en" lang="en">English</button><button type="button" class="btn" data-lang="ru" lang="ru">Русский</button><button type="button" class="btn" id="lang-other" aria-pressed="true" hidden></button></div></header>
+    <p id="tagline" data-i18n="tagline"></p>
+    <section id="add" class="card">
+      <div class="top"><h2 data-i18n="add.title"></h2><button id="add-help-btn" type="button" aria-expanded="false" aria-controls="add-help" data-i18n-attr="aria-label:help.aria;title:help.aria">?</button><button id="game-clear" type="button" data-i18n="game.clear" hidden></button></div>
+      <div id="add-help" hidden>
+        <p><b data-i18n="help.code"></b> <span data-i18n="help.code.text"></span> <button id="add-example" type="button" data-i18n="help.example"></button></p>
+        <p><b data-i18n="help.link"></b> <span data-i18n="help.link.text"></span><span class="ex" id="help-own"></span></p>
+        <p><span data-i18n="help.file.text"></span><span class="ex">https://github.com/name/repo/blob/main/game.lua</span></p>
+      </div>
+      <textarea id="game-code" rows="5" spellcheck="false" autocapitalize="off" autocomplete="off" data-i18n-attr="placeholder:game.ph"></textarea>
+      <div class="row"><button id="game-run" class="btn main" type="button" data-i18n="game.run"></button><label class="btn" for="game-file" data-i18n="add.file"></label><input id="game-file" class="vh" type="file"><div class="hint"><span data-i18n="add.hint"></span> <a class="repo-doc" data-path="docs/play.md#your-own-files" data-i18n="add.formats"></a></div></div>
+      <div id="ai">
+        <div class="box"><pre id="ai-prompt" tabindex="0"></pre><button id="ai-copy" class="icon" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="copy" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="done" d="M3 8.5l3.5 3.5L13 4.5"/></svg></button></div>
+        <div class="row"><button id="ai-roll" type="button"><span class="toss"><span><span id="die"><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i><i class="s5"></i><i class="s6"></i></span></span></span><span data-i18n="ai.roll"></span></button><a id="make-ai" class="repo-doc" data-path="ai/README.md" data-i18n="row.ai"></a></div>
+      </div>
+        <details id="image" hidden>
+        <summary data-i18n="image.summary"></summary>
+        <div class="hint" data-i18n="image.about"></div>
+        <div class="row"><label class="btn file" for="image-file" data-i18n="image.pick"></label><input id="image-file" class="vh" type="file" accept="image/*"><span class="hint" data-i18n="image.hint"></span></div>
+        <details id="image-more"><summary data-i18n="image.more"></summary>
+        <div class="row"><label><span data-i18n="image.name"></span> <input id="image-name" type="text" value="" size="12" maxlength="32" spellcheck="false" autocapitalize="off" data-i18n-attr="aria-label:image.name.aria"></label>
+          <label><span data-i18n="image.w"></span> <input id="image-w" type="number" min="0" max="4096" value="400" data-i18n-attr="aria-label:image.w.aria"></label><label><span data-i18n="image.h"></span> <input id="image-h" type="number" min="0" max="4096" value="0" data-i18n-attr="aria-label:image.h.aria"></label></div>
+        <div class="row"><label><span data-i18n="image.fit"></span> <select id="image-fit" data-i18n-attr="aria-label:image.fit.aria"><option value="contain" data-i18n="image.fit.contain"></option><option value="cover" data-i18n="image.fit.cover"></option><option value="stretch" data-i18n="image.fit.stretch"></option></select></label>
+          <label><span data-i18n="image.method"></span> <select id="image-method" data-i18n-attr="aria-label:image.method.aria"><option value="fs" data-i18n="image.method.fs"></option><option value="bayer" data-i18n="image.method.bayer"></option><option value="outline" data-i18n="image.method.outline"></option><option value="thresh" data-i18n="image.method.thresh"></option></select></label>
+          <label><span data-i18n="image.matrix"></span> <select id="image-bayer" data-i18n-attr="aria-label:image.matrix.aria"><option value="2">2</option><option value="4" selected>4</option><option value="8">8</option></select></label></div>
+        <div class="row"><label><span data-i18n="image.contrast"></span> <input id="image-contrast" type="range" min="50" max="250" value="100"></label><label><span data-i18n="image.gamma"></span> <input id="image-gamma" type="range" min="50" max="250" value="100"></label>
+          <label><input id="image-invert" type="checkbox"> <span data-i18n="image.invert"></span></label><label><span data-i18n="image.trans"></span> <select id="image-trans" data-i18n-attr="aria-label:image.trans.aria"><option value="auto" data-i18n="image.trans.auto"></option><option value="none" data-i18n="image.trans.none"></option><option value="alpha" data-i18n="image.trans.alpha"></option><option value="white" data-i18n="image.trans.white"></option><option value="paper" data-i18n="image.trans.paper"></option></select></label></div>
+        <div class="row"><label><span data-i18n="image.tile"></span> <input id="image-tw" type="number" min="0" max="256" value="0" data-i18n-attr="aria-label:image.tile.w.aria"> × <input id="image-th" type="number" min="0" max="256" value="0" data-i18n-attr="aria-label:image.tile.h.aria"></label>
+          <label><span data-i18n="image.grid"></span> <input id="image-gc" type="number" min="1" max="64" value="1" data-i18n-attr="aria-label:image.grid.c.aria"> × <input id="image-gr" type="number" min="1" max="64" value="1" data-i18n-attr="aria-label:image.grid.r.aria"></label></div>
+        </details>
+        <canvas id="image-preview" width="1" height="1" data-i18n-attr="aria-label:image.preview.aria"></canvas>
+        <div class="row"><button id="image-add" class="btn main" type="button" disabled data-i18n="image.add"></button><button id="image-insert" class="btn" type="button" data-i18n="image.insert"></button><button id="image-copy" class="btn" type="button" data-i18n="image.copy"></button></div>
+        <div id="image-status" role="status"></div>
+        <textarea id="image-snippet" rows="3" readonly hidden data-i18n-attr="aria-label:image.snippet.aria"></textarea>
+        <div id="image-list"></div>
+      </details>
+
+    </section>
+    <div id="game-status" role="status"></div>
+    <div id="rx-status" role="status"></div>
+    <details id="chip-box" hidden><summary data-i18n="chip.summary"></summary><div id="chip" role="status"></div></details>
+    <details id="debug" open hidden>
+      <summary data-i18n="dbg.summary"></summary>
+      <div class="row"><button id="dbg-pause" class="btn" type="button" data-i18n="dbg.pause"></button><button id="dbg-step" class="btn" type="button" data-i18n="dbg.step"></button><button id="dbg-save" class="btn" type="button" data-i18n="dbg.save"></button><button id="dbg-restore" class="btn" type="button" data-i18n="dbg.restore"></button><span id="dbg-frame" role="status"></span></div>
+      <input id="dbg-in" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" data-i18n-attr="aria-label:dbg.cmd.aria;placeholder:dbg.cmd.ph">
+      <pre id="dbg-out" role="log" data-i18n-attr="aria-label:dbg.out.aria"></pre>
+      <div class="row"><input id="dbg-watch-in" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" data-i18n-attr="aria-label:dbg.watch.aria;placeholder:dbg.watch.ph"><button id="dbg-watch-add" class="btn" type="button" data-i18n="dbg.watch.add"></button></div>
+      <pre id="dbg-watch" role="status" data-i18n-attr="aria-label:dbg.watch.out.aria"></pre>
+      <label><input id="dbg-text" type="checkbox"> <span data-i18n="dbg.text"></span></label>
+      <pre id="dbg-screen" data-i18n-attr="aria-label:dbg.screen.aria" hidden></pre>
+      <div class="row"><label class="btn"><span data-i18n="board.file"></span><input id="board-file" type="file" accept=".json,application/json" hidden></label></div>
+      <div id="board-info" role="status"></div>
+      <div class="row"><img id="dbg-shot" data-i18n-attr="alt:dbg.shot.alt" hidden><a id="dbg-file" hidden></a></div>
+    </details>
+    <div id="pad-status" role="status"></div>
+    <section id="game-check" hidden aria-live="polite">
+      <div id="game-check-from" hidden></div>
+      <div id="game-check-head"></div>
+      <div id="game-check-time"></div>
+      <pre id="game-check-list" hidden></pre>
+      <div class="row"><button id="game-check-play" class="btn" type="button" hidden></button><button id="game-check-copy" class="btn main" type="button" hidden></button><span id="game-check-status" role="status"></span></div>
+      <textarea id="game-check-text" rows="4" readonly hidden data-i18n-attr="aria-label:check.report.aria"></textarea>
+    </section>
+    <section id="game-error" hidden aria-live="polite">
+      <div id="game-error-title"></div>
+      <pre id="game-error-code"></pre>
+      <pre id="game-error-trace"></pre>
+      <textarea id="game-ai-text" readonly rows="3" data-i18n-attr="aria-label:err.ai.aria"></textarea>
+      <div><button id="game-copy" class="btn" type="button" data-i18n="err.copy"></button> <span id="game-copy-status" role="status"></span></div>
+    </section>
+    <div id="game-confirm" role="alertdialog" hidden>
+      <div id="game-confirm-text"></div> <div id="game-confirm-buttons"></div>
+    </div>
+    <section id="share" hidden>
+      <h2 data-i18n="share.title"></h2>
+      <div class="row"><button id="game-share" class="btn" type="button" data-i18n="share.link"></button><button id="game-share-text" class="btn" type="button" data-i18n="share.text"></button></div>
+      <textarea id="game-share-url" rows="3" readonly hidden data-i18n-attr="aria-label:game.share.aria"></textarea>
+    <details id="embed">
+      <summary data-i18n="embed.summary"></summary>
+      <div class="hint" data-i18n="embed.about"></div>
+      <textarea id="embed-code" rows="4" readonly spellcheck="false" data-i18n-attr="aria-label:embed.aria"></textarea>
+      <div class="row"><button id="embed-copy" class="btn" type="button" data-i18n="embed.copy"></button><span id="embed-status" class="hint" role="status"></span></div>
+    </details>
+    </section>
+    <nav id="links"><a class="repo-doc" data-path="docs/device.md" data-i18n="link.flash"></a><a class="repo-doc" data-path="docs/README.md" data-i18n="link.docs"></a><a class="repo" data-i18n="link.github"></a></nav>
+  </aside>
+</main>
+<script>
+/*UTIL_JS*/
+</script>
+<script>
+/*I18N_JS*/
+</script>
+<script>
+/*DEVICE_JS*/
+</script>
+<script>
+/*SCALE_JS*/
+</script>
+<script>
+/*BOOT_JS*/
+</script>
+/*PARTS*/
+<script>const TC_PAGE_ID = "/*PAGE_ID*/";</script>
+<script>
+/*CART_JS*/
+</script>
+<script>
+/*CARTS_JS*/
+</script>
+<script>
+/*RX_JS*/
+</script>
+<script>
+/*B32768_JS*/
+</script>
+<script>
+/*PASTE_JS*/
+</script>
+<script>
+/*PANEL_JS*/
+</script>
+<script id="ideas" type="application/json">/*IDEAS*/</script>
+<script>
+/*IDEAS_JS*/
+</script>
+<script>
+/*CHECK_JS*/
+</script>
+<script>
+/*NATIVE_JS*/
+</script>
+<script>
+/*DEBUG_JS*/
+</script>
+<script>
+/*IMAGE_JS*/
+</script>
+<script>
+/*GAME_JS*/
+</script>
+<script>
+/*HIB_JS*/
+</script>
+<script>
+/*INPUT_JS*/
+</script>
+<script>TCBoot.at(/*AT*/);</script>
+<script>
+/*JS*/
+</script>
+</body>
+</html>

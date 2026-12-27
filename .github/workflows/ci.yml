@@ -1,0 +1,327 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  TINY9_FETCH_REQUIRED: "1"      # a game that cannot be downloaded fails the build (engine/tools/fetch.py)
+  TINY9_FETCH_CACHE: ~/.cache/tiny9-fetch
+
+jobs:
+  tests:
+    name: engine tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      # Downloaded games and sources, so that a run does not depend on the servers they come from.
+      - uses: actions/cache/restore@v4
+        with:
+          path: ${{ env.TINY9_FETCH_CACHE }}
+          key: fetch-${{ hashFiles('emulators/**/*.json', 'emulators/**/*.py', 'games/ports/doom/**/*.json') }}
+          restore-keys: fetch-
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the Python packages
+        run: |
+          python -m pip install "ziglang==$(sed -n 's/^ZIGLANG_VERSION=//p' t9)" pillow
+
+      - run: ./t9 test
+
+  tool:
+    name: tiny9 tool
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the Python packages
+        run: |
+          python -m pip install "ziglang==$(sed -n 's/^ZIGLANG_VERSION=//p' t9)" pillow
+
+      - name: Build it for five systems
+        run: |
+          PY="$(command -v python)" sh cli/build.sh
+          (cd cli/dist && sha256sum tiny9-* > SHA256SUMS)
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tiny9-tool
+          path: cli/dist
+          if-no-files-found: error
+
+  page:
+    name: page
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      # Downloaded games and sources, so that a run does not depend on the servers they come from.
+      - uses: actions/cache/restore@v4
+        with:
+          path: ${{ env.TINY9_FETCH_CACHE }}
+          key: fetch-${{ hashFiles('emulators/**/*.json', 'emulators/**/*.py', 'games/ports/doom/**/*.json') }}
+          restore-keys: fetch-
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the Python packages
+        run: |
+          python -m pip install "ziglang==$(sed -n 's/^ZIGLANG_VERSION=//p' t9)" pillow
+
+      - run: ./t9 build
+
+      # Doom is under the GPL. A release that contains the Doom cart also contains the complete Doom source.
+      - name: Archive the source of Doom
+        run: |
+          ls -l engine/build/carts/doom.t9 engine/build/carts/freedoom1.t9
+          python games/ports/doom/tools/source_archive.py --check
+
+      - uses: actions/cache/save@v4
+        with:
+          path: ${{ env.TINY9_FETCH_CACHE }}
+          key: fetch-${{ hashFiles('emulators/**/*.json', 'emulators/**/*.py', 'games/ports/doom/**/*.json') }}
+
+      - name: Collect the files
+        run: |
+          mkdir -p out/page out/doom-source
+          cp web/dist/index.html LICENSES.txt out/page/
+          cp engine/build/doom/doom-source.tar.gz out/doom-source/
+          (cd out/page && sha256sum index.html LICENSES.txt > SHA256SUMS)
+          tar c --exclude='*.o' --exclude='engine/build/obj*' --exclude='engine/build/tools' --exclude='engine/build/doom' --exclude='.git' engine/build cli/dist web/dist | zstd -3 -T0 > out/build.tar.zst
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: page
+          path: out/page
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: doom-source
+          path: out/doom-source
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: built-page
+          path: out/build.tar.zst
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+
+  page-check:
+    name: page check ${{ matrix.part }}
+    needs: page
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ["1/5", "2/5", "3/5", "4/5", "5/5"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the Python packages
+        run: |
+          python -m pip install "ziglang==$(sed -n 's/^ZIGLANG_VERSION=//p' t9)" pillow playwright
+          python -m playwright install --with-deps --only-shell chromium
+      - uses: actions/download-artifact@v4
+        with:
+          name: built-page
+
+      - run: zstd -dc build.tar.zst | tar x
+
+      - run: ./t9 page-check
+        env:
+          T9_PAGE_PART: ${{ matrix.part }}
+
+  # The carts with machine code for the ESP32-S3. The carts of the page job lack it.
+  carts:
+    name: board carts
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      # Downloaded games and sources, so that a run does not depend on the servers they come from.
+      - uses: actions/cache/restore@v4
+        with:
+          path: ${{ env.TINY9_FETCH_CACHE }}
+          key: fetch-${{ hashFiles('emulators/**/*.json', 'emulators/**/*.py', 'games/ports/doom/**/*.json') }}
+          restore-keys: fetch-
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the Python packages
+        run: |
+          python -m pip install "ziglang==$(sed -n 's/^ZIGLANG_VERSION=//p' t9)" pillow
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      # The Docker image of ESP-IDF needs about 15 GB. Some runners have less free.
+      - name: Free disk space
+        run: |
+          df -h /
+          [ "$(df --output=avail -BG / | tail -1 | tr -dc 0-9)" -ge 30 ] || sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/share/swift
+
+      - name: Build the carts
+        run: |
+          set -o pipefail
+          docker pull -q "$(sed -n 's/^IMAGE=${AOT_IMAGE:-\(.*\)}$/\1/p' engine/aot/build_elf.sh)"
+          ./t9 build 2>&1 | tee build.log
+          if grep -q "no toolchain for the machine code" build.log; then echo "no machine code for the carts" >&2; exit 1; fi
+          (echo build/device-carts.list; cut -d= -f2 engine/build/device-carts.list) | tar cf built-carts.tar -C engine -T -
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: carts
+          path: engine/build/shelves
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: built-carts
+          path: built-carts.tar
+          retention-days: 1
+          if-no-files-found: error
+
+  board:
+    name: board ${{ matrix.board }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        board: [esp32s3-ls027b7dh01, esp32s3-st7305, esp32s3-st7305-42, esp32s3-axs15231b-480x320, esp32s3-headless, esp32s3-headless-uart, esp32c3-st7567, esp32-ssd1306]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the Python packages
+        run: |
+          python -m pip install "ziglang==$(sed -n 's/^ZIGLANG_VERSION=//p' t9)" pillow
+
+      # The Docker image of ESP-IDF needs about 15 GB. Some runners have less free.
+      - name: Free disk space
+        run: |
+          df -h /
+          [ "$(df --output=avail -BG / | tail -1 | tr -dc 0-9)" -ge 30 ] || sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/share/swift
+
+      - name: Build the image
+        run: |
+          ./t9 firmware ${{ matrix.board }}
+          cd firmware/t9/build
+          tar cf ../../../built-board.tar */bootloader/bootloader.bin */partition_table/partition-table.bin */t9.bin
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: built-${{ matrix.board }}
+          path: built-board.tar
+          retention-days: 1
+          if-no-files-found: error
+
+  firmware:
+    name: flash images
+    needs: [carts, board]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the Python packages
+        run: |
+          python -m pip install "ziglang==$(sed -n 's/^ZIGLANG_VERSION=//p' t9)" pillow "esptool>=5,<6"
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: built-*
+          path: built
+
+      - name: Put the images together
+        run: |
+          mkdir -p firmware/t9/build firmware-out
+          tar xf built/built-carts/built-carts.tar -C engine
+          for b in esp32s3-ls027b7dh01 esp32s3-st7305 esp32s3-st7305-42 esp32s3-axs15231b-480x320 esp32s3-headless esp32s3-headless-uart esp32c3-st7567 esp32-ssd1306; do
+            tar xf built/built-$b/built-board.tar -C firmware/t9/build
+            d=firmware/t9/build/$b
+            case $b in
+              esp32s3-*) sh firmware/t9/full.sh $b; cp $d/$b-full.bin firmware-out/tiny9-$b.bin; continue ;;
+              esp32-*) chip=esp32; boot=0x1000 ;;
+              *) chip=esp32c3; boot=0x0 ;;
+            esac
+            esptool --chip $chip merge-bin -o firmware-out/tiny9-$b.bin --flash-mode keep --flash-freq keep --flash-size keep $boot $d/bootloader/bootloader.bin 0x8000 $d/partition_table/partition-table.bin 0x10000 $d/t9.bin
+          done
+          (cd firmware-out && sha256sum *)
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware
+          path: firmware-out
+          if-no-files-found: error
+
+  pages:
+    name: pages
+    needs: [tests, page, page-check]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: page
+          path: site
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - id: deploy
+        uses: actions/deploy-pages@v4

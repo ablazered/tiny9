@@ -1,0 +1,8 @@
+# Carts that full.sh leaves out of every full image, one per line: KEY and reason. List a data cart together with its program.
+doom 3.1 MB together with its levels
+freedoom1 the levels of Doom
+music-absolute-xtc 0.25 MB, one song
+megadrive for the browser only: about 3 frames a second on a board, the 68000 alone needs 82 % of a frame as machine code
+md-miniplanets a game of the Mega Drive program
+md-mice-and-frogs a game of the Mega Drive program
+md-klele-atoms a game of the Mega Drive program

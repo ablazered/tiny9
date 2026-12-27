@@ -1,0 +1,89 @@
+diff -u a/inc/nes.h b/inc/nes.h
+--- a/inc/nes.h
++++ b/inc/nes.h
+@@ -13,6 +13,7 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
++/* Modified by Tiny9 (2026-12): nes_run_start() and nes_run_frame() added, dot_remainder added to nes_t. */
+ #pragma once
+ 
+ #include "nes_default.h"
+@@ -76,6 +77,7 @@
+     nes_cpu_t nes_cpu;
+     nes_ppu_t  nes_ppu;
+     nes_timing_t timing;
++    uint8_t dot_remainder;      /* Tiny9 change: the fraction of a CPU cycle left between frames (was a local of nes_run) */
+ #if (NES_ENABLE_SOUND==1)
+     nes_apu_t nes_apu;
+ #endif
+@@ -103,6 +105,13 @@
+  */
+ void nes_run(nes_t* nes);
+ 
++/*
++ * Tiny9 change: nes_run() split in two for a host that gets one call a frame.
++ * nes_run_start() resets the CPU, nes_run_frame() emulates one frame and returns.
++ */
++void nes_run_start(nes_t* nes);
++void nes_run_frame(nes_t* nes);
++
+ #if (NES_USE_FS == 1)
+ /*
+  * Load a ROM image from a file.
+diff -u a/src/nes.c b/src/nes.c
+--- a/src/nes.c
++++ b/src/nes.c
+@@ -14,6 +14,8 @@
+  * limitations under the License.
+  */
+ 
++/* Modified by Tiny9 (2026-12): nes_run() is split into nes_run_start() and nes_run_frame() (one frame a call, the fraction of a CPU cycle kept in nes_t). */
++
+ #include "nes.h"
+ 
+ #if defined(NES_TEST_PROFILE) && (NES_TEST_PROFILE == 1)
+@@ -652,7 +654,7 @@
+ //     nes_frame(nes);
+ // }
+ 
+-void nes_run(nes_t* nes){
++void nes_run_start(nes_t* nes){
+     NES_LOG_DEBUG("mapper:%03d\n",nes->nes_rom.mapper_number);
+     NES_LOG_DEBUG("prg_rom_size:%d*16kB\n",nes->nes_rom.prg_rom_size);
+     NES_LOG_DEBUG("chr_rom_size:%d*8kB\n",nes->nes_rom.chr_rom_size);
+@@ -661,14 +663,18 @@
+     // NES_LOG_DEBUG("save_ram:%d\n",nes->nes_rom.save_ram);
+ 
+     nes_cpu_reset(nes);
++    nes->dot_remainder = 0;
++}
++
++void nes_run_frame(nes_t* nes){
+     /* One PPU scanline is 341 dots, which is not a whole number of CPU cycles:
+      * NTSC 341/3 = 113 + 2/3, PAL 341/3.2 = 106 + 9/16.  The fractional part is
+      * accumulated so every remainder_mod-th line emits one extra cycle.  All the
+      * numbers come from nes->timing, so PAL visible lines use the PAL period too
+      * (before this they were hard coded to the NTSC 113/114 pattern). */
+-    uint8_t dot_remainder = 0;
++    uint8_t dot_remainder = nes->dot_remainder;
+ 
+-    while(!nes->nes_quit){
++    {
+         NES_PROF_BEGIN(nes, NES_PROF_FRAME);
+ #if (NES_FRAME_SKIP != 0)
+         if(nes->nes_frame_skip_count == 0)
+@@ -864,5 +870,13 @@
+         }
+ #endif
+     }
++    nes->dot_remainder = dot_remainder;
++}
++
++void nes_run(nes_t* nes){
++    nes_run_start(nes);
++    while(!nes->nes_quit){
++        nes_run_frame(nes);
++    }
+ }
+ 

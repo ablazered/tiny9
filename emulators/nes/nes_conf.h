@@ -1,0 +1,13 @@
+#pragma once
+#define NES_ENABLE_SOUND            (1)
+#define NES_USE_SRAM                (0)
+#define NES_FRAME_SKIP              (1)
+#define NES_COLOR_DEPTH             (8)
+#define NES_COLOR_SWAP              (0)
+#define NES_VS_SYSTEM               (0)
+#define NES_RAM_LACK                (0)
+#define NES_USE_FS                  (1)
+#define NES_ENABLE_HEAVY_MAPPERS    (0)
+#define NES_ENABLE_PLANE1_MAPPERS   (0)
+#define NES_ENABLE_PLANE2_MAPPERS   (0)
+#define NES_LOG_LEVEL               (0)

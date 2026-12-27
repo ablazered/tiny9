@@ -1,0 +1,120 @@
+{
+ "title": "PeakRacing/nes",
+ "license": "Apache-2.0",
+ "source": "https://github.com/PeakRacing/nes",
+ "commit": "f61a6ba7fddc92edba8d48b6357a4917e0f45f5f",
+ "archive_url": "https://github.com/PeakRacing/nes/archive/f61a6ba7fddc92edba8d48b6357a4917e0f45f5f.tar.gz",
+ "archive_sha256": "1e4560c55bdc787fd61e57ed1794108b41990651012b8eda4f5bf0c577ab53d3",
+ "keep": [
+  "inc/",
+  "src/",
+  "LICENSE",
+  "NOTICE"
+ ],
+ "license_files": [
+  "LICENSE",
+  "NOTICE"
+ ],
+ "patches": [
+  {
+   "file": "patches/0001-frame-step.patch",
+   "modified": [
+    "inc/nes.h",
+    "src/nes.c"
+   ],
+   "description": "nes_run() is split into nes_run_start() (reset) and nes_run_frame() (one frame, then return), so a host that gets one call a frame can drive the machine; the fraction of a CPU cycle carried between frames is kept in nes_t instead of a local variable."
+  },
+  {
+   "file": "patches/0002-palette-index.patch",
+   "modified": [
+    "inc/nes_default.h",
+    "src/nes.c"
+   ],
+   "description": "New NES_COLOR_DEPTH 8: the line renderer writes one byte a pixel instead of a 32-bit color, 0 for the backdrop color (palette RAM $3F00 and its mirrors) and the NES color number (0 to 63) plus 1 for every other pixel; the host maps the numbers to RGB."
+  },
+  {
+   "file": "patches/0003-crc-table.patch",
+   "modified": [
+    "src/nes_rom.c"
+   ],
+   "description": "The CRC-32 over the ROM, which the machine sums at load time to find a board it knows, is table driven and takes eight bytes in one loop iteration (the result is the same); the bit by bit loop needs eight iterations a byte, more than the engine allows a call for a ROM of 128 KB or more."
+  },
+  {
+   "file": "patches/0004-fast-cpu.patch",
+   "modified": [
+    "src/nes_cpu.c"
+   ],
+   "description": "nes_opcode() runs the common instructions (the official ones of the usual addressing modes, branches, JMP, JSR, RTS, stack and flag operations) in a loop that keeps the registers in local variables, and hands every other instruction to the original loop (nes_opcode_slow(), one instruction at a time), so the results, flags and cycle counts are the same; a board with a CPU clock hook or its own PRG read runs the original loop only. The machine's state lives in memory, and in a build for a target with slow memory (the board's machine code runs from external RAM) every access of a field costs several instructions."
+  }
+ ],
+ "mappers": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  7,
+  9,
+  10,
+  11,
+  13,
+  15,
+  16,
+  18,
+  21,
+  22,
+  23,
+  25,
+  28,
+  30,
+  32,
+  33,
+  34,
+  36,
+  37,
+  38,
+  41,
+  46,
+  48,
+  64,
+  65,
+  66,
+  67,
+  68,
+  69,
+  70,
+  71,
+  72,
+  73,
+  75,
+  76,
+  77,
+  78,
+  79,
+  80,
+  82,
+  86,
+  87,
+  88,
+  89,
+  92,
+  93,
+  94,
+  95,
+  96,
+  97,
+  118,
+  119,
+  140,
+  152,
+  154,
+  155,
+  180,
+  184,
+  185,
+  206,
+  207,
+  210
+ ],
+ "mappers_note": "the boards compiled in (the machine has about 190 more; a ROM of another board is refused): the ones the licensed library and the homebrew scene use most. Each costs code, and the machine code of the cart is held twice in the board's memory while it loads (the machine code of all 194 boards does not fit)"
+}

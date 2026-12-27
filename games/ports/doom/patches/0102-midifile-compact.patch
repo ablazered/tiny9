@@ -1,0 +1,221 @@
+diff -ruN a/opl/midifile.c b/opl/midifile.c
+--- a/opl/midifile.c	2026-12-21 18:39:37.077694211 +0000
++++ b/opl/midifile.c	2026-12-21 18:40:51.065872737 +0000
+@@ -64,6 +64,11 @@
+ 
+     midi_event_t *events;
+     int num_events;
++#ifdef MIDIFILE_COMPACT
++    // Tiny9: the track is kept as its bytes in the file and decoded one event at a time by the iterator (20 bytes an event less;
++    // meta and SysEx data point into these bytes)
++    byte *raw;
++#endif
+ } midi_track_t;
+ 
+ struct midi_track_iter_s
+@@ -71,6 +76,12 @@
+     midi_track_t *track;
+     unsigned int position;
+     unsigned int loop_point;
++#ifdef MIDIFILE_COMPACT
++    unsigned int offset, last_type, loop_offset, loop_last_type;   // the first byte of the event at `position`, the running status before it
++    unsigned int after, after_type;                                 // the same after it, once it is decoded
++    int have_next;                                                  // next holds the event at `position`
++    midi_event_t next, current;
++#endif
+ };
+ 
+ struct midi_file_s
+@@ -435,6 +446,87 @@
+     return true;
+ }
+ 
++#ifdef MIDIFILE_COMPACT
++// The event at *offset of raw (len bytes) into event, the running status in *last_type; false when the bytes end or are not an event.
++static boolean DecodeEvent(byte *raw, unsigned int len, unsigned int *offset, unsigned int *last_type, midi_event_t *event)
++{
++    unsigned int o = *offset, v = 0, n = 0, type;
++    byte b;
++
++    do
++    {
++        if (o >= len || ++n > 4) return false;
++        b = raw[o++];
++        v = (v << 7) | (b & 0x7f);
++    } while (b & 0x80);
++    event->delta_time = v;
++    if (o >= len) return false;
++    type = raw[o];
++    if (type & 0x80) { o++; if (type < 0xf0) *last_type = type; }
++    else type = *last_type;             // the running status: the byte is the first parameter (ReadEvent seeks back one byte)
++    switch (type & 0xf0)
++    {
++        case MIDI_EVENT_NOTE_OFF: case MIDI_EVENT_NOTE_ON: case MIDI_EVENT_AFTERTOUCH:
++        case MIDI_EVENT_CONTROLLER: case MIDI_EVENT_PITCH_BEND:
++            if (o + 2 > len) return false;
++            event->event_type = type & 0xf0; event->data.channel.channel = type & 0x0f;
++            event->data.channel.param1 = raw[o]; event->data.channel.param2 = raw[o + 1]; o += 2;
++            break;
++        case MIDI_EVENT_PROGRAM_CHANGE: case MIDI_EVENT_CHAN_AFTERTOUCH:
++            if (o + 1 > len) return false;
++            event->event_type = type & 0xf0; event->data.channel.channel = type & 0x0f;
++            event->data.channel.param1 = raw[o]; o += 1;
++            break;
++        default:
++            if (type != MIDI_EVENT_SYSEX && type != MIDI_EVENT_SYSEX_SPLIT && type != MIDI_EVENT_META) return false;
++            event->event_type = type;
++            if (type == MIDI_EVENT_META)
++            {
++                if (o >= len) return false;
++                event->data.meta.type = raw[o++];
++            }
++            v = 0; n = 0;
++            do
++            {
++                if (o >= len || ++n > 4) return false;
++                b = raw[o++];
++                v = (v << 7) | (b & 0x7f);
++            } while (b & 0x80);
++            if (v > len - o) return false;
++            if (type == MIDI_EVENT_META) { event->data.meta.length = v; event->data.meta.data = raw + o; }
++            else { event->data.sysex.length = v; event->data.sysex.data = raw + o; }
++            o += v;
++            break;
++    }
++    *offset = o;
++    return true;
++}
++
++// The track's bytes, checked as ReadTrack checks them: events up to the end of track
++static boolean ReadTrack(midi_track_t *track, FILE *stream)
++{
++    unsigned int offset = 0, last_type = 0;
++    midi_event_t event;
++
++    track->num_events = 0;
++    track->events = NULL;
++    track->raw = NULL;
++    if (!ReadTrackHeader(track, stream)) return false;
++    track->raw = malloc(track->data_len + 1);
++    if (track->raw == NULL || fread(track->raw, 1, track->data_len, stream) != track->data_len) return false;
++    for (;;)
++    {
++        if (!DecodeEvent(track->raw, track->data_len, &offset, &last_type, &event))
++        {
++            fprintf(stderr, "ReadTrack: Error while reading event %i\n", track->num_events);
++            return false;
++        }
++        ++track->num_events;
++        if (event.event_type == MIDI_EVENT_META && event.data.meta.type == MIDI_META_END_OF_TRACK) break;
++    }
++    return true;
++}
++#else
+ static boolean ReadTrack(midi_track_t *track, FILE *stream)
+ {
+     midi_event_t *new_events;
+@@ -484,6 +576,7 @@
+ 
+     return true;
+ }
++#endif
+ 
+ // Free a track:
+ 
+@@ -491,6 +584,11 @@
+ {
+     unsigned int i;
+ 
++#ifdef MIDIFILE_COMPACT
++    free(track->raw);
++    return;
++#endif
++
+     for (i=0; i<track->num_events; ++i)
+     {
+         FreeEvent(&track->events[i]);
+@@ -651,6 +749,10 @@
+     iter->track = &file->tracks[track];
+     iter->position = 0;
+     iter->loop_point = 0;
++#ifdef MIDIFILE_COMPACT
++    iter->offset = iter->last_type = iter->loop_offset = iter->loop_last_type = 0;
++    iter->have_next = 0;
++#endif
+ 
+     return iter;
+ }
+@@ -662,6 +764,38 @@
+ 
+ // Get the time until the next MIDI event in a track.
+ 
++#ifdef MIDIFILE_COMPACT
++// the event at `position` into iter->next (ReadTrack checked every event up to the end of track)
++static midi_event_t *NextEvent(midi_track_iter_t *iter)
++{
++    if (iter->position >= (unsigned int) iter->track->num_events) return NULL;
++    if (!iter->have_next)
++    {
++        iter->after = iter->offset; iter->after_type = iter->last_type;
++        DecodeEvent(iter->track->raw, iter->track->data_len, &iter->after, &iter->after_type, &iter->next);
++        iter->have_next = 1;
++    }
++    return &iter->next;
++}
++
++unsigned int MIDI_GetDeltaTime(midi_track_iter_t *iter)
++{
++    midi_event_t *e = NextEvent(iter);
++    return e ? e->delta_time : 0;
++}
++
++int MIDI_GetNextEvent(midi_track_iter_t *iter, midi_event_t **event)
++{
++    midi_event_t *e = NextEvent(iter);
++    if (!e) return 0;
++    iter->current = *e;                  // the caller may look at it after the next MIDI_GetDeltaTime
++    iter->offset = iter->after; iter->last_type = iter->after_type;
++    iter->have_next = 0;
++    ++iter->position;
++    *event = &iter->current;
++    return 1;
++}
++#else
+ unsigned int MIDI_GetDeltaTime(midi_track_iter_t *iter)
+ {
+     if (iter->position < iter->track->num_events)
+@@ -694,6 +828,7 @@
+         return 0;
+     }
+ }
++#endif
+ 
+ unsigned int MIDI_GetFileTimeDivision(midi_file_t *file)
+ {
+@@ -716,16 +851,26 @@
+ {
+     iter->position = 0;
+     iter->loop_point = 0;
++#ifdef MIDIFILE_COMPACT
++    iter->offset = iter->last_type = iter->loop_offset = iter->loop_last_type = 0;
++    iter->have_next = 0;
++#endif
+ }
+ 
+ void MIDI_SetLoopPoint(midi_track_iter_t *iter)
+ {
+     iter->loop_point = iter->position;
++#ifdef MIDIFILE_COMPACT
++    iter->loop_offset = iter->offset; iter->loop_last_type = iter->last_type;
++#endif
+ }
+ 
+ void MIDI_RestartAtLoopPoint(midi_track_iter_t *iter)
+ {
+     iter->position = iter->loop_point;
++#ifdef MIDIFILE_COMPACT
++    iter->offset = iter->loop_offset; iter->last_type = iter->loop_last_type; iter->have_next = 0;
++#endif
+ }
+ 
+ #ifdef TEST

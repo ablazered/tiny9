@@ -1,0 +1,19 @@
+{
+ "title": "Peanut-GB",
+ "license": "MIT",
+ "source": "https://github.com/deltabeard/Peanut-GB",
+ "commit": "d0bcca771c83a2638c93a9ae61f3d51f226dc905",
+ "files": [
+  {
+   "name": "peanut_gb.h",
+   "url": "https://raw.githubusercontent.com/deltabeard/Peanut-GB/d0bcca771c83a2638c93a9ae61f3d51f226dc905/peanut_gb.h",
+   "sha256": "cf7777068492474d084f7dca0b00724d4dcdeab7f9a6c91a5d3a82e60d1cf728"
+  }
+ ],
+ "license_texts": [
+  {
+   "file": "peanut_gb.h",
+   "header": true
+  }
+ ]
+}

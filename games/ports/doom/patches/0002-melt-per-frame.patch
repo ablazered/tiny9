@@ -1,0 +1,90 @@
+diff -ruN a/doomgeneric/d_main.c b/doomgeneric/d_main.c
+--- a/doomgeneric/d_main.c	2026-12-21 23:34:58.176271702 +0000
++++ b/doomgeneric/d_main.c	2026-12-21 23:34:58.203730742 +0000
+@@ -166,6 +166,35 @@
+ extern  int             showMessages;
+ void R_ExecuteSetViewSize (void);
+ 
++// Tiny9: the screen melt runs one step a call of D_Display instead of a loop that waits for the
++// clock (the engine limits the work of one call, and the picture is shown only after the call). While
++// it runs, the game does not run tics (D_Wiping()), as in the loop of the original; the tics of that
++// time run after it, as they did.
++
++static boolean wipe_running;
++static int wipe_start;
++
++boolean D_Wiping (void)
++{
++    return wipe_running;
++}
++
++static void D_WipeStep (void)
++{
++    int nowtime = I_GetTime ();
++    int tics = nowtime - wipe_start;
++
++    if (tics > 0)
++    {
++        wipe_start = nowtime;
++        if (wipe_ScreenWipe(wipe_Melt, 0, 0, SCREENWIDTH, SCREENHEIGHT, tics))
++            wipe_running = false;
++    }
++    I_UpdateNoBlit ();
++    M_Drawer ();                            // menu is drawn even on top of wipes
++    I_FinishUpdate ();                      // page flip or blit buffer
++}
++
+ void D_Display (void)
+ {
+     static  boolean		viewactivestate = false;
+@@ -174,16 +203,18 @@
+     static  boolean		fullscreen = false;
+     static  gamestate_t		oldgamestate = -1;
+     static  int			borderdrawcount;
+-    int				nowtime;
+-    int				tics;
+-    int				wipestart;
+     int				y;
+-    boolean			done;
+     boolean			wipe;
+     boolean			redrawsbar;
+ 
+     if (nodrawers)
+     	return;                    // for comparative timing / profiling
++
++    if (wipe_running)
++    {
++        D_WipeStep ();
++        return;
++    }
+ 		
+     redrawsbar = false;
+     
+@@ -308,24 +339,9 @@
+     // wipe update
+     wipe_EndScreen(0, 0, SCREENWIDTH, SCREENHEIGHT);
+ 
+-    wipestart = I_GetTime () - 1;
+-
+-    do
+-    {
+-	do
+-	{
+-	    nowtime = I_GetTime ();
+-	    tics = nowtime - wipestart;
+-            I_Sleep(1);
+-	} while (tics <= 0);
+-        
+-	wipestart = nowtime;
+-	done = wipe_ScreenWipe(wipe_Melt
+-			       , 0, 0, SCREENWIDTH, SCREENHEIGHT, tics);
+-	I_UpdateNoBlit ();
+-	M_Drawer ();                            // menu is drawn even on top of wipes
+-	I_FinishUpdate ();                      // page flip or blit buffer
+-    } while (!done);
++    wipe_running = true;
++    wipe_start = I_GetTime () - 1;
++    D_WipeStep ();
+ }
+ 
+ //

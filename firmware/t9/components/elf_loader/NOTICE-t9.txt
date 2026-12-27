@@ -1,0 +1,1 @@
+ESP ELF loader, component elf_loader v2.1.0 of espressif/esp-iot-solution, Apache License 2.0 (license.txt), copied without its tests and tools and without changes.

@@ -1,0 +1,179 @@
+#!/bin/sh
+# t9 - the one command of the repository: build, test, check the page, pack the games, build and flash the firmware.
+#
+#   ./t9 build            the page (web/build.sh): web/dist/index.html
+#   ./t9 test             the native tests (engine/tests/run.sh)
+#   ./t9 page-check       the page in headless Chromium (web/tests/check.py); needs ./t9 build first
+#   ./t9 setup-browser    installs playwright and its Chromium into .venv (for page-check)
+#   ./t9 games            ./t9 build with every game of games/ packed again (PACK_GAMES=1)
+#   ./t9 programs [NAME]  the test.sh of every program and game (or of NAME), one after the other
+#   ./t9 firmware BOARD   the device image of boards/BOARD.json (firmware/t9/build.sh); on the build machine when T9_BUILD_HOST is set
+#   ./t9 flash BOARD      writes that image to the board on the serial port T9_PORT (and the carts and user images of firmware/t9/full.sh when it made them)
+#   ./t9 all              test, games, page-check, programs
+#
+# Environment (all optional unless a command says so):
+#   PY                  a Python with the ziglang package (default: .venv/bin/python of the repository, then python3; when neither
+#                       has it, the first command that needs it creates .venv and installs ziglang==$ZIGLANG_VERSION there)
+#   T9_BROWSER_PY       a Python with playwright, for page-check (default: PY, then python3); PLAYWRIGHT_BROWSERS_PATH names the Chromium folder
+#   OPUS_LIB            the libopus the modem tests need (default: a libopus-1.6.1 under ~/.local/opt when there is one)
+#   T9_BUILD_HOST       ssh name of the build machine for `firmware`; T9_BUILD_WSL = its WSL distribution when it is a Windows machine;
+#                       T9_BUILD_DOCKER = the docker command there (default: "sudo -n docker" with WSL, else docker)
+#   T9_DEBUG_SHELL      1 = the serial test commands in the image (firmware/t9/README.md), also on the build machine
+#   T9_PROF           1 = with T9_DEBUG_SHELL, the `prof` call-family timers in the image (firmware/t9/main/prof.c), also on the build machine
+#   T9_RX_DEBUG         1 = the serial test commands of the receive screen in the image (firmware/t9/main/rxdebug.c), also on the build machine
+#   T9_BOARDS_DIR       a boards folder inside the repository (default boards)
+#   T9_PORT             the serial port of the board for `flash`;  T9_ESPTOOL = the esptool command;  T9_BAUD (default 460800)
+set -eu
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+E="$ROOT/engine"
+die() { echo "t9: $*" >&2; exit 1; }
+
+# HOME: a login shell on a build machine can have a HOME other than the user's own; the caches and libraries are looked for in the real one
+home=$(getent passwd "$(id -un)" 2> /dev/null | cut -d: -f6) || home=
+if [ -n "$home" ] && [ "${HOME:-}" != "$home" ]; then HOME=$home; export HOME; fi
+ZIGLANG_VERSION=0.17.1
+if [ -z "${PY:-}" ]; then
+    for c in "$ROOT/.venv/bin/python" python3; do
+        if "$c" -c "import ziglang" 2> /dev/null; then PY=$c; break; fi
+    done
+fi
+[ -n "${PY:-}" ] && export PY
+# OPUS_LIB: the rx signals of the modem tests depend on the libopus version (1.6.1)
+if [ -z "${OPUS_LIB:-}" ]; then
+    for c in "$HOME"/.local/opt/libopus-1.6.1*/lib/libopus.so.0; do [ -f "$c" ] && { OPUS_LIB=$c; export OPUS_LIB; break; }; done
+fi
+need_py() {
+    if [ -z "${PY:-}" ]; then
+        echo "t9: no Python with the ziglang package: creating $ROOT/.venv and installing ziglang==$ZIGLANG_VERSION (first use only)" >&2
+        [ -x "$ROOT/.venv/bin/python" ] || python3 -m venv "$ROOT/.venv" || die "python3 -m venv failed (on Debian and Ubuntu: apt install python3-venv)"
+        "$ROOT/.venv/bin/python" -m pip install -q "ziglang==$ZIGLANG_VERSION" || die "pip could not install ziglang==$ZIGLANG_VERSION (network?)"
+        PY=$ROOT/.venv/bin/python; export PY
+    fi
+}
+cmd_setup_browser() {
+    need_py
+    "$PY" -m pip install -q playwright && "$PY" -m playwright install chromium || die "could not install playwright and Chromium into $PY"
+}
+
+# the `tiny9` CLI of this machine (cli/dist): build.sh makes the covers of the carts with it, the checks run it
+cmd_kit() {
+    os=$(uname -s | tr 'A-Z' 'a-z'); arch=$(uname -m)
+    case "$os" in darwin) os=macos;; esac; case "$arch" in arm64) arch=aarch64;; amd64) arch=x86_64;; esac
+    kit="$ROOT/cli/dist/tiny9-$os-$arch"
+    # built again when the engine or the tool changed after it: a stale tool lacks the newer API names and fails the program tests
+    if [ ! -x "$kit" ] || [ -n "$(find "$E/core" "$ROOT/cli/src" "$E/tools/api.def" -newer "$kit" | head -n 1)" ]; then sh "$ROOT/cli/build.sh" "$os-$arch"; fi
+}
+cmd_build() { need_py; cmd_kit; sh "$ROOT/web/build.sh"; }
+cmd_test() {           # the modem tests use the reference modem when the repository has one (MODEM_REF, MODEM_PY: tests/run.sh); without it they are skipped
+    need_py
+    if [ -z "${MODEM_REF:-}" ] && [ -d "$ROOT/audio-modem/v2/vectors" ] && [ -x "$ROOT/audio-modem/.venv/bin/python" ]; then
+        export MODEM_REF="$ROOT/audio-modem/v2" MODEM_PY="$ROOT/audio-modem/.venv/bin/python"
+    fi
+    sh "$E/tests/run.sh"
+}
+cmd_games() { need_py; cmd_kit; PACK_GAMES=1 sh "$ROOT/web/build.sh"; }
+
+cmd_page_check() {
+    need_py
+    [ -f "$ROOT/web/dist/index.html" ] || die "no page to check: run ./t9 build first"
+    bpy=${T9_BROWSER_PY:-}
+    if [ -z "$bpy" ]; then
+        for c in "$PY" python3; do "$c" -c "import playwright" 2> /dev/null && { bpy=$c; break; }; done
+    fi
+    [ -n "$bpy" ] || die "page-check needs playwright and Chromium: run ./t9 setup-browser (or set T9_BROWSER_PY=/path/to/python, and PLAYWRIGHT_BROWSERS_PATH when Chromium is not in the default place)"
+    [ -f "$E/build/lua/liero.lua" ] || sh "$ROOT/games/ports/liero/pack.sh"
+    cd "$E" && "$bpy" ../web/tests/check.py
+}
+
+cmd_programs() {
+    need_py
+    only=${1:-}; fail=0
+    for t in "$ROOT"/emulators/*/test.sh "$ROOT"/games/*/*/test.sh; do
+        [ -f "$t" ] || continue
+        name=$(basename "$(dirname "$t")")
+        [ -z "$only" ] || [ "$only" = "$name" ] || continue
+        echo "== $name"
+        sh "$t" || { echo "t9: $name FAILED" >&2; fail=1; }
+    done
+    [ $fail = 0 ] || die "some program tests failed"
+}
+
+board_dir() { BD=${T9_BOARDS_DIR:-boards}; [ -f "$ROOT/$BD/$1.json" ] || die "no board file $BD/$1.json"; }
+
+cmd_firmware() {
+    board=${1:?usage: ./t9 firmware BOARD}; board_dir "$board"
+    if [ -z "${T9_BUILD_HOST:-}" ]; then
+        sh "$ROOT/firmware/t9/build.sh" "$board" "$ROOT/$BD"
+        return
+    fi
+    host=$T9_BUILD_HOST; wsl=${T9_BUILD_WSL:-}
+    docker=${T9_BUILD_DOCKER:-$([ -n "$wsl" ] && echo "sudo -n docker" || echo docker)}
+    ssh_ok() { ssh -o BatchMode=yes "$host" "$@"; }
+    remote() { if [ -n "$wsl" ]; then ssh_ok "wsl -d $wsl -- bash -c \"$1\""; else ssh_ok "$1"; fi; }
+    quiet() { grep -v 'quantum\|store now\|upgraded\|systemd user' || true; }
+    snap=t9snap-$board                                    # one copy per board on the build machine, and one build of a board at a time (every build of the board starts here):
+    mkdir -p "$ROOT/firmware/t9/build"; exec 9> "$ROOT/firmware/t9/build/.lock-$board"   # another build of the same board waits, other boards build in parallel
+    flock 9
+    log="${TMPDIR:-/tmp}/t9-firmware-$board.log"
+    # build outputs stay here
+    ( cd "$ROOT" && tar c --exclude=build --exclude=__pycache__ --exclude=sdkconfig --exclude=dist --exclude='*.o' boards/panels.json boards/colors.json boards/generated "$BD" boards/chips boards/tools engine/core web engine/aot engine/panels engine/third_party engine/tools/sources.sh engine/tools/prelude_code.py engine/tools/prelude_code.c cli/src/keys.c cli/src/keys.h firmware/t9 firmware/bringup/main ) \
+        | remote "rm -rf ~/$snap && mkdir -p ~/$snap && tar x -C ~/$snap" 2>&1 | quiet
+    {
+        echo "set -e"
+        [ -z "$wsl" ] || echo "pgrep dockerd > /dev/null || (setsid nohup sudo -n dockerd --exec-opt native.cgroupdriver=cgroupfs > /tmp/dockerd.log 2>&1 &); for i in \$(seq 60); do sudo -n docker info > /dev/null 2>&1 && break; sleep 1; done"   # WSL: start dockerd by hand and wait for its socket, systemd does not start it reliably
+        echo "cd ~/$snap && rc=0; DOCKER='$docker' ${T9_DEBUG_SHELL:+T9_DEBUG_SHELL=1} ${T9_PROF:+T9_PROF=1} ${T9_RX_DEBUG:+T9_RX_DEBUG=1} sh firmware/t9/build.sh $board ../../$BD > build-$board.log 2>&1 || rc=\$?; tail -40 build-$board.log; echo build.sh rc=\$rc"
+    } | { if [ -n "$wsl" ]; then ssh_ok "wsl -d $wsl -- bash -s"; else ssh_ok "bash -s"; fi; } 2>&1 | quiet | tee "$log" | cut -c1-250
+    grep -q '^build.sh rc=0' "$log" || die "the firmware build failed (log above)"        # build.sh's own checks after the link (PSRAM pages, internal RAM margin, loaders) fail it too
+    out="$ROOT/firmware/t9/build/$board"; mkdir -p "$out"
+    remote "cd ~/$snap/firmware/t9/build/$board && tar c bootloader/bootloader.bin partition_table/partition-table.bin t9.bin" 2> /dev/null | tar x -C "$out"
+    if grep -q '^#define T9_RECEIVER ' "$ROOT/$BD/generated/$board/t9_board.h"; then
+        mkdir -p "$out-rx"; remote "cd ~/$snap/firmware/t9/build/$board-rx && tar c t9.bin" 2> /dev/null | tar x -C "$out-rx"
+        ls -la "$out-rx/t9.bin"
+    fi
+    remote "rm -rf ~/$snap"
+    ls -la "$out/t9.bin"
+}
+
+cmd_flash() {
+    board=${1:?usage: ./t9 flash BOARD}; board_dir "$board"
+    port=${T9_PORT:-}; [ -n "$port" ] || die "set T9_PORT to the serial port of the board"
+    case "$port" in /dev/ttyUSB0) die "refusing /dev/ttyUSB0 (another device)";; esac
+    img="$ROOT/firmware/t9/build/$board"
+    for f in bootloader/bootloader.bin partition_table/partition-table.bin t9.bin; do [ -f "$img/$f" ] || die "no $img/$f: run ./t9 firmware $board first"; done
+    chip=$(sed -n 's/^CONFIG_IDF_TARGET="\(.*\)"/\1/p' "$ROOT/$BD/generated/$board/sdkconfig.board")
+    case "$chip" in esp32) boot=0x1000;; *) boot=0x0;; esac
+    tool=${T9_ESPTOOL:-}
+    if [ -z "$tool" ]; then
+        for c in esptool esptool.py "$ROOT/.venv/bin/esptool"; do command -v "$c" > /dev/null 2>&1 && { tool=$c; break; }; done
+    fi
+    [ -n "$tool" ] || die "no esptool: install it or set T9_ESPTOOL"
+    rx=
+    if grep -q '^#define T9_RECEIVER ' "$ROOT/$BD/generated/$board/t9_board.h"; then
+        [ -f "$img-rx/t9.bin" ] || die "no $img-rx/t9.bin: run ./t9 firmware $board first"
+        offs=$(python3 -c 'import sys; sys.path.insert(0, sys.argv[1]); import carts; t = sys.argv[2]; print(hex(carts.partition_of(t, "rx")[0]), hex(carts.partition_of(t, "otadata")[0]))' "$ROOT/firmware/t9" "$img/partition_table/partition-table.bin")
+        python3 -c 'import sys; open(sys.argv[1], "wb").write(b"\xff" * 0x2000)' "$img/otadata-blank.bin"      # otadata empty: the engine image boots (a table that moved other data over it must not choose an image)
+        rx="${offs% *} $img-rx/t9.bin ${offs#* } $img/otadata-blank.bin"
+    fi
+    vols=                                                  # the carts partition and the user volume that firmware/t9/full.sh made for this board (the user volume holds the games: written, it replaces what the user put there)
+    for v in carts user; do
+        [ -f "$img/$v.img" ] || continue
+        off=$(python3 -c 'import sys; sys.path.insert(0, sys.argv[1]); import carts; print(hex(carts.partition_of(sys.argv[2], sys.argv[3])[0]))' "$ROOT/firmware/t9" "$img/partition_table/partition-table.bin" $v) && vols="$vols $off $img/$v.img"
+    done
+    $tool --chip "$chip" --port "$port" --baud "${T9_BAUD:-460800}" write-flash $boot "$img/bootloader/bootloader.bin" 0x8000 "$img/partition_table/partition-table.bin" 0x10000 "$img/t9.bin" $rx $vols
+}
+
+cmd_all() { cmd_test; cmd_games; cmd_page_check; cmd_programs; }
+
+c=${1:-}; [ $# -eq 0 ] || shift
+case "$c" in
+    build) cmd_build ;;
+    test) cmd_test ;;
+    page-check) cmd_page_check ;;
+    setup-browser) cmd_setup_browser ;;
+    games) cmd_games ;;
+    programs) cmd_programs "$@" ;;
+    firmware) cmd_firmware "$@" ;;
+    flash) cmd_flash "$@" ;;
+    all) cmd_all ;;
+    *) sed -n '2,/^set -eu/p' "$0" | sed '$d;s/^# \{0,1\}//'; [ -z "$c" ] || exit 2 ;;
+esac

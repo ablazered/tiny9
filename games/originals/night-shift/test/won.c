@@ -1,0 +1,3 @@
+/* Renders the last career screen at several moments to build/wo-WxH-N.pgm. Arguments: W H MODEL. */
+#include "host.h"
+int main(int c, char **a) { (void)c; BW = atoi(a[1]); BH = atoi(a[2]); init(); while (!ready) update(); shot.on = 0; cr = (Career){.begun = 1, .model = (u8)atoi(a[3]), .rung = RIVALS, .races = 41, .p = {6, 5, 5, 5}, .kit = 2, .neon = 1}; career_enter(); while (!prep_step(0)) { } career_won(); int n = 0; for (int t = 0; t < 420; t++) { update(); if (t == 50 || t == 130 || t == 230 || t == 400) { draw(); char s[60]; sprintf(s, "build/wo-%s-%d.pgm", a[1], n++); pgm(s); } } pressed = 1 << BTN_A; update(); printf("a button leads to %s\n", mode == CAREER_ && scr == S_HOME ? "the ladder" : "SOMEWHERE ELSE"); return 0; }

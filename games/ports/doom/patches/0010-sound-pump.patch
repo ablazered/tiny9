@@ -1,0 +1,48 @@
+diff -ruN a/doomgeneric/r_main.c b/doomgeneric/r_main.c
+--- a/doomgeneric/r_main.c	2026-12-21 23:34:58.176399603 +0000
++++ b/doomgeneric/r_main.c	2026-12-21 23:34:58.426326350 +0000
+@@ -35,6 +35,9 @@
+ #include "r_local.h"
+ #include "r_sky.h"
+ 
++// Tiny9: the host's sound ring holds 46 ms, less than a picture takes on the console: the host fills it here too
++void DG_PumpSound (void);
++
+ 
+ 
+ 
+@@ -900,11 +903,13 @@
+ 
+     // The head node is the last node output.
+     R_RenderBSPNode (numnodes-1);
++    DG_PumpSound ();
+     
+     // Check for new console commands.
+     NetUpdate ();
+     
+     R_DrawPlanes ();
++    DG_PumpSound ();
+     
+     // Check for new console commands.
+     NetUpdate ();
+diff -ruN a/doomgeneric/w_wad.c b/doomgeneric/w_wad.c
+--- a/doomgeneric/w_wad.c	2026-10-11 14:12:25.000000000 +0100
++++ b/doomgeneric/w_wad.c	2026-12-21 23:34:58.426591575 +0000
+@@ -36,6 +36,9 @@
+ 
+ #include "w_wad.h"
+ 
++// Tiny9: a lump that is read for a picture takes long enough for the sound to run dry (r_main.c)
++void DG_PumpSound (void);
++
+ typedef struct
+ {
+     // Should be "IWAD" or "PWAD".
+@@ -362,6 +365,7 @@
+     }
+ 
+     I_EndRead ();
++    DG_PumpSound ();
+ }
+ 
+ 

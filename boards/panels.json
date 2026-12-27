@@ -1,0 +1,16 @@
+{
+  "ls027b7dh01": { "bus": "spi", "w": 400, "h": 240, "ink": "0x1e1c1c", "paper": "0xeeeeec", "encoder": "panel_ls027b7dh01",
+    "pins": { "sclk": "out", "mosi": "out", "cs": "out", "disp": "out" }, "optional": [], "defaults": { "hz": 4000000, "mode": 0, "cs_active": "high", "max_refresh_hz": 30 } },
+  "st7305-42": { "bus": "spi", "w": 400, "h": 300, "ink": "0x1e1c1c", "paper": "0xd8d8d0", "encoder": "panel_st7305",
+    "pins": { "sclk": "out", "mosi": "out", "cs": "out", "dc": "out", "reset": "out", "te": "in" }, "optional": ["te"], "defaults": { "hz": 8000000, "mode": 0, "cs_active": "low", "max_refresh_hz": 51 } },
+  "st7305-29": { "bus": "spi", "w": 384, "h": 168, "ink": "0x1e1c1c", "paper": "0xd8d8d0", "encoder": "panel_st7305",
+    "pins": { "sclk": "out", "mosi": "out", "cs": "out", "dc": "out", "reset": "out", "te": "in" }, "optional": ["te"], "defaults": { "hz": 8000000, "mode": 0, "cs_active": "low", "max_refresh_hz": 51 } },
+  "st7567": { "bus": "spi", "w": 128, "h": 64, "ink": "0xd8ecff", "paper": "0x04060c", "encoder": "panel_ssd1306",
+    "pins": { "sclk": "out", "mosi": "out", "cs": "out", "dc": "out", "reset": "out" }, "optional": [], "defaults": { "hz": 4000000, "mode": 0, "cs_active": "low" } },
+  "ssd1306": { "bus": "i2c", "w": 128, "h": 64, "ink": "0xffffff", "paper": "0x000000", "encoder": "panel_ssd1306",
+    "pins": { "sda": "io", "scl": "io", "reset": "out" }, "optional": ["reset"], "defaults": { "hz": 400000, "addr": 60 } },
+  "null": { "bus": "none", "w": 400, "h": 240, "ink": "0x1e1c1c", "paper": "0xeeeeec", "encoder": "none",
+    "pins": {}, "optional": [], "defaults": {} },
+  "axs15231b-35": { "bus": "qspi", "w": 480, "h": 320, "ink": "0x1e1c1c", "paper": "0xeeeeec", "color": true, "encoder": "panel_axs15231b",
+    "pins": { "sclk": "out", "cs": "out", "d0": "io", "d1": "io", "d2": "io", "d3": "io", "reset": "out", "bl": "out" }, "optional": ["bl"], "defaults": { "hz": 40000000, "mode": 3, "cs_active": "low", "rotate": 1, "init": 0, "max_refresh_hz": 60 } }
+}

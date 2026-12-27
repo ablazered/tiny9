@@ -1,0 +1,175 @@
+
+]]]=]]===]]==]local n=-256,-256*4,65280^4,-65280,~65280if(not e)e=-1
+function tokenhell(...)return 1.2 ..4 .. .....0end?tokenhell(3)
+?1or 1or 2and 3==4>=4|5~6<<1>><1 ..2 ..3- -1^4^1/1&7
+?   in a product, an acknowledgment in the product documentation would be
+   appreciated but is not required.
+
+   2. Altered source versions must be plainly marked as such, and must not be
+   misrepresented as being the original software.
+
+   3. This notice may not be removed or altered from any source
+   walls.current_level_walls["right"] = right_wall
+   walls.current_level_walls["top"] = top_wall
+end
+
+function walls.update( dt )
+end
+
+function walls.draw()
+   for _, wall in pairs( walls.current_level_walls ) do
+      walls.draw_wall( wall )
+   end
+end
+
+function walls.remove_bonuses_effects()
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+Except as contained in this notice, the name(s) of the above copyright holders
+-- OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+-- SOFTWARE.
+
+LOVELi.Picker = {}
+LOVELi.Picker.__index = LOVELi.Picker
+setmetatable(LOVELi.Picker, LOVELi.View)
+function LOVELi.Picker:new(options) -- LOVELi.Picker LOVELi.Picker:new( { Action<LOVELi.Picker, int? oldvalue, int? newvalue> selectedindexchanged, string[] itemssource, int? selectedindex, string text, bool ismultiline, Font font, Union<"start", "center", "end"> horizontaltextalignment, Union<"start", "center", "end"> verticaltextalignment, LOVELi.Color textcolor, LOVELi.Color backgroundcolor, LOVELi.Color bordercolor, int x, int y, Union<"*", "auto", int> width, Union<"*", "auto", int> height, int minwidth, int maxwidth, int minheight, int maxheight, LOVELi.Thickness margin, Union<"start", "center", "end"> horizontaloptions, Union<"start", "center", "end"> verticaloptions, string name, bool isvisible, bool isenabled, LOVELi.Style style } options)
+   love.graphics.setColor( r, g, b, a )
+end
+
+function walls.construct_walls()
+   local left_wall = walls.new_wall(
+      vector( 0, 0 ),
+      walls.side_walls_thickness,
+      love.graphics.getHeight()
+   )
+   local right_wall = walls.new_wall(
+      vector( walls.right_border_x_pos, 0 ),
+
+This software is provided 'as-is', without any express or implied
+warranty. In no event will the authors be held liable for any damages
+arising from the use of this software.
+
+Permission is granted to anyone to use this software for any purpose,
+including commercial applications, and to alter it and redistribute it
+local vector = require "vector"
+
+local lives_display = {}
+lives_display.position = vector( 680, 500 )
+lives_display.lives = 5
+
+function lives_display.update( dt )
+end
+
+function lives_display.draw()
+   love.graphics.print( "Lives: " .. tostring( lives_display.lives ),
+walls.current_level_walls = {}
+
+function walls.new_wall( position, width, height )
+   return( { position = position,
+	     width = width,
+	     height = height } )
+end
+
+function walls.update_wall( single_wall )
+end
+
+function walls.draw_wall( single_wall )
+   love.graphics.rectangle( 'line',
+--[[
+
+MIT License
+
+Copyright (c) 2019-2021 Love2D Community <love2d.org>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+e=setmetatable({preserved3=3},my_meta)?e["preserved3"]
+g_my_table={preserved1=1,preserved2=2}g_my_table.preserved1+=1?g_my_table["preserved1"]
+g_my_table=setmetatable({preserved3=3},my_meta)?g_my_table["preserved3"]
+local e={assert=assert,add=add}do local _ENV=e assert(add({},1)==1)end do local _ENV={assert=assert,add=add}assert(add({},1)==1)end local e for _ENV in all{{x=1,y=5},{x=2,y=6}}do x+=y+y*x e=deli{2}end assert(e==2)local e={key1=1,key2=2,other=3}e.key1=e.other while 1==0do end while 1==0do sin=cos cos=sin end if 1==2do end if 1==2do sin=cos cos=sin end local e={1},{1,2,3,4}local e,n=1~=2,1,1.2345,4660,4660.33777,-1,-1.2345,-4660.33777,32776,0xf000.f,-39322,-65535.99999local n="hi","hello",'"hi"',"'hello'",'"hi"',"'hi'","","","a\nb","\\","\0¹²³⁴⁵⁶","¹²³⁴⁵⁶⁷","\\\\\\\\\\\\","\n\n\n\n\n\n","¹²³⁴⁵⁶]]"local n=[[]],[[hi]],[['hi']],[["'hi'"]],[["""""'''''hi'''''"""""]],[[♥♥♥♥]],[[]],[[
+dofile("test_setup.lua")
+
+local file1 = [=[
+    return function()
+        log("> Hello, I'm the original version of the function, and I return 5!")
+        return 5
+    end
+]=]
+
+local file2 = [=[
+    return function()
+        log("> Hello, I'm a new version of the function, and I return 10!")
+--[[
+Copyright 2012 Rackspace
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+-- entities/boundary-bottom.lua
+
+local world = require('world')
+
+return function(x_pos, y_pos)
+  local entity = {}
+  entity.body = love.physics.newBody(world, x_pos, y_pos, 'static')
+  entity.shape = love.physics.newRectangleShape(800, 10)
+  entity.fixture = love.physics.newFixture(entity.body, entity.shape)
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS-IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+                end
+            else
+                if v.callback(...) then
+                    return true
+                end
+            end
+        end
+    end
+
+    return false
+end
+
+---------------------------------------
+-- listen event
+-- @string name event name
+    _VERSION     = 'LuaNameGen - Lua Name Generator v1.0.0',
+    _DESCRIPTION = 'A name generator written in Lua',
+    _URL         = 'https://github.com/LukeMS/lua-namegen',
+    _LICENSE     = [[
+MIT LICENSE
+
+Copyright (c) 2017 Lucas Siqueira
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

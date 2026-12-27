@@ -1,0 +1,44 @@
+diff -u a/src/nes_rom.c b/src/nes_rom.c
+--- a/src/nes_rom.c
++++ b/src/nes_rom.c
+@@ -14,6 +14,8 @@
+  * limitations under the License.
+  */
+ 
++/* Modified by Tiny9 (2026-12): nes_crc32_update() is table driven, eight bytes a loop iteration. */
++
+ #include "nes.h"
+ 
+ int nes_rom_stream_error(const nes_t* nes) {
+@@ -25,12 +27,27 @@
+ #endif
+ }
+ 
++/* Tiny9 change: table driven, eight bytes a loop iteration (the same CRC-32 as the bit by bit loop it replaces): the ROM is summed over at load time, and a host that
++ * limits the iterations of a call (1 000 000) cannot afford eight iterations a byte for a ROM of 128 KB or more. */
++static uint32_t nes_crc32_table[256];
++
+ static uint32_t nes_crc32_update(uint32_t crc, const uint8_t* data, size_t len) {
+-    for (size_t i = 0; i < len; i++) {
+-        crc ^= data[i];
+-        for (int j = 0; j < 8; j++)
+-            crc = (crc >> 1u) ^ (0xEDB88320u & (uint32_t)(-(int32_t)(crc & 1u)));
++    if (nes_crc32_table[1] == 0u) {
++        for (uint32_t i = 0; i < 256u; i++) {
++            uint32_t c = i;
++            for (int j = 0; j < 8; j++)
++                c = (c >> 1u) ^ (0xEDB88320u & (uint32_t)(-(int32_t)(c & 1u)));
++            nes_crc32_table[i] = c;
++        }
++    }
++    size_t i = 0;
++#define NES_CRC32_STEP(k) crc = (crc >> 8u) ^ nes_crc32_table[(crc ^ data[i + (k)]) & 0xFFu]
++    for (; i + 8u <= len; i += 8u) {
++        NES_CRC32_STEP(0); NES_CRC32_STEP(1); NES_CRC32_STEP(2); NES_CRC32_STEP(3);
++        NES_CRC32_STEP(4); NES_CRC32_STEP(5); NES_CRC32_STEP(6); NES_CRC32_STEP(7);
+     }
++    for (; i < len; i++) NES_CRC32_STEP(0);
++#undef NES_CRC32_STEP
+     return crc;
+ }
+ 

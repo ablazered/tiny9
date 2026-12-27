@@ -1,0 +1,46 @@
+[
+  {
+    "id": "ekans",
+    "name": "Ekans",
+    "genre": "arcade",
+    "url": "https://github.com/alshapton/ekans",
+    "commit": "c3149817c232c8224d5ff0d551ece5604220051e",
+    "subdir": "source",
+    "author": "alshapton",
+    "license": "MIT",
+    "crank": "none",
+    "cover": {"method": "thresh", "at": 60},
+    "how": "Eat to grow\nWalls and tail end the run",
+    "controls": "d-pad=steer"
+  },
+  {
+    "id": "lonely-tennis",
+    "repo": "lonelytennis",
+    "name": "Lonely Tennis",
+    "genre": "arcade",
+    "url": "https://github.com/robrighter/lonelytennis",
+    "commit": "13be9e17c59e71cb3036a88a0424de464187a477",
+    "subdir": "Source",
+    "author": "Rob Righter",
+    "license": "BSD Zero Clause",
+    "crank": "none",
+    "cover": {"method": "thresh", "at": 60},
+    "how": "Keep the ball in play\nEach return scores",
+    "controls": "up/down=move the racket",
+    "notices": "Font: 'Diamond' (fonts/diamond_12 in the game's sources). Font credit: the Playdate SDK fonts are by Panic Inc. and licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)."
+  },
+  {
+    "id": "2048",
+    "name": "2048",
+    "genre": "puzzle",
+    "url": "https://github.com/hteumeuleu/2048",
+    "commit": "5a9ca6cee3718d896a5274e43f2069c714da57ce",
+    "subdir": "Source",
+    "author": "HTeuMeuLeu",
+    "license": "MIT",
+    "crank": "none",
+    "how": "Slide tiles with the d-pad\nEqual tiles merge\nReach 2048",
+    "controls": "d-pad=slide the tiles A=new game",
+    "notices": "Based on 2048 by Gabriele Cirulli (MIT license): https://github.com/gabrielecirulli/2048\n\nFont: 'Full Circle' (fonts/font-full-circle in the game's sources). Font credit: the Playdate SDK fonts are by Panic Inc. and licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)."
+  }
+]

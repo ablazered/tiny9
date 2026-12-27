@@ -1,0 +1,4 @@
+[
+  {"id": "layer-test", "name": "Layer test", "path": "../emulators/playdate/test/layer", "subdir": "source", "author": "test", "license": "test",
+   "how": "test", "controls": "none"}
+]

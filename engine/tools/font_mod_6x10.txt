@@ -1,0 +1,174 @@
+// Our changes to the X11 misc-fixed 6x10 font (public domain source). Cell 6x10, caps rows 1..7, x-height rows 3..7, descenders rows 8..9.
+// The only changes to the source glyphs are the slashed zero and the symbols/buttons below. Format: tools/mkfont.py.
+font 6 10
+// zero: the source zero with a stroke from lower left to upper right (rows 3..5)
+@ U+0030 1 0
+..#...
+.#.#..
+#..##.
+#.#.#.
+##..#.
+.#.#..
+..#...
+// the source font's period, colon and semicolon dots are 3x3 crosses; drawn as 1x2 dots like the 6x12 font (rows 6..7 = the baseline)
+@ U+002E 6 .
+..#...
+..#...
+@ U+003A 3 :
+..#...
+..#...
+......
+..#...
+..#...
+@ U+003B 3 ;
+..#...
+..#...
+......
+..#...
+..#...
+.#....
+// ---- symbols and button icons (drawn here: the source font lacks them)
+@ U+2605 1 ★
+..#...
+..#...
+#####.
+.###..
+.###..
+.#.#..
+#...#.
+// ---- button icons: a filled disc 6 wide, the letter (4 wide, 7 rows, cell rows 0..8) knocked out so that it reads as A B X Y in one cell; arrows and triangles keep a blank column at both sides
+@ U+24B6 0 Ⓐ
+.####.
+##..##
+##..##
+#.##.#
+#.##.#
+#....#
+#.##.#
+#.##.#
+.####.
+@ U+24B7 0 Ⓑ
+.####.
+#...##
+#.##.#
+#.##.#
+#...##
+#.##.#
+#.##.#
+#...##
+.####.
+@ U+24CD 0 Ⓧ
+.####.
+#.##.#
+#.##.#
+##..##
+##..##
+##..##
+#.##.#
+#.##.#
+.####.
+@ U+24CE 0 Ⓨ
+.####.
+#.##.#
+#.##.#
+##..##
+##..##
+##..##
+##..##
+##..##
+.####.
+@ U+2261 1 ≡
+.###..
+#####.
+#...#.
+#####.
+#...#.
+#####.
+#...#.
+.###..
+@ U+25D0 1 ◐
+.###..
+##..#.
+##..#.
+##..#.
+##..#.
+##..#.
+##..#.
+.###..
+@ U+2715 2 ✕
+##.##.
+.###..
+..#...
+.###..
+##.##.
+@ U+2191 1 ↑
+..##..
+.####.
+..##..
+..##..
+..##..
+..##..
+..##..
+@ U+2193 1 ↓
+..##..
+..##..
+..##..
+..##..
+..##..
+.####.
+..##..
+@ U+2192 2 →
+...#..
+...##.
+.####.
+...##.
+...#..
+@ U+2190 2 ←
+..#...
+.##...
+.####.
+.##...
+..#...
+@ U+25B2 3 ▲
+..##..
+..##..
+.####.
+.####.
+@ U+25BC 3 ▼
+.####.
+.####.
+..##..
+..##..
+@ U+25BA 1 ►
+.#....
+.##...
+.###..
+.####.
+.###..
+.##...
+.#....
+@ U+25C4 1 ◄
+....#.
+...##.
+..###.
+.####.
+..###.
+...##.
+....#.
+// ---- added: the source lacks Kazakh Ң ң; the letter Н / н with a tail to the lower right (descender row 8)
+@ U+04A2 1 Ң
+#...#.
+#...#.
+#...#.
+#####.
+#...#.
+#...#.
+#...#.
+....##
+@ U+04A3 3 ң
+#...#.
+#...#.
+#####.
+#...#.
+#...#.
+....##

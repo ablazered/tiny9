@@ -1,0 +1,65 @@
+diff -u a/inc/nes_default.h b/inc/nes_default.h
+--- a/inc/nes_default.h
++++ b/inc/nes_default.h
+@@ -13,6 +13,7 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
++/* Modified by Tiny9 (2026-12): NES_COLOR_DEPTH 8 (a pixel is one byte: 0 for the backdrop, else the NES colour number 0-63 plus 1). */
+ #pragma once
+ 
+ #include <stdint.h>
+@@ -94,6 +95,7 @@
+ #endif
+ 
+ /* Color depth:
++ * - 8: one byte a pixel, 0 for the backdrop (palette entry $3F00 and its mirrors), else the NES colour number 0-63 plus 1 (Tiny9 change: the program owns the RGB table)
+  * - 16: RGB565
+  * - 32: ARGB8888
+  */
+@@ -101,7 +103,9 @@
+ #define NES_COLOR_DEPTH         (32)
+ #endif
+ 
+-#if (NES_COLOR_DEPTH == 32)
++#if (NES_COLOR_DEPTH == 8)
++#define nes_color_t uint8_t
++#elif (NES_COLOR_DEPTH == 32)
+ #define nes_color_t uint32_t
+ #elif (NES_COLOR_DEPTH == 16)
+ #define nes_color_t uint16_t
+diff -u a/src/nes.c b/src/nes.c
+--- a/src/nes.c
++++ b/src/nes.c
+@@ -15,6 +15,7 @@
+  */
+ 
+ /* Modified by Tiny9 (2026-12): nes_run() is split into nes_run_start() and nes_run_frame() (one frame a call, the fraction of a CPU cycle kept in nes_t). */
++/* Modified by Tiny9 (2026-12): with NES_COLOR_DEPTH 8 a pixel is 0 for the backdrop, else the NES colour number plus 1. */
+ 
+ #include "nes.h"
+ 
+@@ -34,7 +35,12 @@
+ //https://www.nesdev.org/pal.txt
+ 
+ static nes_color_t nes_palette[]={
+-#if (NES_COLOR_DEPTH == 32) // ARGB8888
++#if (NES_COLOR_DEPTH == 8) // Tiny9 change: the NES colour number plus 1 (the program maps it to RGB; 0 is the backdrop, see nes_palette_generate)
++    1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16,
++    17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32,
++    33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48,
++    49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64,
++#elif (NES_COLOR_DEPTH == 32) // ARGB8888
+     0xFF757575, 0xFF271B8F, 0xFF0000AB, 0xFF47009F, 0xFF8F0077, 0xFFAB0013, 0xFFA70000, 0xFF7F0B00, 0xFF432F00, 0xFF004700, 0xFF005100, 0xFF003F17, 0xFF1B3F5F, 0xFF000000, 0xFF000000, 0xFF000000,
+     0xFFBCBCBC, 0xFF0073EF, 0xFF233BEF, 0xFF8300F3, 0xFFBF00BF, 0xFFE7005B, 0xFFDB2B00, 0xFFCB4F0F, 0xFF8B7300, 0xFF009700, 0xFF00AB00, 0xFF00933B, 0xFF00838B, 0xFF000000, 0xFF000000, 0xFF000000,
+     0xFFFFFFFF, 0xFF3FBFFF, 0xFF5F97FF, 0xFFA78BFD, 0xFFF77BFF, 0xFFFF77B7, 0xFFFF7763, 0xFFFF9B3B, 0xFFF3BF3F, 0xFF83D313, 0xFF4FDF4B, 0xFF58F898, 0xFF00EBDB, 0xFF000000, 0xFF000000, 0xFF000000,
+@@ -179,6 +185,9 @@
+         nes->nes_ppu.palette[i] = nes_palette[index];
+ #endif
+     }
++#if (NES_COLOR_DEPTH == 8)
++    nes->nes_ppu.palette[0] = 0;    /* Tiny9 change: the backdrop is pixel 0, its colour is palette_indexes[0] */
++#endif
+     for (uint8_t i = 1; i < 8; i++){
+         nes->nes_ppu.palette[4 * i] = nes->nes_ppu.palette[0];
+     }

@@ -1,0 +1,13 @@
+-- name: Ballerburg
+-- id: ballerburg
+-- how: Hit the enemy King
+--   Wind bends every shot
+--   Powder room hit: all powder lost
+--   Mines earn gold every round
+--   High taxes drive people away
+-- controls: up/down=angle left/right=powder A=fire Y=next gun X=market B=ask the King
+-- difficulty: easy normal hard expert
+-- shelf: Featured
+-- screen: min 240x168
+-- Ballerburg by Eckhard Kruse, Atari ST, 1987, version of 22.10.89, public domain: https://www.eckhardkruse.net/atari_st/baller.html
+-- "B1:123" is BALLER1.C line 123, "B2:123" is BALLER2.C line 123 (orig/).

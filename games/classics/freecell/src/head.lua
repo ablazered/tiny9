@@ -1,0 +1,14 @@
+-- name: FreeCell
+-- id: freecell
+-- how: All 52 cards to the homes
+--   Homes: A to K, one suit
+--   Columns: down, alternating colors
+--   Hollow suits are red
+--   A cell holds one card
+--   More free places: longer runs
+--   Ⓐ lifts, Ⓐ again puts down
+--   Arrows: another place
+--   Ⓧ shows a move that wins
+-- controls: dpad=cursor a=lift/put b=put back x=hint y=undo start=menu
+-- screen: min 240x168
+-- shelf: Classics

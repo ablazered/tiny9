@@ -1,0 +1,127 @@
+{
+ "database": "tracker modules with a free license: the Public Domain and CC BY 4.0 modules are the files The Mod Archive serves (api.modarchive.org), as the module's page there states the license, pinned by SHA-256 and fetched at build (checked in .scratch/examples/music/REPORT.md). A module with a \"file\" instead of a \"url\" is a file of this repository (modules/), checked against its SHA-256 at build",
+ "modules": [
+  {
+   "id": "mountain-king",
+   "name": "In the Hall of the Mountain King",
+   "author": "Tiny9, after Edvard Grieg",
+   "year": 2026,
+   "license": "MIT",
+   "license_statement": "The arrangement is licensed under the MIT license, like the Tiny9 repository. It uses 4 samples from \"dovregubbens chip\" by Mikromission (Øystein Roghell, 1994), whose module says \"use anywhere !!\". The melody is by Edvard Grieg (Peer Gynt, public domain).",
+   "source": "Tiny9 repository, emulators/music/modules/mountain-king.xm",
+   "file": "modules/mountain-king.xm",
+   "sha256": "e90a24ec2cf2559871f9aedff5bbab047069b8d7c2906b8dd39a671fbb4470e0",
+   "ext": "xm",
+   "notices": [
+    "Made for Tiny9 after Edvard Grieg's \"In the Hall of the Mountain King\" (Peer Gynt, 1875).",
+    "MIT license: https://opensource.org/license/mit"
+   ]
+  },
+  {
+   "id": "key-generators",
+   "name": "Key Generators",
+   "author": "Drozerix",
+   "year": 2013,
+   "license": "Public Domain",
+   "license_statement": "Licensed under the Public Domain license",
+   "source": "https://modarchive.org/index.php?request=view_by_moduleid&query=173939",
+   "url": "https://api.modarchive.org/downloads.php?moduleid=173939",
+   "sha256": "872feb60b76e5e8ae0a8149e4da5fec63f1db1670b3355ab32da02a2d32af0f6",
+   "ext": "xm",
+   "notices": [
+    "Public domain dedication: https://creativecommons.org/licenses/publicdomain/"
+   ]
+  },
+  {
+   "id": "mecanum-overdrive",
+   "name": "Mecanum Overdrive",
+   "author": "Drozerix",
+   "year": 2014,
+   "license": "Public Domain",
+   "license_statement": "Licensed under the Public Domain license",
+   "source": "https://modarchive.org/index.php?request=view_by_moduleid&query=175349",
+   "url": "https://api.modarchive.org/downloads.php?moduleid=175349",
+   "sha256": "d2034b040791796661210e4814575ce72576a7a5e41a5f2b8557569cdc0dfda9",
+   "ext": "xm",
+   "notices": [
+    "Public domain dedication: https://creativecommons.org/licenses/publicdomain/"
+   ]
+  },
+  {
+   "id": "past-never-come-back",
+   "name": "Past Never Come Back",
+   "author": "JAM",
+   "year": 2009,
+   "license": "Public Domain",
+   "license_statement": "Licensed under the Public Domain license",
+   "source": "https://modarchive.org/index.php?request=view_by_moduleid&query=166536",
+   "url": "https://api.modarchive.org/downloads.php?moduleid=166536",
+   "sha256": "51180e8e134aa93cec5263b2ae0aeb1055131c0529f005a2790fcc4a52282483",
+   "ext": "xm",
+   "notices": [
+    "Public domain dedication: https://creativecommons.org/licenses/publicdomain/"
+   ]
+  },
+  {
+   "id": "speedchip",
+   "name": "SpeedChip",
+   "author": "Katie Cadet",
+   "year": 2012,
+   "license": "Public Domain",
+   "license_statement": "Licensed under the Public Domain license",
+   "source": "https://modarchive.org/index.php?request=view_by_moduleid&query=172462",
+   "url": "https://api.modarchive.org/downloads.php?moduleid=172462",
+   "sha256": "354e86b3264f32864fe55d329de0d6a6b80e7744e19b2d0ad4c58ab039334226",
+   "ext": "s3m",
+   "notices": [
+    "Public domain dedication: https://creativecommons.org/licenses/publicdomain/"
+   ]
+  },
+  {
+   "id": "something-sinister",
+   "name": "Something Sinister",
+   "author": "ant512",
+   "year": 2019,
+   "license": "CC BY 4.0",
+   "license_statement": "Licensed under the Attribution license",
+   "source": "https://modarchive.org/index.php?request=view_by_moduleid&query=186833",
+   "url": "https://api.modarchive.org/downloads.php?moduleid=186833",
+   "sha256": "64a3f4d2224bf5978ae80249a5653e098fe19ad43cd0d1a40f8ca9ca56b16a06",
+   "ext": "xm",
+   "notices": [
+    "Creative Commons Attribution 4.0: https://creativecommons.org/licenses/by/4.0/",
+    "The module is played as the file is, without changes."
+   ]
+  },
+  {
+   "id": "bassline-techno",
+   "name": "Bassline Techno",
+   "author": "Katie Cadet",
+   "year": 2014,
+   "license": "Public Domain",
+   "license_statement": "Licensed under the Public Domain license",
+   "source": "https://modarchive.org/index.php?request=view_by_moduleid&query=175335",
+   "url": "https://api.modarchive.org/downloads.php?moduleid=175335",
+   "sha256": "dc27662c5258cec6999e4879438eff21c1ffab822d6223502cdb05df1502fa96",
+   "ext": "xm",
+   "notices": [
+    "Public domain dedication: https://creativecommons.org/licenses/publicdomain/"
+   ]
+  },
+  {
+   "id": "absolute-xtc",
+   "name": "Absolute XTC",
+   "author": "m0d (Greg Tuby)",
+   "year": 1996,
+   "license": "Public Domain",
+   "license_statement": "Licensed under the Public Domain license",
+   "source": "https://modarchive.org/index.php?request=view_by_moduleid&query=32703",
+   "url": "https://api.modarchive.org/downloads.php?moduleid=32703",
+   "sha256": "7e8bcfb9e61219cca850c41627b538d5ea123c9d6b077056d2867dd08a16eaa6",
+   "ext": "mod",
+   "notices": [
+    "Public domain dedication: https://creativecommons.org/licenses/publicdomain/"
+   ]
+  }
+ ]
+}

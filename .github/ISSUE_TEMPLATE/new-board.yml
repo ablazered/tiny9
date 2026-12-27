@@ -1,0 +1,38 @@
+name: New board
+description: Propose or request support for a board, a chip or a display.
+labels: [board]
+body:
+  - type: input
+    id: board
+    attributes:
+      label: Board name and chip
+      description: For example "ESP32-S3 with an LS027B7DH01 400x240 display".
+    validations:
+      required: true
+  - type: dropdown
+    id: status
+    attributes:
+      label: How well do you know this board?
+      options:
+        - Wired and tested with the engine (verified)
+        - Built from datasheets, not wired (documented)
+        - Only a request, I have no board yet (unverified)
+    validations:
+      required: true
+  - type: textarea
+    id: hardware
+    attributes:
+      label: Hardware
+      description: Display controller and size, button pins, audio part, battery, flash and PSRAM sizes. A link to the schematic or the vendor page helps.
+    validations:
+      required: true
+  - type: textarea
+    id: file
+    attributes:
+      label: Board file
+      description: The `boards/<id>.json` you wrote, or what `python3 boards/tools/board_gen.py` reports for it. See boards/README.md.
+  - type: textarea
+    id: result
+    attributes:
+      label: What you ran
+      description: The result of `./t9 firmware <id>` and of running the image, if you did.

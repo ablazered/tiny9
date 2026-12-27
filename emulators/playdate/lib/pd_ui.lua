@@ -1,0 +1,1 @@
+-- playdate.ui is an empty module so that boot can require it. Gridview and the crank indicator are not supported.

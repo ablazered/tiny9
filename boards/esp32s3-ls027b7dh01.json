@@ -1,0 +1,92 @@
+{
+  "id": "esp32s3-ls027b7dh01",
+  "name": "ESP32-S3 N16R8 module with a 2.7 inch LS027B7DH01 memory LCD 400x240",
+  "status": "documented",
+  "default": true,
+  "note": "Example board: an ESP32-S3 module with 16 MB flash and 8 MB octal PSRAM, an LS027B7DH01 on SPI2 (IO_MUX pins), 11 buttons to ground, I2S amplifier and microphone, a battery divider. Copy it and change the pins to your wiring.",
+  "chip": "esp32s3",
+  "limits": {
+    "heap_kb": 2624,
+    "pool_kb": 768,
+    "file_max_kb": 448,
+    "body_kb": 1216,
+    "store_kb": 7168,
+    "save_kb": 64,
+    "wasm": true,
+    "modem": true
+  },
+  "hardware": {
+    "flash_mb": 16,
+    "psram": {
+      "mode": "octal",
+      "mhz": 80,
+      "mb": 8
+    },
+    "panels": [
+      {
+        "variant": "esp32s3-ls027b7dh01-400x240",
+        "name": "ESP32-S3 + LS027B7DH01 400x240",
+        "panel": "ls027b7dh01",
+        "bus": {
+          "host": 1,
+          "sclk": 12,
+          "mosi": 11,
+          "cs": 10,
+          "disp": 9
+        }
+      }
+    ],
+    "buttons": {
+      "active": "low",
+      "pull": "internal",
+      "map": {
+        "up": 4,
+        "down": 5,
+        "left": 6,
+        "right": 7,
+        "a": 15,
+        "b": 16,
+        "x": 17,
+        "y": 18,
+        "start": 8,
+        "select": 2,
+        "menu": 47
+      }
+    },
+    "audio": {
+      "i2s": 0,
+      "bclk": 42,
+      "ws": 41,
+      "dout": 40,
+      "din": 39,
+      "rate": 44100
+    },
+    "power": {
+      "battery_adc": 1,
+      "divider": 2.0,
+      "atten_db": 12,
+      "full_mv": 4200,
+      "empty_mv": 3300,
+      "low_mv": 3500
+    },
+    "reserved": {
+      "19": "USB D-",
+      "20": "USB D+",
+      "43": "UART0 TX",
+      "44": "UART0 RX",
+      "35": "octal PSRAM",
+      "36": "octal PSRAM",
+      "37": "octal PSRAM",
+      "0": "strapping (BOOT)",
+      "3": "strapping",
+      "45": "strapping",
+      "46": "strapping",
+      "38": "module LED",
+      "48": "module RGB LED"
+    },
+    "sdkconfig": [
+      "CONFIG_FREERTOS_HZ=100",
+      "CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y"
+    ]
+  }
+}

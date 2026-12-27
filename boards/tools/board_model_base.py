@@ -1,0 +1,2 @@
+class BoardError(Exception):
+    pass

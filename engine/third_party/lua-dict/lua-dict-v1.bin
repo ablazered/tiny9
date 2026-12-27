@@ -1,0 +1,817 @@
+-- title:	TICuare
+-- author:	Crutiatix
+-- desc:	UI library for TIC-80 v0.8.0
+-- script:	lua
+-- input:	gamepad
+
+ticuare={name="ticuare",elements={},z=1,hz=nil}ticuare.__index=ticuare;ticuare.me={nothing=0,click=1,noclick=2,none=3}local a={__index=ticuare}local function b(c,d,e,f,g,h)return c>e and c<e+g and d>f and d<f+h end;local function i(j,k,l)for m,n in pairs(k)do if type(n)=="table"then if type(j[m]or false)=="table"then i(j[m]or{},k[m]or{},l)else if not j[m]or l then j[m]=n end end else if not j[m]or l then j[m]=n end end end;return j end;local function o(p,q)if p==nil and q==nil then for r=0,15 do poke4(0x3FF0*2+r,r)end else poke4(0x3FF0*2+p,q)end end;local function s(t)local u={}local function v(t)if type(t)~="table"then return t elseif u[t]then return u[t]end;local w={}u[t]=w;for r,n in pairs(t)do w[v(r)]=v(n)end;return setmetatable(w,getmetatable(t))end;return v(t)end;function ticuare.print(x,e,f,y,h,z)local A,B,C=0,0,0;for D in x:gmatch("([^\n]+)")do C=C+1;A=print(D,e,f+(C-1)*h,y,z)if A>B then B=A end end;return A,C*h end;function ticuare.font(x,e,f,y,h,E,F)local A,B,C=0,0,0;for D in x:gmatch("([^\n]+)")do C=C+1;if type(E)=="table"and type(E[1])=="table"then for G,H in ipairs(E[1])do if type(y)=="table"then o(H,y[G])else o(H,y)end end else o(E[1],y)end;A=font(D,e,f+(C-1)*h,E[2],F)o()if A>B then B=A end end;return A,C*h end;function ticuare.element(I,J)if not J then J=I;I="element"end;local K=J;setmetatable(K,ticuare)K.hover,K.click=false,false;K.activity=J.activity or true;K.drag=J.drag or{activity=false}K.align=J.align or{x=0,y=0}K.visibility=J.visibility or true;if K.content then if not K.content.scroll then K.content.scroll={x=0,y=0}end;K.content.w,K.content.h=K.content.w or K.w,K.content.h or K.h end;K.type,K.z=I,ticuare.z;ticuare.z=ticuare.z+1;ticuare.hz=ticuare.z;table.insert(ticuare.elements,K)return K end;function ticuare.Element(L)return ticuare.element("element",L)end;function ticuare.Style(L)return L end;function ticuare.Group()local M={type="group",elements={}}setmetatable(M,ticuare)return M end;function ticuare:updateSelf(N)if N.mouse_x and N.mouse_y and N.event then mouse_x=N.mouse_x;mouse_y=N.mouse_y;mouse_press=N.press;mouse_event=N.event;local O,P,Q,R,S,T,U;local V,W,X=ticuare.me,self.x-(self.align.x==1 and self.w*.5 or(self.align.x==2 and self.w or 0)),self.y-(self.align.y==1 and self.h*.5-1 or(self.align.y==2 and self.h-1 or 0))O=mouse_event~=V.none and mouse_press or false;P=b(mouse_x,mouse_y,W,X,self.w,self.h)Q=mouse_event~=V.none and P or false;R,S=self.hover,self.hold;self.hover=Q or self.drag.activity and ticuare.draging_obj and ticuare.draging_obj.obj==self;self.ho   {00, 00, 00, 00, 00, 00, 00, 00},
+   {21, 21, 22, 23, 24, 25, 26, 26},
+   {31, 31, 32, 33, 34, 35, 36, 36},
+   {41, 41, 42, 43, 44, 45, 46, 46},
+   {11, 11, 12, 13, 14, 15, 16, 16},
+   {00, 00, 00, 00, 00, 00, 00, 00},
+   {00, 00, 00, 00, 00, 00, 00, 00}
+local Mouse = require(SLAB_PATH .. '.Internal.Input.Mouse')
+local Stats = require(SLAB_PATH .. '.Internal.Core.Stats')
+local Style = require(SLAB_PATH .. '.Style')
+local Tooltip = require(SLAB_PATH .. '.Internal.UI.Tooltip')
+local Window = require(SLAB_PATH .. '.Internal.UI.Window')
+end
+function love.mousemoved(x, y, dx, dy, istouch)
+  layoutmanager:mousemoved(x, y, dx, dy, istouch)
+end
+function love.wheelmoved(dx, dy)
+  layoutmanager:wheelmoved(dx, dy)
+end
+function love.joystickhat(joystick, hat, direction)
+	layoutmanager:joystickhat(joystick, hat, direction)
+end
+
+function bricks.add_to_current_level_bricks( brick )
+   table.insert( bricks.current_level_bricks, brick )
+end
+
+function bricks.update_brick( single_brick )   
+end
+
+function bricks.draw_brick( single_brick )
+   love.graphics.rectangle( 'line',
+			    single_brick.position_x,
+		self.desiredwidth = self:getwidth()
+	end
+	if self:getheight() == "*" then
+		self.desiredheight = math.min(self:getmaxheight(), math.max(self:getminheight(), availableheight - self:getmargin():getvertical() ) )
+	elseif self:getheight() == "auto" then
+		self.desiredheight = self:getimage():getHeight()
+local function roo(a,i) local f = function () a += 1; return a end
+  if i and i > 0 then return f,roo(a*2,i-1) else return f end end
+local r,s,t1,t2 = roo(10),roo(20),roo(30,1)
+assert(r()==11 and s()==21 and roo(0)()==1 and t1()==31 and t2()==61
+  and r()==12 and s()==22 and roo(0)()==1 and t1()==32 and t2()==62, 60)
+assert(-2^4==-16 and (-2)^4==16,42)
+assert(1!=2 and 1~=2 or assert(false,43),43.1)
+x={f=function(u) return u.z end,z=3}
+assert(x:f()==3 and x.f{z=4}==4,44)
+setmetatable(x,{__index=function(o,k) return k end})
+assert(x.boo==--[[member]]"boo",45)
+x.g=x
+function x.g.g.z(x) return x end; assert(x.z(false)==false,46)
+assert(a==3 and c==1 and b['n']==2 and b[1]==4,8)
+do local a=a+1 assert(a==4,9) 
+   local a=a*2 assert(a==8,9.1) end assert(a==3,9.2)
+local z=_ENV; assert(z==_ENV,10)
+local z; assert(z==nil,11)
+function f() return 1,2,3 end
+local u,v,w,x,y,z = 0,f()
+assert(u==0 and v==1 and w==2 and x==3 and y==nil and z==nil,12)
+--[[
+The MIT License
+
+Copyright (C) 2021 - 2026 Tony Wang
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+  54, -- ▒██▒██▒▒
+  73, -- █▒▒█▒▒█▒
+  65, -- █▒▒▒▒▒█▒
+  34, -- ▒█▒▒▒█▒▒
+  20, -- ▒▒█▒█▒▒▒
+   8, -- ▒▒▒█▒▒▒▒
+   0  -- ▒▒▒▒▒▒▒▒
+)
+-->spr0: print"⁶@56000003⁸x⁸⁶c0ᵉb"for i=0,448,64do memcpy(i,24576+i,4)end cstore()
+	    i * wall_horizontal_tile_width
+   	 love.graphics.draw(
+	    image, horizontal_quad,
+	    single_wall.position.x + shift_x, single_wall.position.y )
+      end
+   elseif single_wall.layout == 'left' then 
+      local repeat_n_times = math.floor(
+         (single_wall.height - topright_corner_tile_height) /
+a,b = f(1,2),3; assert(a==1 and b==3,15)
+assert(pack(f(1,2,nil,3,nil,nil)).n==6,16)
+function f(...) return ..., ..., ... end
+assert(pack(f(1,2,3)).n == 5,17)
+for i=1,3 do assert(select(i,f(1,2,3))==1,18) end
+assert(select(4,f(1,2,3))==2,19)
+j=0; for i=5,1,-2 do j=1 assert(i==5 or i==3 or i==1,20) end assert(j==1,20.5)
+function M.load_interstitial(callback)
+    module_callback = callback
+    callback_once_delay(helper.success())
+end
+
+---Check if the interstitial ads is loaded
+---@return boolean
+function M.is_interstitial_loaded()
+    return true
+end
+
+---Check if the banner is set up
+        return
+    end
+
+    for i = 1, #(self.children) do
+        local child = self.children[i]
+
+        if child == element then
+            table.remove(self.children, i)
+            child.parent = nil
+            return
+        end
+    end
+end
+
+function DOM.Element:append_child(element)
+
+Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+local b=1 do function spb() return b end
+local b=2 assert(spb()==1, 64) end
+do local i,c = 1,2 ::_1:: assert(c==2, 65);
+   if (i>1) assert(fff()==4 and c==2, 66) goto out
+   local c=3; fff = function () c += 1 return c end
+   i+=1 goto _1
+end ::out::
+do local i=1 ::_1:: local x=i ff=fff fff=function() x += 1 return x end
+function Label:new(name)
+	local self = {}
+	setmetatable(self,Label)
+	if name ~= nil then self.name = name end
+	return self
+end
+setmetatable(Label,{__index = UIElement})
+
+function Label:draw()
+	local cr,cg,cb,ca = love.graphics.getColor()
+	l_gfx.setColor(self.colorFont)
+    t.modules.physics = true            -- Enable the physics module (boolean)
+    t.modules.sound = true              -- Enable the sound module (boolean)
+    t.modules.system = true             -- Enable the system module (boolean)
+    t.modules.timer = true              -- Enable the timer module (boolean), Disabling it will result 0 delta time in love.update
+	return uid
+end
+
+--=========================SPAWN====================================
+--------------------------------------------------------------------
+
+function M.is_empty(uid, model)
+	return true
+end
+
+function M.try_insert_item(uid, model, item_uid)
+	local self = model.objects[uid]
+          return true
+        end
+        if br >= 1 and board[br][bc] ~= 0 then
+          return true
+        end
+      end
+    end
+  end
+  return false
+end
+
+function M.lock(board, piece)
+  for r = 1, 4 do
+    for c = 1, 4 do
+      if piece.grid[r][c] == 1 then
+   topleft_corner_tile_y_pos,
+   topleft_corner_tile_width,
+   topleft_corner_tile_height,
+   tileset_width, tileset_height )
+
+walls.side_walls_thickness = 34
+walls.top_wall_thickness = 26
+walls.right_border_x_pos = 576
+walls.current_level_walls = {}
+
+
+function walls.new_wall( position, width, height, layout )
+-- in the Software without restriction, including without limitation the rights
+-- to use, copy, modify, merge, publish, distribute, sublicense, and/or sell		
+-- copies of the Software, and to permit persons to whom the Software is
+-- furnished to do so, subject to the following conditions:
+repeat j+=1; k-=1 until j==1 or j==3
+assert(j==3 and k==1,33)
+function f() return end; function g() end
+assert(f()==nil and pack(f()).n==0,34)
+assert(g()==nil and pack(g()).n==0,35)
+function h(...) return ... end
+a={1,2,a=1;b=2;3;4,[12]=4,h(5,6,nil,8)}
+assert(a[1]==1 and a[2]==2 and a[3]==3 and a[4]==4 and a[5]==5 and a[6]==6,36)
+  i+=1 if(i==3) goto out2 else goto _1
+end ::out2::
+assert(fff()==3 and fff()==4 and ff()==2 and fff()==5 and ff()==3,67)
+do goto foo local bah ::foo::;; end
+if (1==1);
+local o=0 function ord(i,ret) assert(o==i,68); o+=1; return ret end
+local res = {}; ord(0,res).x, ord(1,res).x = ord(2,2), ord(3,function() return 3 end) (ord(4,1), ord(5,1))
+    t.console = false                   -- Attach a console (boolean, Windows only)
+    t.accelerometerjoystick = true      -- Enable the accelerometer on iOS and Android by exposing it as a Joystick (boolean)
+    t.externalstorage = false           -- True to save files (and read from the save directory) in external storage on Android (boolean)
+SOFTWARE.
+]]
+
+local cwd = (...):match('(.*lovector).-$') .. "."
+local PathBuilder = require(cwd .. "pathbuilder")
+local common = require(cwd .. "svg.common")
+
+local renderer = {}
+
+function renderer:empty(svg, options)
+    local x = tonumber(common.get_attr(self, "x", "0"), 10)
+    end
+  end
+end
+
+function _update60()
+  s.update()
+end
+
+function _draw()
+  cls()
+  s.draw(vp)
+
+  print(flr(stat(0)) .. ' kib', 5, 5, 0x7)
+  print(flr(stat(1)*100) .. '% ' .. stat(7) .. 'fps', 5, 15, 0x7)
+  rect(0, 0, 127, 127, 0x7)
+end
+    return handler(table.unpack(params))
+  end
+end
+
+local function create_transition(name)
+  local can, to, from, params
+
+  local function transition(self, ...)
+    can, to = self:can(name)
+    from = self.currentName
+
+    if type(to) == "function" then
+      to = to(self, name, from)
+--[[--------------------------------------------------
+	Helium UI by qfx (qfluxstudios@gmail.com)
+	Copyright (c) 2021 Elmārs Āboliņš
+	https://github.com/qeffects/helium
+----------------------------------------------------]]
+local path = string.sub(..., 1, string.len(...) - string.len(".core.stack"))
+  })
+end
+
+function M.get_tileset(params)
+  local sprite, err = base.get_sprite()
+  if err then return err end
+
+  local layer_name, e1 = base.require_string(params, "layer")
+  if e1 then return e1 end
+
+  local layer = base.find_layer(sprite, layer_name)
+  if not layer then return base.error_layer_not_found(layer_name) end
+  State.y = State.y + State.vy * dt
+  if State.x < 8 or State.x > usagi.GAME_W - 8 then State.vx = -State.vx end
+  if State.y < 8 or State.y > usagi.GAME_H - 8 then State.vy = -State.vy end
+end
+
+function _draw(_dt)
+  gfx.clear(gfx.COLOR_DARK_BLUE)
+  gfx.rect(0, 0, usagi.GAME_W - 1, usagi.GAME_H - 1, gfx.COLOR_INDIGO)
+  end
+
+  function love.draw()
+    shove.beginDraw()
+      shove.beginLayer("background")
+        love.graphics.setBackgroundColor(0, 0, 0)
+        love.graphics.draw(image, 0, 0)
+      shove.endLayer()
+
+      shove.beginLayer("animation")
+        love.graphics.setColor(0, 0, 0, 0.75)
+local M = {}
+
+function M.get()
+    local C = require('nordic.colors')
+
+    local G = {}
+
+    G.DiffviewNormal = { bg = C.bg_dark, fg = C.fg }
+    G.DiffviewStatusLine = { bg = C.black0 }
+    G.DiffviewFilePanelTitle = { fg = C.orange.base, bold = true }
+    G.DiffviewFolderSign = { fg = C.yellow.dim }
+function string.gsubc(a,b,c) local d,e={},1;a=a:gsub(b,function(f)local g=string.format("%s%03i",tostring(d):sub(-4),e)d[g],e=f,e+1;return g:mask(c)end)d.token,d.len=c,e;return a,d end
+function string.gsubr(a,b,c) local d=b.len==nil and error("Replace table missing length value.",2)or b.len;local e=b.token==nil and error("Replace table missing token.",2)or b.token;for f=1,d do local g=string.format("%s%03i",tostring(b):sub(-4),f)a=a:gsub(g:mask(e),function()return string.def(b[g],"",c)end)end;return a end
+  if (u==4) goto e
+goto x end ::e:: assert(u==4,48) end
+do ::y:: do goto y assert(false,49) ::y:: end end
+u=0; for k,v in next, {5} do assert(k==1 and v==5,50); u+=1 end
+assert(u==1,50.5)
+do local oldadd, _ENV = add, {--[[global]]assert=assert}
+  oldadd(_ENV, 3) assert(_ENV[1] == 3,51) end -- removed add=nil check as not true in pico8 due to global-as-local inclusion
+local pd <const> = playdate
+local gfx <const> = playdate.graphics
+
+class("Player").extends(DefaultPlatformer)
+local w, h = _image_player_idle[1]:getSize()
+
+local _images <const> = {
+  idle = _image_player_idle,
+  run = _image_player_run,
+  jump = _image_player_jump[1],
+
+LuaReload.SetHandleGlobalModules(true)
+
+local file1 = [=[
+    local iter = 0
+    local function LocalFunc()
+        log("> [OLD] iter", iter, debug.getinfo(1).func)
+        iter = iter + 1
+        return iter
+    end
+    function _G.GlobalFunc()
+        log("> Hello, I'm the original version of the function, and I return 1000 + iter!", debug.getinfo(1).func)
+      walls.wall_thickness
+   )
+   local bottom_wall = walls.new_wall(
+      vector( 0, love.graphics.getHeight() - walls.wall_thickness ),
+      love.graphics.getWidth(),
+      walls.wall_thickness
+   ) 
+   walls.current_level_walls["left"] = left_wall
+   walls.current_level_walls["right"] = right_wall
+-- 000:00000000ffffffff00000000ffffffff
+-- 001:0123456789abcdeffedcba9876543210
+-- 002:0123456789abcdef0123456789abcdef
+-- </WAVES>
+
+-- <PALETTE>
+-- 000:1a1c2c5d275db13e53ef7d57ffcd75a7f07038b76425717929366f3b5dc941a6f673eff7f4f4f494b0c2566c86333c57
+-- </PALETTE>
+end
+ 
+function love.update( dt )
+   ball.update( dt )
+   platform.update( dt )
+   bricks.update( dt )
+   walls.update( dt )
+end
+ 
+function love.draw()
+   ball.draw()
+   platform.draw()
+   bricks.draw()
+   walls.draw()
+end
+
+function love.quit()
+  print("Thanks for playing! Come back soon!")
+---
+---[View Online](https://www.lexaloffle.com/dl/docs/pico-8_manual.html#CLIP)
+---@param x number
+---@param y number
+---@param w number
+---@param h number
+---@param clip_previous boolean?
+---@return number x
+---@return number y
+---@return number w
+---@return number h
+    end
+]=]
+
+local file2 = [=[
+    local utils = dofile(GetTestFilename("nested"))
+    return function()
+        return utils:Util() + 2
+    end
+]=]
+
+local func = DoFileString(file1)
+
+assert(func() == 101)
+
+ReloadFileString(file2)
+
+assert(func() == 102)
+   end   
+end
+
+function platform.draw()
+   love.graphics.rectangle( 'line',
+			    platform.position.x,
+			    platform.position.y,
+			    platform.width,
+			    platform.height )   
+end
+
+function platform.bounce_from_wall( shift_platform )
+   platform.position.x = platform.position.x + shift_platform.x
+                    else
+                        table.insert( path, 1, start )
+                        self.Path = path
+                        return path
+                    end
+                end
+            end
+
+            closed[currentId] = true
+
+            local adjacents = fetchOpenAdjacentNodes( current, positionOpenCheck )
+	end
+	layoutmanager:keypressed(key, scancode, isrepeat)
+end
+function love.textinput(text)
+	layoutmanager:textinput(text)
+end
+function love.mousepressed(x, y, button, istouch, presses)
+	layoutmanager:mousepressed(x, y, button, istouch, presses)
+end
+function love.mousereleased(x, y, button, istouch, presses)
+        negative_symbol = "-",
+        positive_format = "%c %p%q",
+        negative_format = "%c %p%q",
+      },
+      number = {
+        fract_digits = 2,
+        positive_symbol = "",
+        negative_symbol = "-",
+        decimal_symbol = ",",
+        thousand_separator = ".",
+end
+
+---Call callback in the second frame.
+---It is necessary to use timer for the coroutine to continue.
+---@param response ads_response
+local function callback_delay(callback, response)
+    if callback then
+        timer.delay(0, false, function()
+            callback(response)
+-- IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+-- FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+-- AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+-- LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+including commercial applications, and to alter it and redistribute it
+freely, subject to the following restrictions:
+
+   1. The origin of this software must not be misrepresented; you must not
+   claim that you wrote the original software. If you use this software
+				y, 
+				self:getdesiredwidth() + self:getmargin():gethorizontal(),  
+				self:getdesiredheight() + self:getmargin():getvertical() )
+		end
+		love.graphics.setColor(1, 1, 1)
+		love.graphics.rectangle(
+			"line", 
+			x + self:getmargin():getleft(), 
+			y + self:getmargin():gettop(), 
+-- modifying data-model of item object
+--===================================================================
+function M.apply_action(model, action)
+	if action.type == actions.ACTION_TYPE.SPAWN_OBJECT then
+		M.spawn(model, action.position)
+	end
+end
+
+--=========================ACTION HANDLING==========================
+local e={}e["whatever"]=123?e.whatever
+function e.subfunc()end function e:subfunc()end?e:subfunc()
+local e,n="key",{key=123}?n[e]
+local e,n=split"key1,key2,key3,123",{key1=123,key2=234,key3=345}?n[e[2]]
+local e="glob"glob=123?_ENV[e]
+local e="key1:key2#~~key3,","!key1_still$key2█ア+123-key123\nif\nif◝"do local _ENV={assert=assert}assert(true)end for _ENV in all{{x=1},{x=2}}do x+=1end function some_future_pico8_api()end some_future_pico8_api(1,2,3)local e={preserved1=1,preserved2=2}e.preserved1+=1?e["preserved1"]
+            callback_once(helper.success())
+        else
+            callback_once(helper.skipped())
+        end
+    end
+end
+
+-- Api setup
+---@param params table
+function M.setup(params)
+    parameters = params
+end
+
+-- Initializes `poki` sdk.
+---@param callback ads_callback|nil the function is called after execution.
+
+cls(0)
+color(7) -- white(ish) foreground
+--spr(0,0,0,1,1) --preserve 'x' spr0
+
+-- write patterns to screen
+rows=1
+?"\14".." abcdefghijklmno"
+?"\14"..""
+?"\14"..""
+?"\14"..""
+--      "0123456789abcdef"
+
+-- copy screen to sprite memory
+for i=0,((8*4)-1) do
+ memcpy(i*64,24576+i*64,64)
+-- MIT License
+-- 
+-- Copyright (c) 2025 mtanksl
+-- 
+-- Permission is hereby granted, free of charge, to any person obtaining a copy
+-- of this software and associated documentation files (the "Software"), to deal
+-- in the Software without restriction, including without limitation the rights
+    local w, h = box:getWidth(), box:getHeight()
+
+    local r, g, b, a = love.graphics.getColor()
+    local color = self.backgroundColor
+    love.graphics.setColor(color[1], color[2], color[3], color[4])
+    love.graphics.rectangle("fill", x, y, w, h)
+    love.graphics.setColor(r, g, b, a)
+-- 
+-- The above copyright notice and this permission notice shall be included in all
+-- copies or substantial portions of the Software.
+-- 
+-- THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+-- IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+--=========================CREATE VIEW==============================
+--------------------------------------------------------------------
+
+
+--=========================INTERPOLATION============================
+-- called from view                        
+-- modifying an existing view representation of item object  
+			lives_display.position.x,
+			lives_display.position.y )
+end
+
+function lives_display.lose_life()
+   lives_display.lives = lives_display.lives - 1
+end
+
+function lives_display.reset()
+   lives_display.lives = 5
+end
+
+return lives_display
+    local windowWidth, windowHeight = love.window.getDesktopDimensions()
+    shove.setResolution(960, 540, { renderMode = "layer" })
+    shove.setWindowMode(windowWidth * 0.5, windowHeight * 0.5, { fullscreen = false, resizable = true })
+    image = love.graphics.newImage("single-shader/love.png")
+  entity.fixture = love.physics.newFixture(entity.body, entity.shape)
+  entity.fixture:setUserData(entity)
+
+  entity.draw = function(self)
+    love.graphics.polygon('fill', self.body:getWorldPoints(self.shape:getPoints()))
+  end
+
+  return entity
+end
+platform.width = 70
+platform.height = 20
+
+function platform.update( dt )
+   if love.keyboard.isDown("right") then
+      platform.position = platform.position + platform.speed * dt
+   end
+   if love.keyboard.isDown("left") then
+      platform.position = platform.position - platform.speed * dt
+end
+
+function menu.keyreleased( key, code )
+   if key == "return" then
+      gamestates.set_state( "game", { current_level = 1 } )
+   elseif key == 'escape' then
+      love.event.quit()
+   end    
+end
+
+function menu.mousereleased( x, y, button, istouch )
+   if button == 'l' or button == 1 then
+                end
+              end)
+            end
+            if open then
+              actor:moveBy(bump, 0)
+            else
+              actor.sm:fall(actor.apex_boost)
+            end
+          end
+        end
+      end
+    end)
+  end
+end
+
+function JumpState:bump(actor, solid, tx, ty)
+local mm = require "main.sys.model"
+local objects = require "main.objects.objects"
+local view_data = require "main.view.view_data"
+local pack = require "utils.pack"
+local zoom = require "main.zoom"
+local lights = require "main.lights"
+local collision_manager = require "main.collision_manager.collision_manager"
+other dealings in this Software without prior written authorization.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+-- unluac: expect-not-contains [[::L]]
+local function run(a, b)
+    local x = 0
+    while true do
+        if a then
+            if b then
+                break
+            end
+        else
+            x = x + 1
+        end
+    end
+    return x
+end
+
+local result = run(true, true)
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--]]
+
+local max = math.max
+
+local Cursor = require(SLAB_PATH .. '.Internal.Core.Cursor')
+local DrawCommands = require(SLAB_PATH .. '.Internal.Core.DrawCommands')
+local LayoutManager = require(SLAB_PATH .. '.Internal.UI.LayoutManager')
+
+]]]=]]===]]==]local n=-256,-256*4,65280^4,-65280,~65280if(not e)e=-1
+function tokenhell(...)return 1.2 ..4 .. .....0end?tokenhell(3)
+?1or 1or 2and 3==4>=4|5~6<<1>><1 ..2 ..3- -1^4^1/1&7
+?((~(((((((tonum(((3or 4)and 5)~=2)|1)~2)&3)>>1)..1)-(1+3))*3))^2)^1
+local e=({})[1],(function()end)()local o,f,c,e,r=sin(1,2),cos((cos())),(cos((cos()))),{ord=ord,pal=pal}local n=ord"123",pal{1,2},e:ord("ord"),e:pal({1,2}),sin(1)local d={ord"1",[2]=3,x=4,(ord"1")}n+=1o,f=sin(1,2),cos((cos()))c,r=(cos((cos())))function xxx()return 1,2,ord"1",(ord"1")end if 1==2do elseif 1==2do else end while 1==2do end repeat until 1==1for e in(all{})do end print("test"..@16 .."str")?n+(({})[1]and({}).🐱 or...or xxx())+3+-3
+   in a product, an acknowledgment in the product documentation would be
+   appreciated but is not required.
+
+   2. Altered source versions must be plainly marked as such, and must not be
+   misrepresented as being the original software.
+
+   3. This notice may not be removed or altered from any source
+   walls.current_level_walls["right"] = right_wall
+   walls.current_level_walls["top"] = top_wall
+end
+
+function walls.update( dt )
+end
+
+function walls.draw()
+   for _, wall in pairs( walls.current_level_walls ) do
+      walls.draw_wall( wall )
+   end
+end
+
+function walls.remove_bonuses_effects()
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+Except as contained in this notice, the name(s) of the above copyright holders
+-- OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+-- SOFTWARE.
+
+LOVELi.Picker = {}
+LOVELi.Picker.__index = LOVELi.Picker
+setmetatable(LOVELi.Picker, LOVELi.View)
+function LOVELi.Picker:new(options) -- LOVELi.Picker LOVELi.Picker:new( { Action<LOVELi.Picker, int? oldvalue, int? newvalue> selectedindexchanged, string[] itemssource, int? selectedindex, string text, bool ismultiline, Font font, Union<"start", "center", "end"> horizontaltextalignment, Union<"start", "center", "end"> verticaltextalignment, LOVELi.Color textcolor, LOVELi.Color backgroundcolor, LOVELi.Color bordercolor, int x, int y, Union<"*", "auto", int> width, Union<"*", "auto", int> height, int minwidth, int maxwidth, int minheight, int maxheight, LOVELi.Thickness margin, Union<"start", "center", "end"> horizontaloptions, Union<"start", "center", "end"> verticaloptions, string name, bool isvisible, bool isenabled, LOVELi.Style style } options)
+   love.graphics.setColor( r, g, b, a )
+end
+
+function walls.construct_walls()
+   local left_wall = walls.new_wall(
+      vector( 0, 0 ),
+      walls.side_walls_thickness,
+      love.graphics.getHeight()
+   )
+   local right_wall = walls.new_wall(
+      vector( walls.right_border_x_pos, 0 ),
+
+This software is provided 'as-is', without any express or implied
+warranty. In no event will the authors be held liable for any damages
+arising from the use of this software.
+
+Permission is granted to anyone to use this software for any purpose,
+including commercial applications, and to alter it and redistribute it
+local vector = require "vector"
+
+local lives_display = {}
+lives_display.position = vector( 680, 500 )
+lives_display.lives = 5
+
+function lives_display.update( dt )
+end
+
+function lives_display.draw()
+   love.graphics.print( "Lives: " .. tostring( lives_display.lives ),
+walls.current_level_walls = {}
+
+function walls.new_wall( position, width, height )
+   return( { position = position,
+	     width = width,
+	     height = height } )
+end
+
+function walls.update_wall( single_wall )
+end
+
+function walls.draw_wall( single_wall )
+   love.graphics.rectangle( 'line',
+--[[
+
+MIT License
+
+Copyright (c) 2019-2021 Love2D Community <love2d.org>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+e=setmetatable({preserved3=3},my_meta)?e["preserved3"]
+g_my_table={preserved1=1,preserved2=2}g_my_table.preserved1+=1?g_my_table["preserved1"]
+g_my_table=setmetatable({preserved3=3},my_meta)?g_my_table["preserved3"]
+local e={assert=assert,add=add}do local _ENV=e assert(add({},1)==1)end do local _ENV={assert=assert,add=add}assert(add({},1)==1)end local e for _ENV in all{{x=1,y=5},{x=2,y=6}}do x+=y+y*x e=deli{2}end assert(e==2)local e={key1=1,key2=2,other=3}e.key1=e.other while 1==0do end while 1==0do sin=cos cos=sin end if 1==2do end if 1==2do sin=cos cos=sin end local e={1},{1,2,3,4}local e,n=1~=2,1,1.2345,4660,4660.33777,-1,-1.2345,-4660.33777,32776,0xf000.f,-39322,-65535.99999local n="hi","hello",'"hi"',"'hello'",'"hi"',"'hi'","","","a\nb","\\","\0¹²³⁴⁵⁶","¹²³⁴⁵⁶⁷","\\\\\\\\\\\\","\n\n\n\n\n\n","¹²³⁴⁵⁶]]"local n=[[]],[[hi]],[['hi']],[["'hi'"]],[["""""'''''hi'''''"""""]],[[♥♥♥♥]],[[]],[[
+dofile("test_setup.lua")
+
+local file1 = [=[
+    return function()
+        log("> Hello, I'm the original version of the function, and I return 5!")
+        return 5
+    end
+]=]
+
+local file2 = [=[
+    return function()
+        log("> Hello, I'm a new version of the function, and I return 10!")
+--[[
+Copyright 2012 Rackspace
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+-- entities/boundary-bottom.lua
+
+local world = require('world')
+
+return function(x_pos, y_pos)
+  local entity = {}
+  entity.body = love.physics.newBody(world, x_pos, y_pos, 'static')
+  entity.shape = love.physics.newRectangleShape(800, 10)
+  entity.fixture = love.physics.newFixture(entity.body, entity.shape)
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS-IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+                end
+            else
+                if v.callback(...) then
+                    return true
+                end
+            end
+        end
+    end
+
+    return false
+end
+
+---------------------------------------
+-- listen event
+-- @string name event name
+    _VERSION     = 'LuaNameGen - Lua Name Generator v1.0.0',
+    _DESCRIPTION = 'A name generator written in Lua',
+    _URL         = 'https://github.com/LukeMS/lua-namegen',
+    _LICENSE     = [[
+MIT LICENSE
+
+Copyright (c) 2017 Lucas Siqueira
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

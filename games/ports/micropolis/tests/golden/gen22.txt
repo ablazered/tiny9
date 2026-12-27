@@ -1,0 +1,5 @@
+0 t=0 f=20000 pop=0,0,0,1 cls=0 score=500 valves=600,-600,1500 crime=0 poll=0 lv=0 traf=0 pow=0 road=0 rail=0 fire=0 pct=1,1,1 rnd=2 hash=0bfebe82
+200 t=13 f=20000 pop=0,0,0,0 cls=0 score=712 valves=2000,-1500,1500 crime=0 poll=0 lv=0 traf=0 pow=0 road=0 rail=0 fire=0 pct=1,1,1 rnd=1872748481 hash=0bfebe82
+400 t=25 f=20000 pop=0,0,0,0 cls=0 score=712 valves=2000,-1500,1500 crime=0 poll=0 lv=0 traf=0 pow=0 road=0 rail=0 fire=0 pct=1,1,1 rnd=1512295242 hash=0bfebe82
+600 t=38 f=20000 pop=0,0,0,0 cls=0 score=712 valves=2000,-1500,1500 crime=0 poll=0 lv=0 traf=0 pow=0 road=0 rail=0 fire=0 pct=1,1,1 rnd=-1335718418 hash=0bfebe82
+800 t=50 f=20000 pop=0,0,0,0 cls=0 score=500 valves=2000,-1500,1500 crime=0 poll=0 lv=0 traf=0 pow=0 road=0 rail=0 fire=0 pct=1,1,1 rnd=228864547 hash=0bfebe82

@@ -1,0 +1,68 @@
+{
+  "id": "esp32s3-headless",
+  "name": "ESP32-S3 N16R8 development board, no display",
+  "status": "documented",
+  "note": "Example board: a bare development board with no panel; the engine runs and the buttons can be wired for tests. Used where only the chip matters.",
+  "chip": "esp32s3",
+  "limits": {
+    "heap_kb": 2624,
+    "pool_kb": 768,
+    "file_max_kb": 448,
+    "body_kb": 1216,
+    "store_kb": 7168,
+    "save_kb": 64,
+    "wasm": true,
+    "modem": true
+  },
+  "hardware": {
+    "flash_mb": 16,
+    "psram": {
+      "mode": "octal",
+      "mhz": 80,
+      "mb": 8
+    },
+    "panels": [
+      {
+        "variant": "esp32s3-headless",
+        "name": "ESP32-S3 (no display)",
+        "panel": "null",
+        "bus": {}
+      }
+    ],
+    "buttons": {
+      "active": "low",
+      "pull": "internal",
+      "map": {
+        "up": 4,
+        "down": 5,
+        "left": 6,
+        "right": 7,
+        "a": 15,
+        "b": 16,
+        "x": 17,
+        "y": 18,
+        "start": 8,
+        "select": 2,
+        "menu": 47
+      }
+    },
+    "reserved": {
+      "19": "USB D-",
+      "20": "USB D+",
+      "43": "UART0 TX",
+      "44": "UART0 RX",
+      "35": "octal PSRAM",
+      "36": "octal PSRAM",
+      "37": "octal PSRAM",
+      "0": "strapping (BOOT)",
+      "3": "strapping",
+      "45": "strapping",
+      "46": "strapping",
+      "38": "module LED",
+      "48": "module RGB LED"
+    },
+    "sdkconfig": [
+      "CONFIG_FREERTOS_HZ=100"
+    ]
+  }
+}

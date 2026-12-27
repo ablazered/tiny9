@@ -1,0 +1,160 @@
+{
+ "engine": {
+  "title": "doomgeneric (Doom engine, a branch of Chocolate Doom)",
+  "license": "GPL-2.0-or-later",
+  "source": "https://github.com/ozkl/doomgeneric",
+  "commit": "e257a09527062bfb986b6e5e0780839b6cbd5b71",
+  "archive_url": "https://github.com/ozkl/doomgeneric/archive/e257a09527062bfb986b6e5e0780839b6cbd5b71.tar.gz",
+  "archive_sha256": "26f8f60daa6c6e4d3c01e5eac9fb700d592dede803d13ac848154ff356b2a2e7",
+  "keep": [
+   "doomgeneric/",
+   "LICENSE"
+  ],
+  "patches": [
+   {
+    "file": "patches/0001-start-steps.patch",
+    "modified": [
+     "doomgeneric/d_main.c",
+     "doomgeneric/r_main.c"
+    ],
+    "description": "D_DoomMain and R_Init run in steps, one step a call (D_DoomMainDone, R_InitStep): one call of all of them is more work than the engine allows a call."
+   },
+   {
+    "file": "patches/0002-melt-per-frame.patch",
+    "modified": [
+     "doomgeneric/d_main.c"
+    ],
+    "description": "The screen melt runs one step a call of D_Display instead of a loop that waits for the clock; D_Wiping() tells the host not to run tics meanwhile, as the loop did."
+   },
+   {
+    "file": "patches/0003-cut-wad.patch",
+    "modified": [
+     "doomgeneric/g_game.c"
+    ],
+    "description": "The WAD is cut to some maps: G_DoPlayDemo goes on to the next page of the title loop when the WAD has no lump of that demo, and G_DoWorldDone goes back to the title loop when the next map is not in the WAD."
+   },
+   {
+    "file": "patches/0004-wasm.patch",
+    "modified": [
+     "doomgeneric/d_main.c",
+     "doomgeneric/doomgeneric.c",
+     "doomgeneric/i_system.c",
+     "doomgeneric/i_video.c"
+    ],
+    "description": "G_CheckDemoStatus is registered at exit through a function of the type I_AtExit takes (a call through a pointer of another type traps in WASM); with DOOMGENERIC_NO_SCREENBUFFER there is no DG_ScreenBuffer and I_FinishUpdate does not copy into it (the host draws I_VideoBuffer, 64 KB less memory); -kb N sets the zone in KiB."
+   },
+   {
+    "file": "patches/0005-menu-state.patch",
+    "modified": [
+     "doomgeneric/m_menu.c"
+    ],
+    "description": "M_AsksYesNo and M_HasParent tell the host whether the menu asks a yes or no question and whether the menu shown has a parent menu, so the buttons can answer and go back."
+   },
+   {
+    "file": "patches/0006-sound-no-sdl.patch",
+    "modified": [
+     "doomgeneric/i_sound.c",
+     "doomgeneric/i_sound.h"
+    ],
+    "description": "With DOOMGENERIC_NO_SDL, i_sound.c does not include SDL_mixer.h (the sound module is the host's own); with DOOMGENERIC_OPL_MUSIC the music module is music_opl_module, Chocolate Doom's OPL driver (declared const, as i_oplmusic.c defines it)."
+   },
+   {
+    "file": "patches/0007-save-fits.patch",
+    "modified": [
+     "doomgeneric/g_game.c"
+    ],
+    "description": "G_DoSaveGame says the save was not made when renaming the temporary save into its slot fails: the slots share the console's save area, and a save that does not fit is refused."
+   },
+   {
+    "file": "patches/0008-zone-drop-cache.patch",
+    "modified": [
+     "doomgeneric/z_zone.c"
+    ],
+    "description": "Z_DropCache frees the purgeable blocks of the zone (the lumps read from the WAD) and zeroes every free block, before the console saves a hibernation snapshot (the snapshot leaves zero pages out)."
+   },
+   {
+    "file": "patches/0009-melt-screens.patch",
+    "modified": [
+     "doomgeneric/f_wipe.c"
+    ],
+    "description": "The three screens of the melt are static memory instead of blocks of the zone: the free memory of the zone lies in pieces after a level is loaded, and in some runs no piece holds 64000 bytes."
+   },
+   {
+    "file": "patches/0010-sound-pump.patch",
+    "modified": [
+     "doomgeneric/r_main.c",
+     "doomgeneric/w_wad.c"
+    ],
+    "description": "DG_PumpSound of the host is called between the parts of a picture and after a lump is read: the sound ring of the console holds 46 ms, less than a picture takes. The host does nothing in it while a level is loaded."
+   }
+  ]
+ },
+ "data": {
+  "title": "Freedoom: Phase 1",
+  "license": "BSD-3-Clause",
+  "source": "https://freedoom.github.io",
+  "version": "0.13.0",
+  "archive_url": "https://github.com/freedoom/freedoom/releases/download/v0.13.0/freedoom-0.13.0.zip",
+  "archive_sha256": "3f9b264f3e3ce503b4fb7f6bdcb1f419d93c7b546f4df3e874dd878db9688f59",
+  "keep": [
+   "freedoom1.wad",
+   "COPYING.txt",
+   "CREDITS.txt"
+  ],
+  "maps": [
+   "E1M1"
+  ]
+ },
+ "opl": [
+  {
+   "title": "Chocolate Doom 3.1.0: the OPL music driver of DMX (i_oplmusic.c) and its MIDI reader",
+   "license": "GPL-2.0-or-later",
+   "source": "https://github.com/chocolate-doom/chocolate-doom",
+   "archive_url": "https://github.com/chocolate-doom/chocolate-doom/archive/refs/tags/chocolate-doom-3.1.0.tar.gz",
+   "archive_sha256": "f2c64843dcec312032b180c3b2f34b4cb26c4dcdaa7375a1601a3b1df11ef84d",
+   "keep": [
+    "src/i_oplmusic.c",
+    "src/midifile.c",
+    "src/midifile.h",
+    "opl/opl.h",
+    "COPYING.md"
+   ],
+   "patches": [
+    {
+     "file": "patches/0102-midifile-compact.patch",
+     "modified": [
+      "opl/midifile.c"
+     ],
+     "description": "With MIDIFILE_COMPACT, a track is kept as its bytes from the file and the iterator decodes one event at a time (the same events, checked to the end of track when the file is read) instead of an array of 20-byte events: D_E1M1 takes 50 KB instead of 250 KB."
+    }
+   ]
+  },
+  {
+   "title": "DOSBox OPL emulator (dbopl.c) as Chocolate Doom 2.2.1 has it",
+   "license": "GPL-2.0-or-later",
+   "source": "https://github.com/chocolate-doom/chocolate-doom",
+   "archive_url": "https://github.com/chocolate-doom/chocolate-doom/archive/refs/tags/chocolate-doom-2.2.1.tar.gz",
+   "archive_sha256": "aa924052f3cadc4f0a8b8b92c69d134f9ca4d35add1b0a86bf9e04b6c1b71d90",
+   "keep": [
+    "opl/dbopl.c",
+    "opl/dbopl.h"
+   ],
+   "patches": [
+    {
+     "file": "patches/0101-dbopl-attack-table.patch",
+     "modified": [
+      "opl/dbopl.c"
+     ],
+     "description": "With DBOPL_ATTACK_RATES defined, Chip__Setup copies the attack rates from that table (made for the build's rate by tools/dbopl_rates.c) instead of searching for them: the search simulates every attack envelope 16 times, more work than the engine allows a call."
+    },
+    {
+     "file": "patches/0103-dbopl-steady-runs.patch",
+     "modified": [
+      "opl/dbopl.c"
+     ],
+     "description": "A channel of two operators is computed in runs of samples between two changes of its envelopes, without a call through a pointer and without writing the operators' state for each sample. The output is the same, bit for bit."
+    }
+   ]
+  }
+ ]
+}

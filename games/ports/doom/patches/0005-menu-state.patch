@@ -1,0 +1,44 @@
+diff -ruN a/doomgeneric/m_menu.c b/doomgeneric/m_menu.c
+--- a/doomgeneric/m_menu.c	2026-10-11 14:12:25.000000000 +0100
++++ b/doomgeneric/m_menu.c	2026-12-21 23:34:58.284725651 +0000
+@@ -1410,6 +1410,40 @@
+ // CONTROL PANEL
+ //
+ 
++// Tiny9: what the menu shows now, for the buttons of the host (B goes back or closes, A answers a question)
++
++boolean M_AsksYesNo (void)
++{
++    return messageToPrint && messageNeedsInput;
++}
++
++boolean M_HasParent (void)
++{
++    return menuactive && currentMenu->prevMenu != NULL;
++}
++
++// Tiny9: the name of a save slot comes from the console's keyboard: M_SaveEntry tells the host that a name is being entered and gives
++// its buffer, M_SaveEntryDone ends the entry as Enter (keep, 1) or Escape (cancel, 0) does in M_Responder
++
++char *M_SaveEntry (void)
++{
++    return saveStringEnter ? savegamestrings[saveSlot] : NULL;
++}
++
++void M_SaveEntryDone (boolean keep)
++{
++    if (!saveStringEnter)
++        return;
++    saveStringEnter = 0;
++    if (!keep)
++    {
++        M_StringCopy(savegamestrings[saveSlot], saveOldString, SAVESTRINGSIZE);
++        return;
++    }
++    if (savegamestrings[saveSlot][0])
++        M_DoSave(saveSlot);
++}
++
+ //
+ // M_Responder
+ //

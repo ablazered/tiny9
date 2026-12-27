@@ -1,0 +1,92 @@
+{
+ "database": "free homebrew games for the Neo Geo Pocket Color: each ROM and each license text is the file in the game's repository at the commit named in its URL",
+ "games": [
+  {
+   "id": "stargunner",
+   "name": "Stargunner",
+   "machine": "ngc",
+   "genre": "shooter",
+   "year": 2026,
+   "author": "Tixul",
+   "license": "MIT",
+   "source": "https://github.com/Tixul/Stargunner",
+   "file_url": "https://raw.githubusercontent.com/Tixul/Stargunner/67324771976a8d4a510788fcb041112c1d7ef7b8/Stargunner.ngc",
+   "license_url": "https://raw.githubusercontent.com/Tixul/Stargunner/67324771976a8d4a510788fcb041112c1d7ef7b8/LICENSE",
+   "how": [
+    "Fly right, shoot what comes",
+    "The title comes after five seconds"
+   ],
+   "controls": "dpad=fly A=start, fire B=button B start=option",
+   "notices": [
+    "Changes: the picture is shown in 1 bit (the picture mode is the player's choice); the ROM itself is the published one."
+   ],
+   "file_sha256": "089e2d9520dc2f84d34a33b1dfa1710eb9a429d90b3b0a195a06ccab89c9022f",
+   "rom_sha256": "089e2d9520dc2f84d34a33b1dfa1710eb9a429d90b3b0a195a06ccab89c9022f",
+   "license_sha256": "3d0ffdce0e9f2096085e14e3794a644717127faac2ccdae06943d9e97aca3d0e",
+   "cover": {
+    "method": "fs",
+    "keys": "10-12 a",
+    "at": 380
+   },
+   "picture_hash": "fb876309"
+  },
+  {
+   "id": "kuroi-dokutsu",
+   "name": "Kuroi Dokutsu",
+   "machine": "ngc",
+   "genre": "platformer",
+   "year": 2026,
+   "author": "Tixul",
+   "license": "MIT",
+   "source": "https://github.com/Tixul/kuroi_dokutsu",
+   "file_url": "https://raw.githubusercontent.com/Tixul/kuroi_dokutsu/ca16a8ffcb501206675b3e323e0baf2dceca0155/kuroi_dokutsu.ngc",
+   "license_url": "https://raw.githubusercontent.com/Tixul/kuroi_dokutsu/ca16a8ffcb501206675b3e323e0baf2dceca0155/LICENSE",
+   "how": [
+    "Pick a level with LEFT and RIGHT",
+    "An early version, partly unfinished"
+   ],
+   "controls": "dpad=move A=button A B=button B start=option",
+   "notices": [
+    "Changes: the picture is shown in 1 bit (the picture mode is the player's choice); the ROM itself is the published one."
+   ],
+   "file_sha256": "0a0a8bd92792a9c4c39e2db66492d871d16aad75d70d8683e9ca391768a587bb",
+   "rom_sha256": "0a0a8bd92792a9c4c39e2db66492d871d16aad75d70d8683e9ca391768a587bb",
+   "license_sha256": "1309038138e3276409cf8c3f61ca6f449d9b3937ea0eda3bc49e1feabe4151cc",
+   "cover": {
+    "method": "fs",
+    "keys": "10-12 a",
+    "at": 420
+   },
+   "picture_hash": "ed586f68"
+  },
+  {
+   "id": "asteroids-neo",
+   "name": "Asteroids Neo",
+   "machine": "ngp",
+   "genre": "arcade",
+   "year": 2026,
+   "author": "Steven MacDonald",
+   "license": "MIT",
+   "source": "https://github.com/underscore42/ngpc-asteroids-neo",
+   "file_url": "https://raw.githubusercontent.com/underscore42/ngpc-asteroids-neo/11345183a8fa159e12e683d6df87e76c24e58735/releases/asteroids.ngp",
+   "license_url": "https://raw.githubusercontent.com/underscore42/ngpc-asteroids-neo/11345183a8fa159e12e683d6df87e76c24e58735/LICENSE",
+   "how": [
+    "Shoot the rocks before they hit you",
+    "LEFT and RIGHT set the difficulty"
+   ],
+   "controls": "left=turn right=turn up=thrust A=button A B=button B start=option",
+   "notices": [
+    "Changes: the picture is shown in 1 bit (the picture mode is the player's choice); the ROM itself is the published one."
+   ],
+   "file_sha256": "a087695fddf7d7ecaba819cc607c2088af9364846c240b6ef2189c1f649401e5",
+   "rom_sha256": "a087695fddf7d7ecaba819cc607c2088af9364846c240b6ef2189c1f649401e5",
+   "license_sha256": "9a07ae79f3fc7a053a5c11e473d260a09124a000645a116e130f8bac23e52ee1",
+   "cover": {
+    "method": "fs",
+    "keys": "10-12 a",
+    "at": 220
+   },
+   "picture_hash": "c1d374c3"
+  }
+ ]
+}

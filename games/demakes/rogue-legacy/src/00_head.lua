@@ -1,0 +1,17 @@
+-- name: Rogue Legacy
+-- id: rogue-legacy
+-- how: Every death, the next heir enters
+--   Gold you carry buys the manor
+--   ↓+Ⓨ in the air: down strike
+--   Down strike bounces off enemies
+--   Ⓐ spell: the axe, costs mana
+--   Traits change each heir
+-- controls: left/right=move B=jump (hold: higher) Y=attack down+Y=down strike in the air A=cast spell
+-- screen: min 384x156
+-- hints: yes
+-- shelf: Featured
+-- made-with: Tiny9 Lua
+-- hook: you die, and your child picks up the sword: three heirs, each with a trait you can see
+-- design: walk and jump: start room has no enemies; skeletons on a ledge above; knights below; a scout floats at the end
+-- design: down strike: ledges over the knights invite a bounce; first bounce on a skeleton
+-- design: death: gold goes to the manor; one upgrade; heirs: three cards, one shows gigantism or dwarfism

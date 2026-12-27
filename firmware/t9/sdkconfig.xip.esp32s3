@@ -1,0 +1,9 @@
+CONFIG_ELF_LOADER=y
+CONFIG_ELF_LOADER_LOAD_PSRAM=y
+CONFIG_ELF_LOADER_LIBC_SYMBOLS=n
+CONFIG_ELF_LOADER_ESPIDF_SYMBOLS=n
+# Code and rodata run from PSRAM so the cache stays on during flash erase/write. Do not map flash: a mapping switches the cache off.
+CONFIG_SPIRAM_XIP_FROM_PSRAM=y
+CONFIG_FREERTOS_PLACE_FUNCTIONS_INTO_FLASH=y
+# Without IDF error names, errors log as numbers. The XIP copy must fit xip_psram_kb in boards/chips/esp32s3.json (build.sh checks).
+CONFIG_ESP_ERR_TO_NAME_LOOKUP=n

@@ -1,0 +1,32 @@
+name: Game
+description: Report a problem in a game of this repository, or propose a game to add.
+labels: [game]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is this about?
+      options:
+        - A problem in a game that is in the repository
+        - A game I want to add
+    validations:
+      required: true
+  - type: input
+    id: game
+    attributes:
+      label: Game
+      description: The folder under games/ or the cart key (the `?cart=` value on the page).
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: Description
+      description: For a problem, what happened and how to repeat it, with the screen size or board. For a new game, what it is and where the source is.
+    validations:
+      required: true
+  - type: textarea
+    id: license
+    attributes:
+      label: License
+      description: For a new game, the license of the code and of every asset (pictures, sound, music, data). See CONTRIBUTING.md.

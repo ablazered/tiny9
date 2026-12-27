@@ -1,0 +1,90 @@
+diff -ruN a/opl/dbopl.c b/opl/dbopl.c
+--- a/opl/dbopl.c	2026-12-21 23:17:01.998420779 +0000
++++ b/opl/dbopl.c	2026-12-21 23:17:01.998532006 +0000
+@@ -908,6 +908,73 @@
+ 	}
+ }
+ 
++// Tiny9: runs of samples in which no envelope changes. A volume changes only when its rate counter overflows (Operator__TemplateVolume), so
++// between two overflows the two operators of a channel are two table reads with a constant factor. The output is the same, bit for bit.
++
++// the samples from now on in which the volume and the state of the operator stay as they are; *add: what each of them adds to the rate counter
++static Bit32u Operator__Steady(const Operator *self, Bit32u *add) {
++	*add = 0;
++	switch ( self->state ) {
++	case OFF:
++		return ~0u;
++	case ATTACK:
++		*add = self->attackAdd;
++		break;
++	case DECAY:
++		if ( self->volume >= self->sustainLevel )
++			return 0;
++		*add = self->decayAdd;
++		break;
++	case SUSTAIN:
++		if ( self->reg20 & MASK_SUSTAIN )
++			return ~0u;
++		// fall through: a release
++	default:
++		if ( self->volume >= ENV_MAX )
++			return 0;
++		*add = self->releaseAdd;
++		break;
++	}
++	return *add ? ( RATE_MASK - self->rateIndex ) / *add : ~0u;
++}
++
++static Bit32s Operator__SteadyFactor(const Operator *self) {
++	Bitu vol = self->currentLevel + ( self->state == OFF ? ENV_MAX : self->volume );
++	return ENV_SILENT( vol ) ? 0 : MulTable[ vol >> ENV_EXTRA ];
++}
++
++// adds up to `samples` samples of a channel of two operators to output, returns how many (0: an envelope changes in the next one)
++static Bit32u Channel__SteadyRun(Channel *self, Bit32u samples, Bit32s *output, int am) {
++	Operator *a = Channel__Op( self, 0 ), *b = Channel__Op( self, 1 );
++	Bit32u addA, addB, n = Operator__Steady( a, &addA ), k = Operator__Steady( b, &addB ), i;
++	const Bit16s *waveA = a->waveBase, *waveB = b->waveBase;
++	Bit32u maskA = a->waveMask, maskB = b->waveMask, stepA = a->waveCurrent, stepB = b->waveCurrent, posA = a->waveIndex, posB = b->waveIndex;
++	Bit32s mulA, mulB, old0 = self->old[0], old1 = self->old[1];
++	int feedback = self->feedback;
++
++	if ( k < n ) n = k;
++	if ( samples < n ) n = samples;
++	if ( !n ) return 0;
++	mulA = Operator__SteadyFactor( a );
++	mulB = Operator__SteadyFactor( b );
++	for ( i = 0; i < n; i++ ) {
++		Bit32u mod = (Bit32u)( old0 + old1 ) >> feedback;
++		old0 = old1;
++		posA += stepA;
++		old1 = ( waveA[ ( ( posA >> WAVE_SH ) + mod ) & maskA ] * mulA ) >> MUL_SH;
++		posB += stepB;
++		if ( am ) output[i] += old0 + ( ( waveB[ ( posB >> WAVE_SH ) & maskB ] * mulB ) >> MUL_SH );
++		else output[i] += ( waveB[ ( ( posB >> WAVE_SH ) + (Bit32u)old0 ) & maskB ] * mulB ) >> MUL_SH;
++	}
++	self->old[0] = old0;
++	self->old[1] = old1;
++	a->waveIndex = posA;
++	b->waveIndex = posB;
++	a->rateIndex += n * addA;
++	b->rateIndex += n * addB;
++	return n;
++}
++
+ Channel* Channel__BlockTemplate(Channel *self, Chip* chip,
+                                 Bit32u samples, Bit32s* output,
+                                 SynthMode mode ) {
+@@ -977,6 +1044,12 @@
+ 		Bit32s sample;
+ 		Bit32s out0;
+ 
++		if ( mode == sm2AM || mode == sm2FM ) {
++			i += Channel__SteadyRun( self, samples - i, output + i, mode == sm2AM );
++			if ( i >= samples )
++				break;
++		}
++
+ 		//Early out for percussion handlers
+ 		if ( mode == sm2Percussion ) {
+ 			Channel__GeneratePercussion( self, chip, output + i, FALSE );

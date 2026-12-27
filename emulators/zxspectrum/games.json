@@ -1,0 +1,169 @@
+{
+ "rom": {
+  "id": "amstrad-48k",
+  "name": "Sinclair/Amstrad 48K ROM",
+  "url": "https://raw.githubusercontent.com/royaltm/spectrusty/e4594fc4204f3cb0ed789f32b65503318b24ce19/resources/roms/48.rom",
+  "sha256": "d55daa439b673b0e3f5897f99ac37ecb45f974d1862b4dadb85dec34af99cb42",
+  "sha1": "5ea7c2b824672e914525d1d5c419d71b84a426a2",
+  "license": "Copyright Amstrad plc. Amstrad have kindly given their permission for the redistribution of their copyrighted material but retain that copyright (Cliff Lawson, Amstrad, comp.sys.sinclair, 31 Aug 1999, permits use in emulators and modified ROMs, no charge for the ROM)."
+ },
+ "games": [
+  {
+   "id": "chopper-drop",
+   "name": "Chopper Drop",
+   "genre": "arcade",
+   "year": 2011,
+   "author": "Paul Jenkinson",
+   "zxdb": 26209,
+   "url": "https://spectrumcomputing.co.uk/pub/sinclair/games/c/ChopperDrop.tap.zip",
+   "zip_sha256": "0f8d137bfbfd5ead163aef4e1ac61a8a6546ee4899a14c7d7ba2d8ed450508cb",
+   "member": "ChopperDrop.tap",
+   "file_sha256": "36cd1509c21e8fa176861467230dbd958b3063cec03f19a4696efae41146d9b2",
+   "kind": "tap",
+   "license": "ZXDB permissions table: label Paul Jenkinson, permission type Allowed, site ALL FREE SITES (website_id 0); Spectrum Computing entry 26209: Copyright Status: Freeware (free but copyrighted)",
+   "keys": {
+    "LEFT": "O",
+    "RIGHT": "P",
+    "UP": "Q",
+    "DOWN": "A",
+    "A": "SPACE",
+    "B": "Z",
+    "X": "1",
+    "Y": "2",
+    "START": "ENTER"
+   },
+   "how": [
+    "Fly the helicopter",
+    "Pick up crates",
+    "Deliver before the time bar ends",
+    "Any key starts the game"
+   ],
+   "cover": {"method": "thresh", "keys": "10-12 a", "at": 220},
+   "controls": "dpad=move"
+  },
+  {
+   "id": "tea-leaf-ted",
+   "name": "Tea-Leaf Ted",
+   "genre": "arcade",
+   "year": 2018,
+   "author": "Jaime Grilo",
+   "zxdb": 34294,
+   "url": "https://spectrumcomputing.co.uk/zxdb/sinclair/entries/0034294/Tea-LeafTed(BearVersion).tap.zip",
+   "zip_sha256": "5c773ee2498249485a54315a9f97da324c93fa1bab3eb7492919f36e8614229e",
+   "member": "Tea-Leaf Ted (bear version).tap",
+   "file_sha256": "ed2c25141f5bf1527b5791f3c2d26dc1c985c4d28f6119caa2108c0ac68d6a99",
+   "kind": "tap",
+   "license": "ZXDB permissions table: label Jaime Grilo, permission type Allowed, site ALL FREE SITES (website_id 0); Spectrum Computing entry 34294: Copyright Status: Freeware (free but copyrighted)",
+   "keys": {
+    "LEFT": "O",
+    "RIGHT": "P",
+    "UP": "Q",
+    "DOWN": "A",
+    "A": "SPACE",
+    "B": "Z",
+    "X": "1",
+    "Y": "2",
+    "START": "ENTER"
+   },
+   "how": [
+    "Menu: Y picks the Kempston joystick",
+    "Menu: X picks the keyboard"
+   ],
+   "cover": {"method": "thresh", "keys": "10-12 a", "at": 200},
+   "controls": "dpad=move A=jump X=menu 1 Y=menu 2"
+  },
+  {
+   "id": "stormfinch",
+   "name": "Stormfinch",
+   "genre": "shooter",
+   "year": 2015,
+   "author": "Dave Hughes",
+   "zxdb": 30207,
+   "url": "https://spectrumcomputing.co.uk/zxdb/sinclair/entries/0030207/Stormfinch.tap.zip",
+   "zip_sha256": "7ef6809638f50bacd341b5ef9d08cea117f846f81ea0735cbc8c3704d350d7c1",
+   "member": "Stormfinch.tap",
+   "file_sha256": "035ad4bde93233f1c7230a414a71641cf7f25260e90cf6ef0c85239b04058405",
+   "kind": "tap",
+   "license": "ZXDB permissions table: labels Stonechat Productions and Dave Hughes, permission type Allowed, site ALL FREE SITES (website_id 0); Spectrum Computing entry 30207: Copyright Status: Freeware (free but copyrighted)",
+   "keys": {
+    "LEFT": "O",
+    "RIGHT": "P",
+    "UP": "Q",
+    "DOWN": "A",
+    "A": "SPACE",
+    "B": "Z",
+    "X": "1",
+    "Y": "2",
+    "START": "ENTER"
+   },
+   "how": [
+    "Menu: Y starts the game",
+    "Menu: X defines keys"
+   ],
+   "cover": {"method": "fs", "keys": "10-12 a", "at": 160},
+   "controls": "dpad=move A=fire X=menu 1 Y=menu 2"
+  },
+  {
+   "id": "el-stompo",
+   "name": "El Stompo",
+   "genre": "platformer",
+   "year": 2014,
+   "author": "Dave Hughes",
+   "zxdb": 30103,
+   "url": "https://spectrumcomputing.co.uk/zxdb/sinclair/entries/0030103/ElStompo.tap.zip",
+   "zip_sha256": "5988fac4e2ddd3494cf9c6560e1d1e4475d9754b9771a47ab3d2ad654e041cfa",
+   "member": "ElStompo.tap",
+   "file_sha256": "16ba3757c45fd34162a5904b395a67bb245d9e134170e313120836b3f63279c0",
+   "kind": "tap",
+   "license": "ZXDB permissions table: labels Stonechat Productions and Dave Hughes, permission type Allowed, site ALL FREE SITES (website_id 0); Spectrum Computing entry 30103: Copyright Status: Freeware (free but copyrighted)",
+   "keys": {
+    "LEFT": "O",
+    "RIGHT": "P",
+    "UP": "Q",
+    "DOWN": "A",
+    "A": "SPACE",
+    "B": "Z",
+    "X": "1",
+    "Y": "2",
+    "START": "ENTER"
+   },
+   "how": [
+    "Platform game",
+    "Any key skips the intro"
+   ],
+   "cover": {"method": "thresh", "keys": "10-12 a", "at": 160},
+   "controls": "dpad=move A=jump X=menu 1 Y=menu 2"
+  },
+  {
+   "id": "zukinox",
+   "name": "Zukinox",
+   "genre": "platformer",
+   "year": 2017,
+   "author": "Jaime Grilo",
+   "zxdb": 31493,
+   "url": "https://spectrumcomputing.co.uk/zxdb/sinclair/entries/0031493/Zukinox.tap.zip",
+   "zip_sha256": "eb7d698149ebdbb4a3ff676e6a349a86958c1b88a16451b528acf70294f62c98",
+   "member": "Zukinox(cassette-final).tap",
+   "file_sha256": "a75fc66b41fb8fd528dcd1d20372319cd374604175f1bc90200402066f75267f",
+   "kind": "tap",
+   "license": "ZXDB permissions table: label Jaime Grilo, permission type Allowed, site ALL FREE SITES (website_id 0); Spectrum Computing entry 31493: Copyright Status: Freeware (free but copyrighted)",
+   "keys": {
+    "LEFT": "O",
+    "RIGHT": "P",
+    "UP": "Q",
+    "DOWN": "A",
+    "A": "SPACE",
+    "B": "Z",
+    "X": "1",
+    "Y": "2",
+    "START": "ENTER"
+   },
+   "how": [
+    "Fly the spacecraft in the caves",
+    "Any key continues",
+    "Menu: Y picks the Kempston joystick"
+   ],
+   "controls": "dpad=move A=fire X=menu 1 Y=menu 2"
+  }
+ ]
+}

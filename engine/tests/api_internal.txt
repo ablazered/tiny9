@@ -1,0 +1,2 @@
+# Lua functions a game can reach that are not API: the stub of a PICO-8 function that Tiny9 does not have (core/p8_compat.lua). Everything else is in tools/api.def or docs/api.md (tests/check_api_names.py).
+mapdraw

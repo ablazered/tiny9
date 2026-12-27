@@ -1,0 +1,17 @@
+# the title, the menu (START, then A for New Game, the episode and the skill), E1M1: walk, turn, fire at the zombiemen ahead
+40 start
+60 a
+80 a
+100 a
+160-300 up
+230-236 left
+250 a
+262 a
+274 a
+300-330 up
+330 a
+345 a
+360 a
+375-390 right
+395 a
+410 a

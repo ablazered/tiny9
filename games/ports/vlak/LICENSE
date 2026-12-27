@@ -1,0 +1,27 @@
+VLAK (The Train), Miroslav Nemecek, 1993-2023
+Sources: https://www.breatharian.eu/sw/vlak/index.html
+         https://github.com/Panda381/PicoLibSDK (PicoPad/GAME/TRAIN, commit 3fdc771a7d0ae46cb0eefb6da3db3677b3ec5d51)
+         https://github.com/Panda381/DOS-Progs (HRY/VLAK, commit f6d50182477260b87b5c79df70bb258834c040ce)
+
+The author's statement on the page of the game (Licence), read 23.12.2026:
+"Hra je plne freeware a open source - kterekoliv podklady zde uvedene (grafika, zvuky, zdrojove kody) muzete volne
+pouzivat k jakymkoliv ucelum, vcetne komercnich."
+(The game is fully freeware and open source: any material given here, graphics, sounds, source code, may be used freely
+for any purpose, commercial use included.)
+
+PicoLibSDK (Readme.txt) is under the Unlicense, https://spdx.org/licenses/Unlicense.html:
+
+This is free and unencumbered software released into the public domain.
+
+Anyone is free to copy, modify, publish, use, compile, sell, or distribute this software, either in source code form or as
+a compiled binary, for any purpose, commercial or non-commercial, and by any means.
+
+In jurisdictions that recognize copyright laws, the author or authors of this software dedicate any and all copyright
+interest in the software to the public domain. We make this dedication for the benefit of the public at large and to the
+detriment of our heirs and successors. We intend this dedication to be an overt act of relinquishment in perpetuity of all
+present and future rights to this software under copyright law.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS BE LIABLE
+FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

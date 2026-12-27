@@ -1,0 +1,55 @@
+# instruments.def: the shared instruments of the engine (docs/api.md "Shared instruments"). A song names one as "@NAME": an XM file in an instrument without samples, a text song in `inst 1 @NAME` or wave="@NAME".
+# Line:  NAME @N CRC32 LIKE ALIASES   NAME.xmi of instruments/ (the instrument as in an XM file), the engine version it first appeared in, the CRC-32 of the file,
+# the synthesizer voice that plays instead where the set cannot be read (lead, pluck, pad, bass, drum: core/audio_sample.inc), and other names a text song can use, or "-".
+# A line never changes and never goes: a released cart plays the instrument as it is. A new sound is a new name (1..20 of a-z 0-9 _) with the current TC_ENGINE_VERSION, at the end;
+# the packers raise a cart's min_engine_version to the largest N of the instruments its songs name. tests/test_instruments.py checks the files against this list.
+acc @1 3262df2a lead accordion,harmonica
+anvil @1 b633a852 drum metal,cowbell
+arp @1 24f3c90d pluck pluck,synth_pluck
+bass @1 32a3e10b bass bass_guitar,electric_bass
+bell @1 80dc9423 pluck electric_piano,vibraphone
+brush @1 04493d5c drum brushes
+cel @1 050127b5 pluck celesta,music_box,glockenspiel
+cello @1 64c09241 lead -
+cgh @1 22949341 drum conga_high,bongo
+cgl @1 df514fa8 drum conga,conga_low
+choir @1 cba8a625 pad voice,vocals
+clap @1 ba64a9b3 drum hand_clap
+clar @1 3fd9e312 lead clarinet,oboe
+clv @1 a60e5cb9 drum claves,woodblock
+crash @1 0a1f8e7a drum cymbal,crash_cymbal
+dbass @1 60ca6a5a bass double_bass,upright_bass,contrabass
+dbell @1 98a0df08 pluck church_bell,tubular_bells
+dist @1 84e1d831 lead distortion,electric_guitar,distortion_guitar
+gtr @1 8ff01810 pluck guitar,acoustic_guitar
+harp @1 8c77e651 pluck piano
+hat @1 5aabd437 drum hihat,hi_hat,closed_hat
+hpsi @1 b8897b42 pluck harpsichord
+kick @1 a304da9e drum drum,kick_drum,bass_drum
+lead @1 a8c72750 lead chip_lead,synth_lead
+lead2 @1 0ee49df6 lead pulse_lead
+lstr @1 baf8feb5 pad low_strings
+mar @1 32cfd340 pluck marimba,xylophone
+ohat @1 5288182b drum open_hat,open_hihat
+organ @1 8ee2f739 pad church_organ
+pad @1 def86fd6 pad synth_pad
+pbass @1 8b56ea59 bass pulse_bass,chip_bass
+piz @1 25960ed5 pluck pizzicato
+rim @1 3c8f65c5 drum rimshot,side_stick
+saw @1 ff8da355 lead sawtooth,brass,trumpet
+sbass @1 3dc98b4c bass synth_bass,saw_bass
+shk @1 b4d282f7 drum shaker,maracas,tambourine
+skick @1 35b5ba93 drum soft_kick
+snare @1 b011a6fd drum snare_drum
+sqr @1 06c242b3 lead square
+stab @1 273e1567 pluck chord_stab
+str @1 c64c85e2 pad strings,string_ensemble
+taiko @1 d70cc41c drum timpani
+tick @1 138dd23c drum -
+ting @1 7f2e89b2 drum ride,ride_cymbal
+tock @1 b5252339 drum -
+tom @1 2bf5f640 drum tom_tom
+tri @1 02ddb97c lead triangle
+uke @1 19f69051 pluck ukulele,banjo
+vln @1 09a04c0f lead violin,viola,fiddle
+whistle @1 4ae959a6 lead flute,recorder,ocarina

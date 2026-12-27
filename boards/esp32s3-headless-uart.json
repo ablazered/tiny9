@@ -1,0 +1,69 @@
+{
+  "id": "esp32s3-headless-uart",
+  "name": "ESP32-S3 N16R8 development board, no display, console on UART0",
+  "status": "documented",
+  "note": "Example board: a bare ESP32-S3 development board with no panel, the engine's console and the debug image's test commands on UART0 (the UART bridge of the board), not on the USB-Serial-JTAG port. Run on a real N16R8 board: the Lua heap and the program budget below leave the PSRAM that the engine's own block and the heap of the system do not take.",
+  "chip": "esp32s3",
+  "limits": {
+    "heap_kb": 2624,
+    "pool_kb": 768,
+    "file_max_kb": 448,
+    "body_kb": 1216,
+    "store_kb": 7168,
+    "save_kb": 64,
+    "wasm": true,
+    "modem": true
+  },
+  "hardware": {
+    "flash_mb": 16,
+    "psram": {
+      "mode": "octal",
+      "mhz": 80,
+      "mb": 8
+    },
+    "panels": [
+      {
+        "variant": "esp32s3-headless-uart",
+        "name": "ESP32-S3 (no display, console on UART0)",
+        "panel": "null",
+        "bus": {}
+      }
+    ],
+    "buttons": {
+      "active": "low",
+      "pull": "internal",
+      "map": {
+        "up": 4,
+        "down": 5,
+        "left": 6,
+        "right": 7,
+        "a": 15,
+        "b": 16,
+        "x": 17,
+        "y": 18,
+        "start": 8,
+        "select": 2,
+        "menu": 47
+      }
+    },
+    "reserved": {
+      "19": "USB D-",
+      "20": "USB D+",
+      "43": "UART0 TX",
+      "44": "UART0 RX",
+      "35": "octal PSRAM",
+      "36": "octal PSRAM",
+      "37": "octal PSRAM",
+      "0": "strapping (BOOT)",
+      "3": "strapping",
+      "45": "strapping",
+      "46": "strapping",
+      "38": "module LED",
+      "48": "module RGB LED"
+    },
+    "sdkconfig": [
+      "CONFIG_FREERTOS_HZ=100",
+      "CONFIG_ESP_CONSOLE_UART_DEFAULT=y"
+    ]
+  }
+}

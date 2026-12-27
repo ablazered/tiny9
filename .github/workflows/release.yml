@@ -1,0 +1,83 @@
+name: Release
+
+# A tag that starts with v (for example v1.0) runs the whole CI, then attaches these files to the GitHub release:
+#   index.html                      the page
+#   tiny9-<system>[.exe]            the tiny9 tool for linux-x86_64, linux-aarch64, macos-aarch64, macos-x86_64, windows-x86_64
+#   tiny9-<board>.bin               one flash image for every board whose display has a driver
+#   tiny9-carts.zip                 every game and emulator for a board as a separate cart, in one folder per shelf, with Doom
+#   licenses-and-sources.zip        LICENSES.txt (license texts of everything in these files) and doom-source.tar.gz (the complete source of the Doom cart, GPL), linked by this name from games/ports/doom/README.md and THIRD-PARTY.md
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    # The caller must grant the permissions of the called workflow's pages job, even though that job does not run for a tag.
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    needs: ci
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: "[!b]*"          # without built-*, the files that pass between the jobs
+          path: artifacts
+
+      - name: Collect the release files
+        run: |
+          mkdir release
+          cp artifacts/page/index.html release/
+          cp artifacts/tiny9-tool/tiny9-* release/
+          cp artifacts/firmware/* release/
+          rm release/tiny9-*headless*.bin release/tiny9-esp32c3-st7567.bin
+          (cd artifacts/carts && zip -r ../../release/tiny9-carts.zip .)
+          zip -j release/licenses-and-sources.zip artifacts/page/LICENSES.txt artifacts/doom-source/doom-source.tar.gz
+          sha256sum release/*
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: release/*
+          body: |
+            Play in the browser: https://ablazered.github.io/tiny9/
+
+            | File | What it is |
+            |---|---|
+            | `tiny9-<board>.bin` | The flash image for your board, on an ESP32-S3 with the games and emulators in it. Flash it at address 0x0 [from a browser or with esptool](https://github.com/ablazered/tiny9/blob/main/docs/device.md#flash-a-release). It erases the games and saves on the board |
+            | `tiny9-<system>` | The command-line tool to check, run and pack games |
+            | `tiny9-carts.zip` | All the games and emulators as separate files, to [add to a board](https://github.com/ablazered/tiny9/blob/main/docs/device.md#files-over-wi-fi) over Wi-Fi or from a microSD card. Doom is only here, not in the flash images |
+            | `index.html` | The web page in one file |
+            | `licenses-and-sources.zip` | License texts and the source of the Doom cart |
+          fail_on_unmatched_files: true
+
+  # PyPI trusts this workflow (trusted publishing), so there is no token.
+  pypi:
+    needs: release
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: tiny9-tool
+          path: cli/dist
+
+      - run: python3 cli/wheels.py dist "$GITHUB_REF_NAME"
+
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          skip-existing: true        # a version on PyPI cannot be replaced, so a release that is built again leaves it as it is

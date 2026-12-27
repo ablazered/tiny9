@@ -1,0 +1,11 @@
+0 t=3458 f=20000 pop=1576,113,166,1 cls=3 score=285 valves=1903,347,711 crime=92 poll=66 lv=14 traf=0 pow=305 road=2414 rail=602 fire=0 pct=1,1,1 rnd=13 hash=c570eabb
+160 t=3468 f=20000 pop=1533,111,172,474 cls=3 score=539 valves=1410,-250,218 crime=92 poll=66 lv=14 traf=7 pow=303 road=2396 rail=602 fire=0 pct=1,1,1 rnd=1634106064 hash=df43507c
+320 t=3478 f=20000 pop=1472,104,178,466 cls=3 score=539 valves=833,-875,-359 crime=117 poll=64 lv=55 traf=7 pow=303 road=2415 rail=602 fire=0 pct=1,1,1 rnd=931966234 hash=1f3e7642
+480 t=3488 f=20000 pop=1383,98,169,442 cls=3 score=539 valves=196,-1500,-996 crime=117 poll=64 lv=55 traf=7 pow=303 road=2366 rail=602 fire=0 pct=1,1,1 rnd=976077399 hash=eb7ff9b5
+640 t=3498 f=20000 pop=1293,93,161,418 cls=3 score=539 valves=-488,-1500,-1500 crime=125 poll=66 lv=46 traf=7 pow=303 road=2400 rail=602 fire=0 pct=1,1,1 rnd=-922381500 hash=8b186954
+800 t=3508 f=17970 pop=1183,84,149,382 cls=3 score=468 valves=-1214,-1500,-1500 crime=125 poll=66 lv=46 traf=28 pow=303 road=2414 rail=602 fire=0 pct=1,1,1 rnd=1835537342 hash=c6f5b797
+960 t=3518 f=17970 pop=1111,79,137,358 cls=3 score=468 valves=-1943,-1500,-1500 crime=120 poll=64 lv=45 traf=28 pow=303 road=2392 rail=602 fire=0 pct=1,1,1 rnd=-1954863322 hash=987249ea
+1120 t=3528 f=17970 pop=995,74,129,330 cls=3 score=468 valves=-2000,-1500,-1500 crime=120 poll=59 lv=44 traf=28 pow=303 road=2380 rail=602 fire=0 pct=1,1,1 rnd=1355810512 hash=582c8d94
+1280 t=3538 f=17970 pop=894,66,123,301 cls=3 score=468 valves=-2000,-1500,-1500 crime=113 poll=59 lv=44 traf=28 pow=303 road=2351 rail=602 fire=0 pct=1,1,1 rnd=474630918 hash=efd5fb17
+1440 t=3548 f=17970 pop=862,60,116,284 cls=3 score=468 valves=-2000,-1500,-1500 crime=102 poll=57 lv=49 traf=28 pow=303 road=2383 rail=602 fire=0 pct=1,1,1 rnd=245860450 hash=6288b74e
+1600 t=3558 f=15574 pop=791,55,106,263 cls=2 score=386 valves=-2000,-1500,-1500 crime=102 poll=57 lv=49 traf=16 pow=303 road=2380 rail=602 fire=0 pct=1,1,1 rnd=133986082 hash=0fa9d2a4

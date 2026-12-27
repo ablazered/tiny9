@@ -1,0 +1,42 @@
+# Text files are normalized to LF in the repository and on checkout.
+* text=auto eol=lf
+
+# Scripts must keep LF on every system.
+*.sh text eol=lf
+t9 text eol=lf
+
+# Windows scripts keep CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary files: never converted, never diffed as text.
+*.png binary
+*.gif binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.t9 binary
+*.wasm binary
+*.bin binary
+*.img binary
+*.ogg binary
+*.wav binary
+*.mod binary
+*.xm binary
+*.s3m binary
+*.ch8 binary
+*.gb binary
+*.gbc binary
+*.rom binary
+*.sna binary
+*.z80 binary
+*.tap binary
+*.o binary
+*.a binary
+
+# Third-party code and generated files are left out of language statistics and diffs.
+engine/third_party/** linguist-vendored
+emulators/arduboy/vendor/** linguist-vendored
+boards/generated/** linguist-generated

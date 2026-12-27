@@ -1,0 +1,117 @@
+diff -ruN a/doomgeneric/d_main.c b/doomgeneric/d_main.c
+--- a/doomgeneric/d_main.c	2026-10-11 14:12:25.000000000 +0100
++++ b/doomgeneric/d_main.c	2026-12-21 23:34:58.176271702 +0000
+@@ -1160,11 +1160,22 @@
+ //
+ // D_DoomMain
+ //
++// Tiny9: D_DoomMain runs in steps, one step a call, because the engine limits the work of one call.
++// D_DoomMainDone() is false until the last step has run. The locals are static because the steps are
++// cases of one switch.
++
++static int dm_stage, dm_done;
++boolean D_DoomMainDone(void) { return dm_done; }
++int R_InitStep(void);
++#define DM_STEP(n) dm_stage = n; return; case n:
++
+ void D_DoomMain (void)
+ {
+-    int p;
+-    char file[256];
+-    char demolumpname[9];
++    static int p;
++    static char file[256];
++    static char demolumpname[9];
++
++    switch (dm_stage) { case 0:
+ #if ORIGCODE
+     int numiwadlumps;
+ #endif
+@@ -1757,11 +1768,14 @@
+         startloadgame = -1;
+     }
+ 
++    DM_STEP(1)
+     DEH_printf("M_Init: Init miscellaneous info.\n");
+     M_Init ();
+ 
+     DEH_printf("R_Init: Init DOOM refresh daemon - ");
+-    R_Init ();
++    DM_STEP(2)
++    if (!R_InitStep()) return;
++    DM_STEP(3)
+ 
+     DEH_printf("\nP_Init: Init Playloop state.\n");
+     P_Init ();
+@@ -1774,6 +1788,7 @@
+ 
+     PrintGameVersion();
+ 
++    DM_STEP(4)
+     DEH_printf("HU_Init: Setting up heads up display.\n");
+     HU_Init ();
+ 
+@@ -1814,6 +1829,7 @@
+     {
+ 		singledemo = true;              // quit after one demo
+ 		G_DeferedPlayDemo (demolumpname);
++		dm_done = 1;
+ 		D_DoomLoop ();
+         return;
+     }
+@@ -1822,6 +1838,7 @@
+     if (p)
+     {
+ 		G_TimeDemo (demolumpname);
++		dm_done = 1;
+ 		D_DoomLoop ();
+         return;
+     }
+@@ -1840,6 +1857,8 @@
+ 			D_StartTitle ();                // start up intro loop
+     }
+ 
++    }
++    dm_done = 1;
+     D_DoomLoop ();
+ }
+ 
+diff -ruN a/doomgeneric/r_main.c b/doomgeneric/r_main.c
+--- a/doomgeneric/r_main.c	2026-10-11 14:12:25.000000000 +0100
++++ b/doomgeneric/r_main.c	2026-12-21 23:34:58.176399603 +0000
+@@ -764,9 +764,34 @@
+ 
+ 
+ 
++// Tiny9: R_Init in steps, one a call. R_InitStep returns 1 after the last one.
++
++void R_InitTextures (void);
++void R_InitFlats (void);
++void R_InitSpriteLumps (void);
++void R_InitColormaps (void);
++static void R_InitRest (void);
++
++int R_InitStep (void)
++{
++    static int step;
++
++    switch (step++)
++    {
++      case 0: R_InitTextures (); return 0;
++      case 1: R_InitFlats (); R_InitSpriteLumps (); return 0;
++      default: R_InitColormaps (); R_InitRest (); return 1;
++    }
++}
++
+ void R_Init (void)
+ {
+-    R_InitData ();
++    while (!R_InitStep ())
++        ;
++}
++
++static void R_InitRest (void)
++{
+     printf (".");
+     R_InitPointToAngle ();
+     printf (".");

@@ -1,0 +1,22 @@
+diff -ruN a/doomgeneric/g_game.c b/doomgeneric/g_game.c
+--- a/doomgeneric/g_game.c	2026-12-21 23:34:58.230705582 +0000
++++ b/doomgeneric/g_game.c	2026-12-21 23:34:58.338709211 +0000
+@@ -1689,11 +1689,16 @@
+     // file, overwriting the old savegame if there was one there.
+ 
+     remove(savegame_file);
+-    rename(temp_savegame_file, savegame_file);
+-    
+     gameaction = ga_nothing;
+     M_StringCopy(savedescription, "", sizeof(savedescription));
+ 
++    // Tiny9: the saves share the console's save area; a save that does not fit it is not made
++    if (rename(temp_savegame_file, savegame_file) != 0)
++    {
++        players[consoleplayer].message = "no room for this save: overwrite another slot";
++        return;
++    }
++
+     players[consoleplayer].message = DEH_String(GGSAVED);
+ 
+     // draw the pattern into the back screen

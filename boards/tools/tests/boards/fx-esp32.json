@@ -1,0 +1,76 @@
+{
+  "id": "fx-esp32",
+  "name": "Fixture: ESP32 with an SSD1306",
+  "status": "unverified",
+  "note": "Test fixture, not a real board.",
+  "chip": "esp32",
+  "limits": {
+    "heap_kb": 48,
+    "pool_kb": 8,
+    "file_max_kb": 4,
+    "body_kb": 4,
+    "store_kb": 1024,
+    "save_kb": 1,
+    "wasm": false,
+    "modem": false
+  },
+  "hardware": {
+    "flash_mb": 4,
+    "psram": null,
+    "panels": [
+      {
+        "variant": "fx-esp32",
+        "name": "Fixture ESP32",
+        "panel": "ssd1306",
+        "bus": {
+          "host": 0,
+          "sda": 21,
+          "scl": 22,
+          "addr": 60
+        }
+      }
+    ],
+    "buttons": {
+      "active": "low",
+      "pull": "internal",
+      "map": {
+        "up": 13,
+        "down": 14,
+        "left": 15,
+        "right": 2,
+        "a": 0,
+        "b": 34,
+        "start": 36,
+        "menu": 39
+      },
+      "external_pull": [
+        34,
+        36,
+        39
+      ]
+    },
+    "reserved": {
+      "5": "radio SCLK",
+      "19": "radio MISO",
+      "27": "radio MOSI",
+      "18": "radio CS",
+      "26": "radio DIO0",
+      "23": "radio RST",
+      "33": "radio DIO1",
+      "32": "radio DIO2",
+      "35": "battery ADC",
+      "16": "in-package flash",
+      "17": "in-package flash",
+      "25": "board LED"
+    },
+    "sdkconfig": [
+      "CONFIG_ESP_CONSOLE_UART_DEFAULT=y",
+      "CONFIG_ESP_CONSOLE_UART_BAUDRATE=115200"
+    ],
+    "allow_strapping": {
+      "0": "BOOT button pin, pull-up",
+      "2": "card slot MISO, pull-up default",
+      "15": "card slot MOSI; low at reset only silences the boot log"
+    }
+  }
+}

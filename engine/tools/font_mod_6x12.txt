@@ -1,0 +1,173 @@
+// Our changes to Terminus ter-u12n 4.49.1 (c) 2020 Dimitar Toshkov Zhekov, SIL OFL 1.1, Reserved Font Name "Terminus Font".
+// This is a Modified Version, so it is named "Tiny Terminal 6x12" (third_party/fonts/README.md). This file is under the same license.
+// Cell 6x12, caps rows 2..9, x-height rows 4..9, descenders rows 10..11, accents rows 0..1.
+// Changes to the source glyphs: Russian forms of в д и й in place of the Bulgarian ones, and the symbols/buttons below.
+// The source zero already has a stroke from lower left to upper right, so it is not changed here. Format: tools/mkfont.py.
+font 6 12
+// ---- symbols and button icons (drawn here: the source font lacks them)
+@ U+0432 4 в
+####..
+#...#.
+####..
+#...#.
+#...#.
+####..
+@ U+0434 4 д
+..###.
+.#..#.
+.#..#.
+.#..#.
+.#..#.
+#####.
+#...#.
+@ U+0438 4 и
+#...#.
+#..##.
+#.#.#.
+##..#.
+#...#.
+#...#.
+@ U+0439 2 й
+.#.#..
+..#...
+#...#.
+#..##.
+#.#.#.
+##..#.
+#...#.
+#...#.
+@ U+2605 3 ★
+..#...
+..#...
+#####.
+.###..
+.###..
+.#.#..
+#...#.
+@ U+25A1 3 □
+#####.
+#...#.
+#...#.
+#...#.
+#...#.
+#...#.
+#####.
+// ---- button icons: a filled disc 6 wide, the letter (4 wide) knocked out so that it reads as A B X Y in one cell; arrows and triangles keep a blank column at both sides
+@ U+24B6 2 Ⓐ
+.####.
+##..##
+#.##.#
+#.##.#
+#....#
+#.##.#
+#.##.#
+.####.
+@ U+24B7 2 Ⓑ
+.####.
+#...##
+#.##.#
+#...##
+#.##.#
+#.##.#
+#...##
+.####.
+@ U+24CD 2 Ⓧ
+.####.
+#.##.#
+#.##.#
+##..##
+##..##
+#.##.#
+#.##.#
+.####.
+@ U+24CE 2 Ⓨ
+.####.
+#.##.#
+#.##.#
+##..##
+##..##
+##..##
+##..##
+.####.
+@ U+2261 2 ≡
+.###..
+#####.
+#...#.
+#####.
+#...#.
+#####.
+#...#.
+.###..
+@ U+25D0 2 ◐
+.###..
+##..#.
+##..#.
+##..#.
+##..#.
+##..#.
+##..#.
+.###..
+@ U+2715 3 ✕
+##.##.
+.###..
+..#...
+.###..
+##.##.
+@ U+2191 2 ↑
+..##..
+.####.
+..##..
+..##..
+..##..
+..##..
+..##..
+..##..
+@ U+2193 2 ↓
+..##..
+..##..
+..##..
+..##..
+..##..
+..##..
+.####.
+..##..
+@ U+2192 4 →
+...#..
+...##.
+.####.
+...##.
+...#..
+@ U+2190 4 ←
+..#...
+.##...
+.####.
+.##...
+..#...
+@ U+25B2 4 ▲
+..##..
+..##..
+.####.
+.####.
+@ U+25BC 4 ▼
+.####.
+.####.
+..##..
+..##..
+@ U+25BA 2 ►
+.#....
+.##...
+.###..
+.####.
+.####.
+.###..
+.##...
+.#....
+@ U+25C4 2 ◄
+....#.
+...##.
+..###.
+.####.
+.####.
+..###.
+...##.
+....#.

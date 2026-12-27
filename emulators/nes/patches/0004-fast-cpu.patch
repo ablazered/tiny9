@@ -1,0 +1,172 @@
+--- a/src/nes_cpu.c
++++ b/src/nes_cpu.c
+@@ -14,6 +14,8 @@
+  * limitations under the License.
+  */
+ 
++/* Modified by Tiny9 (2026-12): nes_opcode() runs the common instructions in a loop with the registers in local variables; the original loop is nes_opcode_slow(), used for the rest (end of file). */
++
+ #include "nes.h"
+ /* This file reaches into both hook sets: NES_TEST_MODE drives the read/write logs below and
+  * NES_TEST_PROFILE the per-region timers, and the SDL nes-test target defines only the former.
+@@ -1610,7 +1612,7 @@
+ // https://www.oxyron.de/html/opcodes02.html
+ 
+ 
+-void nes_opcode(nes_t* nes,uint16_t ticks){
++static void nes_opcode_slow(nes_t* nes,uint16_t ticks){
+ #if defined(NES_TEST_PROFILE) && (NES_TEST_PROFILE == 1)
+     nes_test_profile_region_begin(nes, NES_PROF_CPU);
+ #endif
+@@ -1952,3 +1954,151 @@
+     nes_test_profile_region_end(nes, NES_PROF_CPU);
+ #endif
+ }
++
++/* Modified by Tiny9 (2026-12): nes_opcode() runs the common instructions in a loop that keeps the registers in local variables (the CPU state of the machine lives in memory and every access is a load and a store),
++ * and hands every other instruction to nes_opcode_slow(), the original loop, one instruction at a time. Nothing changes for what the machine shows: the same results, flags and cycle counts (tests/diff_cpu.c in the
++ * Tiny9 repository runs both loops side by side). The fast loop does not run for a board with a CPU clock hook or its own PRG read (nes_mapper_cpu_clock, mapper_read_prg): they take the original loop. */
++#define F_ROM(a) ((a) < 0xA000u ? b0[(a) & 0x1fffu] : (a) < 0xC000u ? b1[(a) & 0x1fffu] : (a) < 0xE000u ? b2[(a) & 0x1fffu] : b3[(a) & 0x1fffu])
++/* an instruction byte or an operand byte: ROM or RAM. A read may also be of a PPU register (nes_read_ppu_register uses no CPU state: a game polls $2002 in a loop); any other read (APU, joypad, a board, the cartridge RAM) and every write outside RAM runs the instruction in the original loop */
++#define F_FETCH(v, a) do { if ((a) >= 0x8000u) v = F_ROM(a); else if ((a) < 0x2000u) v = ram[(a) & 0x7ffu]; else goto slow; } while (0)
++#define F_SPILL() do { nes->nes_cpu.PC = (uint16_t)npc; nes->nes_cpu.A = (uint8_t)a; nes->nes_cpu.X = (uint8_t)x; nes->nes_cpu.Y = (uint8_t)y; nes->nes_cpu.SP = (uint8_t)sp; nes->nes_cpu.P = (uint8_t)p; nes->nes_cpu.cycles = (uint16_t)(cyc + add); add = 0; } while (0)
++#define F_RELOAD() do { cyc = nes->nes_cpu.cycles; b0 = nes->nes_cpu.prg_banks[0]; b1 = nes->nes_cpu.prg_banks[1]; b2 = nes->nes_cpu.prg_banks[2]; b3 = nes->nes_cpu.prg_banks[3]; ev = 3; } while (0)
++#define F_RD(v, ea) do { if ((ea) >= 0x8000u) v = F_ROM(ea); else if ((ea) < 0x2000u) v = ram[(ea) & 0x7ffu]; else if ((ea) < 0x4000u) v = nes_read_ppu_register(nes, (uint16_t)(ea)); else goto slow; } while (0)
++#define F_WR(ea, v) do { if ((ea) < 0x2000u) ram[(ea) & 0x7ffu] = (uint8_t)(v); else goto slow; } while (0)
++#define F_NZ(v) do { const uint32_t nz_ = (v) & 0xFFu; p = (p & 0x7Du) | (nz_ & 0x80u) | (nz_ ? 0u : 2u); } while (0)
++/* addressing: ea is the operand address, npc the next instruction, add the cycle of a page crossing (taken by the modes that have it) */
++#define F_IMM() do { ea = (pc + 1u) & 0xFFFFu; npc = (pc + 2u) & 0xFFFFu; } while (0)
++#define F_ZP() do { uint32_t z_; F_FETCH(z_, (pc + 1u) & 0xFFFFu); ea = z_; npc = (pc + 2u) & 0xFFFFu; } while (0)
++#define F_ZPX() do { F_ZP(); ea = (ea + x) & 0xFFu; } while (0)
++#define F_ZPY() do { F_ZP(); ea = (ea + y) & 0xFFu; } while (0)
++#define F_ABS() do { uint32_t lo_, hi_; F_FETCH(lo_, (pc + 1u) & 0xFFFFu); F_FETCH(hi_, (pc + 2u) & 0xFFFFu); ea = lo_ | hi_ << 8; npc = (pc + 3u) & 0xFFFFu; } while (0)
++#define F_ABX2() do { F_ABS(); ea = (ea + x) & 0xFFFFu; } while (0)
++#define F_ABY2() do { F_ABS(); ea = (ea + y) & 0xFFFFu; } while (0)
++#define F_ABX() do { F_ABS(); const uint32_t base_ = ea; ea = (base_ + x) & 0xFFFFu; add = (ea >> 8) != (base_ >> 8); } while (0)
++#define F_ABY() do { F_ABS(); const uint32_t base_ = ea; ea = (base_ + y) & 0xFFFFu; add = (ea >> 8) != (base_ >> 8); } while (0)
++#define F_IZX() do { F_ZP(); const uint32_t zx_ = (ea + x) & 0xFFu; ea = ram[zx_] | (uint32_t)ram[(zx_ + 1u) & 0xFFu] << 8; } while (0)
++#define F_IZY2() do { F_ZP(); const uint32_t zy_ = ea; const uint32_t base_ = ram[zy_] | (uint32_t)ram[(zy_ + 1u) & 0xFFu] << 8; ea = (base_ + y) & 0xFFFFu; } while (0)
++#define F_IZY() do { F_ZP(); const uint32_t zy_ = ea; const uint32_t base_ = ram[zy_] | (uint32_t)ram[(zy_ + 1u) & 0xFFu] << 8; ea = (base_ + y) & 0xFFFFu; add = ((base_ + y) >> 8) != (base_ >> 8); } while (0)
++/* one instruction = addressing, the operation on v, cycles: a read (v from ea), a store, a read-modify-write (RAM only) */
++#define F_OP_R(MODE, CYC, BODY) { MODE(); uint32_t v; F_RD(v, ea); BODY; pc = npc; cyc += (CYC) + add; add = 0; break; }
++#define F_OP_W(MODE, CYC, VAL) { MODE(); F_WR(ea, VAL); pc = npc; cyc += (CYC); add = 0; break; }
++#define F_OP_M(MODE, CYC, BODY) { MODE(); if (ea >= 0x2000u) goto slow; uint32_t v = ram[ea & 0x7ffu]; BODY; ram[ea & 0x7ffu] = (uint8_t)v; pc = npc; cyc += (CYC); add = 0; break; }
++#define F_OP_I(CYC, BODY) { npc = (pc + 1u) & 0xFFFFu; BODY; pc = npc; cyc += (CYC); break; }
++#define F_ALU_ORA a |= v; F_NZ(a)
++#define F_ALU_AND a &= v; F_NZ(a)
++#define F_ALU_EOR a ^= v; F_NZ(a)
++#define F_ALU_ADC do { const uint32_t r_ = a + v + (p & 1u), r8_ = r_ & 0xFFu; p = (p & 0x3Cu) | ((r_ >> 8) & 1u) | ((((~(a ^ v)) & (a ^ r8_)) >> 1) & 0x40u) | (r8_ & 0x80u) | (r8_ ? 0u : 2u); a = r8_; } while (0)
++#define F_ALU_SBC do { const uint32_t r_ = (a - v - ((p & 1u) ^ 1u)) & 0xFFFFu, r8_ = r_ & 0xFFu; p = (p & 0x3Cu) | ((r_ >> 8) ? 0u : 1u) | ((((a ^ v) & (a ^ r8_)) >> 1) & 0x40u) | (r8_ & 0x80u) | (r8_ ? 0u : 2u); a = r8_; } while (0)
++#define F_CMP(R) do { const uint32_t r_ = ((R) - v) & 0xFFFFu, r8_ = r_ & 0xFFu; p = (p & 0x7Cu) | ((r_ >> 15) ? 0u : 1u) | (r8_ & 0x80u) | (r8_ ? 0u : 2u); } while (0)
++#define F_ASL(V) do { p = (p & 0xFEu) | (((V) >> 7) & 1u); V = ((V) << 1) & 0xFFu; F_NZ(V); } while (0)
++#define F_LSR(V) do { p = (p & 0xFEu) | ((V) & 1u); V = (V) >> 1; F_NZ(V); } while (0)
++#define F_ROL(V) do { const uint32_t c_ = p & 1u; p = (p & 0xFEu) | (((V) >> 7) & 1u); V = (((V) << 1) | c_) & 0xFFu; F_NZ(V); } while (0)
++#define F_ROR(V) do { const uint32_t c_ = p & 1u; p = (p & 0xFEu) | ((V) & 1u); V = ((V) >> 1) | (c_ << 7); F_NZ(V); } while (0)
++#define F_BRANCH(COND) { uint32_t off_; F_FETCH(off_, (pc + 1u) & 0xFFFFu); npc = (pc + 2u) & 0xFFFFu; \
++        if (COND) { const uint32_t t_ = (npc + (uint32_t)(int32_t)(int8_t)off_) & 0xFFFFu; if ((npc >= 0x2000u && npc < 0x8000u) || (t_ >= 0x2000u && t_ < 0x8000u)) goto slow; \
++            cyc += 3u + (((t_ ^ npc) >> 8) != 0u); pc = t_; } else { cyc += 2u; pc = npc; } break; }
++#define F_PUSH(v) do { ram[0x100u + sp] = (uint8_t)(v); sp = (sp - 1u) & 0xFFu; } while (0)
++
++void nes_opcode(nes_t* nes, uint16_t ticks) {
++#ifdef NES_CPU_FORCE_SLOW
++    nes_opcode_slow(nes, ticks); return;
++#endif
++    if (nes->nes_mapper.mapper_cpu_clock || nes->nes_mapper.mapper_read_prg) { nes_opcode_slow(nes, ticks); return; }
++    uint8_t* const ram = nes->nes_cpu.cpu_ram;
++    const uint8_t *b0, *b1, *b2, *b3;
++    uint32_t pc = nes->nes_cpu.PC, a = nes->nes_cpu.A, x = nes->nes_cpu.X, y = nes->nes_cpu.Y, sp = nes->nes_cpu.SP, p = nes->nes_cpu.P, cyc;
++    uint32_t npc = pc, add = 0;
++    int ev;
++    F_RELOAD();                 /* cyc, the four PRG windows; ev: bit 0 an NMI is due or delayed, bit 1 an IRQ line is up (both set here, recomputed below after each look). With the I flag set an IRQ line needs no look: a game that leaves the APU frame IRQ up runs on in the fast loop */
++    while (ticks > cyc) {
++        uint32_t op, ea;
++        const uint32_t prev_I = p & NES_FLAG_I;
++        F_FETCH(op, pc);
++        switch (op) {
++        case 0x09: F_OP_R(F_IMM, 2, F_ALU_ORA)  case 0x05: F_OP_R(F_ZP, 3, F_ALU_ORA)   case 0x15: F_OP_R(F_ZPX, 4, F_ALU_ORA)  case 0x0D: F_OP_R(F_ABS, 4, F_ALU_ORA)
++        case 0x1D: F_OP_R(F_ABX, 4, F_ALU_ORA)  case 0x19: F_OP_R(F_ABY, 4, F_ALU_ORA)  case 0x01: F_OP_R(F_IZX, 6, F_ALU_ORA)  case 0x11: F_OP_R(F_IZY, 5, F_ALU_ORA)
++        case 0x29: F_OP_R(F_IMM, 2, F_ALU_AND)  case 0x25: F_OP_R(F_ZP, 3, F_ALU_AND)   case 0x35: F_OP_R(F_ZPX, 4, F_ALU_AND)  case 0x2D: F_OP_R(F_ABS, 4, F_ALU_AND)
++        case 0x3D: F_OP_R(F_ABX, 4, F_ALU_AND)  case 0x39: F_OP_R(F_ABY, 4, F_ALU_AND)  case 0x21: F_OP_R(F_IZX, 6, F_ALU_AND)  case 0x31: F_OP_R(F_IZY, 5, F_ALU_AND)
++        case 0x49: F_OP_R(F_IMM, 2, F_ALU_EOR)  case 0x45: F_OP_R(F_ZP, 3, F_ALU_EOR)   case 0x55: F_OP_R(F_ZPX, 4, F_ALU_EOR)  case 0x4D: F_OP_R(F_ABS, 4, F_ALU_EOR)
++        case 0x5D: F_OP_R(F_ABX, 4, F_ALU_EOR)  case 0x59: F_OP_R(F_ABY, 4, F_ALU_EOR)  case 0x41: F_OP_R(F_IZX, 6, F_ALU_EOR)  case 0x51: F_OP_R(F_IZY, 5, F_ALU_EOR)
++        case 0x69: F_OP_R(F_IMM, 2, F_ALU_ADC)  case 0x65: F_OP_R(F_ZP, 3, F_ALU_ADC)   case 0x75: F_OP_R(F_ZPX, 4, F_ALU_ADC)  case 0x6D: F_OP_R(F_ABS, 4, F_ALU_ADC)
++        case 0x7D: F_OP_R(F_ABX, 4, F_ALU_ADC)  case 0x79: F_OP_R(F_ABY, 4, F_ALU_ADC)  case 0x61: F_OP_R(F_IZX, 6, F_ALU_ADC)  case 0x71: F_OP_R(F_IZY, 5, F_ALU_ADC)
++        case 0xE9: F_OP_R(F_IMM, 2, F_ALU_SBC)  case 0xE5: F_OP_R(F_ZP, 3, F_ALU_SBC)   case 0xF5: F_OP_R(F_ZPX, 4, F_ALU_SBC)  case 0xED: F_OP_R(F_ABS, 4, F_ALU_SBC)
++        case 0xFD: F_OP_R(F_ABX, 4, F_ALU_SBC)  case 0xF9: F_OP_R(F_ABY, 4, F_ALU_SBC)  case 0xE1: F_OP_R(F_IZX, 6, F_ALU_SBC)  case 0xF1: F_OP_R(F_IZY, 5, F_ALU_SBC)
++        case 0xC9: F_OP_R(F_IMM, 2, F_CMP(a))   case 0xC5: F_OP_R(F_ZP, 3, F_CMP(a))    case 0xD5: F_OP_R(F_ZPX, 4, F_CMP(a))   case 0xCD: F_OP_R(F_ABS, 4, F_CMP(a))
++        case 0xDD: F_OP_R(F_ABX, 4, F_CMP(a))   case 0xD9: F_OP_R(F_ABY, 4, F_CMP(a))   case 0xC1: F_OP_R(F_IZX, 6, F_CMP(a))   case 0xD1: F_OP_R(F_IZY, 5, F_CMP(a))
++        case 0xE0: F_OP_R(F_IMM, 2, F_CMP(x))   case 0xE4: F_OP_R(F_ZP, 3, F_CMP(x))    case 0xEC: F_OP_R(F_ABS, 4, F_CMP(x))
++        case 0xC0: F_OP_R(F_IMM, 2, F_CMP(y))   case 0xC4: F_OP_R(F_ZP, 3, F_CMP(y))    case 0xCC: F_OP_R(F_ABS, 4, F_CMP(y))
++        case 0xA9: F_OP_R(F_IMM, 2, a = v; F_NZ(a))  case 0xA5: F_OP_R(F_ZP, 3, a = v; F_NZ(a))  case 0xB5: F_OP_R(F_ZPX, 4, a = v; F_NZ(a))  case 0xAD: F_OP_R(F_ABS, 4, a = v; F_NZ(a))
++        case 0xBD: F_OP_R(F_ABX, 4, a = v; F_NZ(a))  case 0xB9: F_OP_R(F_ABY, 4, a = v; F_NZ(a))  case 0xA1: F_OP_R(F_IZX, 6, a = v; F_NZ(a))  case 0xB1: F_OP_R(F_IZY, 5, a = v; F_NZ(a))
++        case 0xA2: F_OP_R(F_IMM, 2, x = v; F_NZ(x))  case 0xA6: F_OP_R(F_ZP, 3, x = v; F_NZ(x))  case 0xB6: F_OP_R(F_ZPY, 4, x = v; F_NZ(x))  case 0xAE: F_OP_R(F_ABS, 4, x = v; F_NZ(x))  case 0xBE: F_OP_R(F_ABY, 4, x = v; F_NZ(x))
++        case 0xA0: F_OP_R(F_IMM, 2, y = v; F_NZ(y))  case 0xA4: F_OP_R(F_ZP, 3, y = v; F_NZ(y))  case 0xB4: F_OP_R(F_ZPX, 4, y = v; F_NZ(y))  case 0xAC: F_OP_R(F_ABS, 4, y = v; F_NZ(y))  case 0xBC: F_OP_R(F_ABX, 4, y = v; F_NZ(y))
++        case 0x24: F_OP_R(F_ZP, 3, p = (p & 0x3Du) | (v & 0xC0u) | ((a & v) ? 0u : 2u))  case 0x2C: F_OP_R(F_ABS, 4, p = (p & 0x3Du) | (v & 0xC0u) | ((a & v) ? 0u : 2u))
++        case 0x85: F_OP_W(F_ZP, 3, a)   case 0x95: F_OP_W(F_ZPX, 4, a)  case 0x8D: F_OP_W(F_ABS, 4, a)  case 0x9D: F_OP_W(F_ABX2, 5, a)  case 0x99: F_OP_W(F_ABY2, 5, a)  case 0x81: F_OP_W(F_IZX, 6, a)  case 0x91: F_OP_W(F_IZY2, 6, a)
++        case 0x86: F_OP_W(F_ZP, 3, x)   case 0x96: F_OP_W(F_ZPY, 4, x)  case 0x8E: F_OP_W(F_ABS, 4, x)
++        case 0x84: F_OP_W(F_ZP, 3, y)   case 0x94: F_OP_W(F_ZPX, 4, y)  case 0x8C: F_OP_W(F_ABS, 4, y)
++        case 0xE6: F_OP_M(F_ZP, 5, v = (v + 1u) & 0xFFu; F_NZ(v))  case 0xF6: F_OP_M(F_ZPX, 6, v = (v + 1u) & 0xFFu; F_NZ(v))  case 0xEE: F_OP_M(F_ABS, 6, v = (v + 1u) & 0xFFu; F_NZ(v))  case 0xFE: F_OP_M(F_ABX2, 7, v = (v + 1u) & 0xFFu; F_NZ(v))
++        case 0xC6: F_OP_M(F_ZP, 5, v = (v - 1u) & 0xFFu; F_NZ(v))  case 0xD6: F_OP_M(F_ZPX, 6, v = (v - 1u) & 0xFFu; F_NZ(v))  case 0xCE: F_OP_M(F_ABS, 6, v = (v - 1u) & 0xFFu; F_NZ(v))  case 0xDE: F_OP_M(F_ABX2, 7, v = (v - 1u) & 0xFFu; F_NZ(v))
++        case 0x06: F_OP_M(F_ZP, 5, F_ASL(v))  case 0x16: F_OP_M(F_ZPX, 6, F_ASL(v))  case 0x0E: F_OP_M(F_ABS, 6, F_ASL(v))  case 0x1E: F_OP_M(F_ABX2, 7, F_ASL(v))
++        case 0x46: F_OP_M(F_ZP, 5, F_LSR(v))  case 0x56: F_OP_M(F_ZPX, 6, F_LSR(v))  case 0x4E: F_OP_M(F_ABS, 6, F_LSR(v))  case 0x5E: F_OP_M(F_ABX2, 7, F_LSR(v))
++        case 0x26: F_OP_M(F_ZP, 5, F_ROL(v))  case 0x36: F_OP_M(F_ZPX, 6, F_ROL(v))  case 0x2E: F_OP_M(F_ABS, 6, F_ROL(v))  case 0x3E: F_OP_M(F_ABX2, 7, F_ROL(v))
++        case 0x66: F_OP_M(F_ZP, 5, F_ROR(v))  case 0x76: F_OP_M(F_ZPX, 6, F_ROR(v))  case 0x6E: F_OP_M(F_ABS, 6, F_ROR(v))  case 0x7E: F_OP_M(F_ABX2, 7, F_ROR(v))
++        case 0x0A: F_OP_I(2, F_ASL(a))  case 0x4A: F_OP_I(2, F_LSR(a))  case 0x2A: F_OP_I(2, F_ROL(a))  case 0x6A: F_OP_I(2, F_ROR(a))
++        case 0xE8: F_OP_I(2, x = (x + 1u) & 0xFFu; F_NZ(x))  case 0xC8: F_OP_I(2, y = (y + 1u) & 0xFFu; F_NZ(y))  case 0xCA: F_OP_I(2, x = (x - 1u) & 0xFFu; F_NZ(x))  case 0x88: F_OP_I(2, y = (y - 1u) & 0xFFu; F_NZ(y))
++        case 0xAA: F_OP_I(2, x = a; F_NZ(x))  case 0x8A: F_OP_I(2, a = x; F_NZ(a))  case 0xA8: F_OP_I(2, y = a; F_NZ(y))  case 0x98: F_OP_I(2, a = y; F_NZ(a))  case 0xBA: F_OP_I(2, x = sp; F_NZ(x))  case 0x9A: F_OP_I(2, sp = x)
++        case 0x18: F_OP_I(2, p &= ~(uint32_t)NES_FLAG_C)  case 0x38: F_OP_I(2, p |= NES_FLAG_C)  case 0x58: F_OP_I(2, p &= ~(uint32_t)NES_FLAG_I)  case 0x78: F_OP_I(2, p |= NES_FLAG_I)
++        case 0xD8: F_OP_I(2, p &= ~(uint32_t)NES_FLAG_D)  case 0xF8: F_OP_I(2, p |= NES_FLAG_D)  case 0xB8: F_OP_I(2, p &= ~(uint32_t)NES_FLAG_V)  case 0xEA: F_OP_I(2, )
++        case 0x48: F_OP_I(3, F_PUSH(a))  case 0x08: F_OP_I(3, p |= NES_FLAG_U | NES_FLAG_B; F_PUSH(p))
++        case 0x68: if (pc + 1u >= 0x2000u && pc + 1u < 0x8000u) goto slow; F_OP_I(4, sp = (sp + 1u) & 0xFFu; a = ram[0x100u + sp]; F_NZ(a))
++        case 0x28: if (pc + 1u >= 0x2000u && pc + 1u < 0x8000u) goto slow; F_OP_I(4, sp = (sp + 1u) & 0xFFu; p = (ram[0x100u + sp] | NES_FLAG_U) & ~(uint32_t)NES_FLAG_B)
++        case 0x10: F_BRANCH(!(p & 0x80u))  case 0x30: F_BRANCH(p & 0x80u)  case 0x50: F_BRANCH(!(p & 0x40u))  case 0x70: F_BRANCH(p & 0x40u)
++        case 0x90: F_BRANCH(!(p & 1u))  case 0xB0: F_BRANCH(p & 1u)  case 0xD0: F_BRANCH(!(p & 2u))  case 0xF0: F_BRANCH(p & 2u)
++        case 0x4C: { F_ABS(); pc = ea; cyc += 3u; break; }
++        case 0x20: { F_ABS(); if (npc >= 0x2000u && npc < 0x8000u) goto slow; const uint32_t r_ = (npc - 1u) & 0xFFFFu; F_PUSH(r_ >> 8); F_PUSH(r_ & 0xFFu); pc = ea; cyc += 6u; break; }
++        case 0x60: { const uint32_t r_ = ram[0x100u + ((sp + 1u) & 0xFFu)] | (uint32_t)ram[0x100u + ((sp + 2u) & 0xFFu)] << 8; if (r_ >= 0x2000u && r_ < 0x8000u) goto slow; sp = (sp + 2u) & 0xFFu; pc = (r_ + 1u) & 0xFFFFu; cyc += 6u; break; }
++        default: goto slow;
++        }
++        if ((ev & 1) || ((ev & 2) && !prev_I)) {   /* the lines of IRQ and NMI, as the original loop looks at them after every instruction (with prev_I set and no NMI that look changes nothing) */
++            npc = pc; F_SPILL();
++            if (nes->nes_cpu.irq_nmi) { nes_nmi(nes); nes->nes_cpu.irq_nmi = 0; }
++            if (nes->nes_cpu.irq_nmi_delay && --nes->nes_cpu.irq_nmi_delay == 0) nes->nes_cpu.irq_nmi = 1;
++#if (NES_ENABLE_SOUND == 1)
++            if (prev_I == 0 && (nes->nes_cpu.irq_pending || nes->nes_apu.irq_line)) {
++#else
++            if (prev_I == 0 && nes->nes_cpu.irq_pending) {
++#endif
++                NES_PUSHW(nes, nes->nes_cpu.PC);
++                NES_U_SET;
++                NES_B_CLR;
++                NES_PUSH(nes, nes->nes_cpu.P);
++                NES_I_SET;
++                nes->nes_cpu.PC = nes_readw_cpu(nes, NES_VERCTOR_IRQBRK);
++                nes->nes_cpu.cycles += 7;
++                nes_mapper_cpu_tick(nes, 7);
++            }
++            pc = nes->nes_cpu.PC; a = nes->nes_cpu.A; x = nes->nes_cpu.X; y = nes->nes_cpu.Y; sp = nes->nes_cpu.SP; p = nes->nes_cpu.P;
++            F_RELOAD();
++#if (NES_ENABLE_SOUND == 1)
++            ev = (nes->nes_cpu.irq_nmi || nes->nes_cpu.irq_nmi_delay) | (nes->nes_cpu.irq_pending || nes->nes_apu.irq_line) << 1;
++#else
++            ev = (nes->nes_cpu.irq_nmi || nes->nes_cpu.irq_nmi_delay) | (nes->nes_cpu.irq_pending != 0) << 1;
++#endif
++        }
++        continue;
++slow:                           /* one instruction in the original loop, which also does its own IRQ and NMI work */
++        npc = pc; add = 0;
++        F_SPILL();
++        const uint32_t base_ = cyc + 1u;
++        nes_opcode_slow(nes, (uint16_t)base_);
++        pc = nes->nes_cpu.PC; a = nes->nes_cpu.A; x = nes->nes_cpu.X; y = nes->nes_cpu.Y; sp = nes->nes_cpu.SP; p = nes->nes_cpu.P;
++        F_RELOAD();
++        cyc += base_;           /* the original leaves cycles - ticks */
++#if (NES_ENABLE_SOUND == 1)
++        ev = (nes->nes_cpu.irq_nmi || nes->nes_cpu.irq_nmi_delay) | (nes->nes_cpu.irq_pending || nes->nes_apu.irq_line) << 1;
++#else
++        ev = (nes->nes_cpu.irq_nmi || nes->nes_cpu.irq_nmi_delay) | (nes->nes_cpu.irq_pending != 0) << 1;
++#endif
++    }
++    nes->nes_cpu.PC = (uint16_t)pc; nes->nes_cpu.A = (uint8_t)a; nes->nes_cpu.X = (uint8_t)x; nes->nes_cpu.Y = (uint8_t)y; nes->nes_cpu.SP = (uint8_t)sp; nes->nes_cpu.P = (uint8_t)p;
++    nes->nes_cpu.cycles = (uint16_t)(cyc - ticks);
++}

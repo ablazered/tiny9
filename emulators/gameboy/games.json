@@ -1,0 +1,100 @@
+{
+ "database": "gbdev/database (Homebrew Hub) commit d345ef2a03a97ede6977c7130e7055e065afa87d: the license field of each entry is the one shown above; the license text is the LICENSE file of the game's repository at the commit named in its URL",
+ "games": [
+  {
+   "id": "tobu-tobu-girl",
+   "name": "Tobu Tobu Girl",
+   "genre": "arcade",
+   "year": 2017,
+   "author": "Tangram Games",
+   "license": "MIT",
+   "source": "https://github.com/SimonLarsen/tobutobugirl",
+   "website": "https://tangramgames.itch.io/tobutobugirl",
+   "rom_url": "https://raw.githubusercontent.com/gbdev/database/d345ef2a03a97ede6977c7130e7055e065afa87d/entries/tobutobugirl/tobu.gb",
+   "rom_sha256": "5d3871cae77db2287807e8914fd21f76203e73aa3fec20955489d45cb4571d8f",
+   "license_url": "https://raw.githubusercontent.com/SimonLarsen/tobutobugirl/048a22c2d7ebbe25811322e8692803fa86bb643a/LICENSE",
+   "license_sha256": "f5529c9982c7a8f966679d5772037c5ef0b25b00ba4daaff5a2ee35e891d8dda",
+   "how": [
+    "Climb as high as you can",
+    "Collect the stars and the coins",
+    "Press START on the title screen"
+   ],
+   "cover": {"method": "fs", "keys": "10-12 a", "at": 1700},
+   "controls": "dpad=move A=jump B=dash start=start",
+   "license_covers": "the source code only",
+   "notices": [
+    "The source code is licensed under the MIT License (the text above).",
+    "All assets (images, text, sound and music) are licensed under the Creative Commons Attribution 4.0 International License: http://creativecommons.org/licenses/by/4.0/",
+    "Tobu Tobu Girl by Tangram Games. More info: http://tangramgames.dk/tobutobugirl",
+    "Changes: the picture is shown in 1 bit (the picture mode is the player's choice) and the sound is played by synthesizer voices; the ROM itself is the published one."
+   ]
+  },
+  {
+   "id": "shock-lobster",
+   "name": "Shock Lobster",
+   "genre": "arcade",
+   "year": 2021,
+   "author": "tbsp",
+   "license": "ZLib",
+   "source": "https://github.com/tbsp/shock-lobster",
+   "website": null,
+   "rom_url": "https://raw.githubusercontent.com/gbdev/database/d345ef2a03a97ede6977c7130e7055e065afa87d/entries/shock-lobster/shocklobster.gb",
+   "rom_sha256": "f14efd0340903b1b00d7e8b4b39687d4bc33355ac7742267ccfddfe92f54a611",
+   "license_url": "https://raw.githubusercontent.com/tbsp/shock-lobster/600c8e332881277304c3b0b593d9eeb11d6a8b60/LICENSE",
+   "license_sha256": "a375ab51bbdf03eee6a0cb002269764ba47b5733459dfe4cbdecd81c641a2298",
+   "how": [
+    "Lobster battle game",
+    "D-pad picks the button pair",
+    "A and B use the skills",
+    "START pauses"
+   ],
+   "cover": {"method": "fs", "keys": "10-12 a; 200-202 start", "at": 260},
+   "controls": "dpad=select A=skill B=skill start=pause select=details",
+   "license_covers": "the game's own code; the third-party parts below have their own terms",
+   "notices": [
+    "Music: \"FridgeMusic\" by Tomas Danko, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); patterns were reordered by the game's author. Other music: \"Tape It Together\" and \"Serious Ping Pong Matches\" (cropped) by DeerTears, \"Darkstone Remix\" (cropped) by Tronimal.",
+    "Code and assets of others, as the game's README lists them: gb-starter-kit and gb-vwf by ISSOtm, hUGEDriver by SuperDisk, sound effect driver and BCD functions by PinoBatch, HiScore Library by H. Mulder, Lucky Bestiary by LuckyCassette, MinimalPixel Font by Mounir Tohami, Electrox Font by Dennis Ludlow. Their terms are those of their sources.",
+    "Changes: the picture is shown in 1 bit (the picture mode is the player's choice) and the sound is played by synthesizer voices; the ROM itself is the published one."
+   ]
+  },
+  {
+   "id": "squishy-the-turtle",
+   "name": "Squishy the Turtle",
+   "genre": "platformer",
+   "year": 2015,
+   "author": "Cppchriscpp",
+   "license": "MIT",
+   "source": "https://github.com/potatolain/SquishyTheTurtle",
+   "website": null,
+   "rom_url": "https://raw.githubusercontent.com/gbdev/database/d345ef2a03a97ede6977c7130e7055e065afa87d/entries/squishy-the-turtle/squishy-magfest.gb",
+   "rom_sha256": "ac1e2eff95cdcf71ed931bd16c88f080038977b8b9dcde433bc023ee6b86c021",
+   "license_url": "https://raw.githubusercontent.com/potatolain/SquishyTheTurtle/c6559831aef5ec9a37448dec3d69d88015b8c29b/LICENSE",
+   "license_sha256": "4fce048abd8b1136930dc81206750772c242b8b5f1bd949a6056522f5b028cdd",
+   "how": [
+    "Platform game",
+    "Press START on the title screen"
+   ],
+   "controls": "dpad=move A=A B=B start=start"
+  },
+  {
+   "id": "max-pirate",
+   "name": "Max Pirate",
+   "genre": "platformer",
+   "year": 2024,
+   "author": "Lemmy Hawkins",
+   "license": "MIT",
+   "source": "https://github.com/MWehrstedt/MaxPirate",
+   "website": null,
+   "rom_url": "https://raw.githubusercontent.com/gbdev/database/d345ef2a03a97ede6977c7130e7055e065afa87d/entries/maxpirate/maxpirate.gb",
+   "rom_sha256": "ade748a976cc87d382cf538daf441a3545c324c81d5fcda1f89ec0511b227d7a",
+   "license_url": "https://raw.githubusercontent.com/MWehrstedt/MaxPirate/2978cf7ce688e407e0e08490911b3055327178b8/LICENSE",
+   "license_sha256": "b99a54ec42dd687dfbabf2b948fb93a98dab952dbfb12a3ed3afbdc5af28930e",
+   "how": [
+    "Platform game",
+    "Press START on the title screen"
+   ],
+   "cover": {"method": "fs", "keys": "10-12 a", "at": 400},
+   "controls": "dpad=move A=A B=B start=start"
+  }
+ ]
+}

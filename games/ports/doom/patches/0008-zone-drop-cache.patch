@@ -1,0 +1,33 @@
+diff -ruN a/doomgeneric/z_zone.c b/doomgeneric/z_zone.c
+--- a/doomgeneric/z_zone.c	2026-10-11 14:12:25.000000000 +0100
++++ b/doomgeneric/z_zone.c	2026-12-21 23:34:58.366471958 +0000
+@@ -17,6 +17,7 @@
+ //
+ 
+ 
++#include <string.h>
+ #include "z_zone.h"
+ #include "i_system.h"
+ #include "doomtype.h"
+@@ -320,6 +321,21 @@
+ 
+ 
+ 
++// Tiny9: before the console saves a hibernation snapshot the purgeable blocks (lumps read from the WAD, PU_PURGELEVEL and PU_CACHE) are
++// freed and every free block is zeroed: the snapshot leaves zero pages out, and the lumps are read again when they are needed
++
++void Z_DropCache(void)
++{
++    memblock_t *block;
++
++    Z_FreeTags(PU_PURGELEVEL, PU_CACHE);
++    for (block = mainzone->blocklist.next; block != &mainzone->blocklist; block = block->next)
++    {
++        if (block->tag == PU_FREE)
++            memset((byte *) block + sizeof(memblock_t), 0, block->size - sizeof(memblock_t));
++    }
++}
++
+ //
+ // Z_DumpHeap
+ // Note: TFileDumpHeap( stdout ) ?

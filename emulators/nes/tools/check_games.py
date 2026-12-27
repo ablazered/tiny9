@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+"""Check every fetched game of games.json. Exit 1 on any failure.
+Usage: check_games.py RUNNER BUILD_DIR WASM_SMOKE [--update]
+--update prints the picture hashes instead of comparing."""
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+args = [a for a in sys.argv[1:] if a != "--update"]
+update = "--update" in sys.argv
+runner, build, smoke = args[0], Path(args[1]), args[2]
+cfg = json.loads((HERE.parent / "games.json").read_text())
+sys.path.insert(0, str(HERE))
+from nes_body import body  # noqa: E402
+
+SCRIPT = "100:5:start,200:5:start,260:5:a,330:80:right,420:5:a,480:5:start,540:5:a"
+FRAMES = 1500
+
+
+def run_machine(rom: Path) -> dict:
+    out = subprocess.run([runner, "--rom", str(rom), "--frames", str(FRAMES), "--press", SCRIPT], capture_output=True, text=True).stdout
+    return {k: v for k, v in re.findall(r"(\w+)=(\w+)", out)}
+
+
+def screen_hash(text: str) -> str:
+    m = re.search(r"screen_hash=(\w+)", text)
+    return m.group(1) if m else ""
+
+
+fail = 0
+heard = ran = 0
+mappers = {}
+wasm = str(build / "nes.wasm")
+for g in cfg["games"]:
+    rom = build / "src" / "games" / f"{g['id']}.nes"
+    if not rom.exists():
+        print(f"SKIP {g['id']}: not fetched")
+        continue
+    a, b = run_machine(rom), run_machine(rom)
+    if update:
+        print(f'{g["id"]}: "picture_hash": "{a.get("hash")}"')
+        continue
+    mappers.setdefault(a.get("mapper"), []).append(g["name"])
+    cart = build / "carts" / f"nes-{g['id']}.t9"
+    ok = a == b and a.get("hash") == g.get("picture_hash") and int(a.get("distinct", 0)) > 1 and int(a.get("audible", 0)) > 0 and cart.exists()
+    smoke_out = ""
+    if ok:
+        tmp = build / f"{g['id']}.body"
+        tmp.write_bytes(body(rom.read_bytes(), b"notices\n"))
+        plain = subprocess.run([smoke, wasm, str(tmp)], capture_output=True, text=True).stdout
+        ranged = subprocess.run([smoke, wasm, str(tmp), "--ranged"], capture_output=True, text=True).stdout
+        tmp.unlink()
+        smoke_out = plain.strip()
+        ran += 1
+        heard += "sound_peak=0 " not in plain
+        ok = "error=none" in plain and "error=none" in ranged and screen_hash(plain) != "" and screen_hash(plain) == screen_hash(ranged)
+        raw = subprocess.run([smoke, wasm, str(rom), "0"], capture_output=True, text=True).stdout
+        ok = ok and "error=none" in raw
+        refused = subprocess.run([smoke, wasm, str(rom), "1"], capture_output=True, text=True).stdout
+        ok = ok and "refused" in refused
+    print(f"{'PASS' if ok else 'FAIL'} {g['id']:18} mapper {a.get('mapper')}, hash {a.get('hash')} (pinned {g.get('picture_hash')}), pictures {a.get('distinct')}, wasm: {smoke_out.splitlines()[-1][-70:] if smoke_out else ""}")
+    fail += not ok
+if update:
+    sys.exit(0)
+if ran and not heard:
+    print("FAIL no game's sound reached the engine's mixer in the wasm")
+    fail += 1
+print("boards covered by the games: " + "; ".join(f"mapper {m}: {', '.join(n)}" for m, n in sorted(mappers.items(), key=lambda kv: int(kv[0]))))
+
+first = next((g for g in cfg["games"] if (build / "src" / "games" / f"{g['id']}.nes").exists()), None)
+if first:
+    rom = (build / "src" / "games" / f"{first['id']}.nes").read_bytes()
+    pad = bytearray(1 << 20)
+    pad[:len(rom)] = rom
+    x = 12345
+    for i in range(len(rom), len(pad)):
+        x = (x * 1103515245 + 12345) & 0xFFFFFFFF
+        pad[i] = x >> 24
+    big = build / "big-rom.nes"
+    big.write_bytes(pad)
+    folder = build / "big-carts"
+    for old in folder.glob("*.t9") if folder.exists() else []:
+        old.unlink()
+    pack = subprocess.run([sys.executable, str(HERE / "pack_rom.py"), str(big), "--out", str(folder)], capture_output=True, text=True)
+    cart = next(folder.glob("*.t9"), None) if pack.returncode == 0 else None
+    info = subprocess.run([sys.executable, str(HERE.parent.parent.parent / "engine" / "tools" / "pack.py"), "--info", str(cart)], capture_output=True, text=True).stdout if cart else ""
+    tmp = build / "big.body"
+    tmp.write_bytes(body(bytes(pad), b"notices\n"))
+    plain = subprocess.run([smoke, wasm, str(tmp)], capture_output=True, text=True).stdout
+    ranged = subprocess.run([smoke, wasm, str(tmp), "--ranged"], capture_output=True, text=True).stdout
+    tmp.unlink()
+    ok = bool(cart) and cart.stat().st_size > 448 * 1024 and " ranged" in info and "problems:   none" in info and "error=none" in ranged and screen_hash(ranged) == screen_hash(plain) != ""
+    print(f"{'PASS' if ok else 'FAIL'} {first['id']:18} padded to 1 MiB: ranged data cart of {cart.stat().st_size if cart else 0} bytes, wasm: {ranged.strip().splitlines()[-1][-70:] if ranged.strip() else ""}")
+    fail += not ok
+sys.exit(1 if fail else 0)

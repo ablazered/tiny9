@@ -1,0 +1,89 @@
+{
+ "database": "free homebrew games for the Mega Drive: each license text is the license file of the game's repository at the commit named in its URL; each ROM is the file the author published",
+ "games": [
+  {
+   "id": "miniplanets",
+   "name": "Miniplanets",
+   "genre": "platformer",
+   "year": 2022,
+   "author": "Javier Degirolmo (Sik)",
+   "license": "zlib",
+   "source": "https://github.com/sikthehedgehog/miniplanets",
+   "file_url": "https://raw.githubusercontent.com/sikthehedgehog/miniplanets/0ac9c395289cc5d0837c96d45e61a27300e8eebc/Miniplanets%20REMIX%20Ver%20%28REV04%29.bin",
+   "file_sha256": "e8aee1b9fedca87b638a7624709d7f6e1a2aff8a5222083346d1cd63963acbe7",
+   "rom_sha256": "e8aee1b9fedca87b638a7624709d7f6e1a2aff8a5222083346d1cd63963acbe7",
+   "license_url": "https://raw.githubusercontent.com/sikthehedgehog/miniplanets/0ac9c395289cc5d0837c96d45e61a27300e8eebc/LICENSE.txt",
+   "license_sha256": "1587f53da5e65656685332fbc1146fa31566d286f5ec6f976fc4674a4b1e3fe5",
+   "how": [
+    "Run around small planets, find the children",
+    "START on the title screen"
+   ],
+   "controls": "dpad=move Y=jump B=jump A=jump start=start",
+   "notices": [
+    "Changes: the picture is shown in 1 bit (the picture mode is the player's choice); the ROM itself is the published one."
+   ],
+   "cover": {
+    "method": "fs",
+    "keys": "10-12 a",
+    "at": 280
+   },
+   "picture_hash": "48738efc"
+  },
+  {
+   "id": "mice-and-frogs",
+   "name": "War of the Mice and Frogs",
+   "genre": "board",
+   "year": 2026,
+   "author": "Ivan Vorontsov",
+   "license": "MIT",
+   "source": "https://github.com/ivanivorontsov-sudo/batrachomyomachia-md",
+   "file_url": "https://github.com/ivanivorontsov-sudo/batrachomyomachia-md/releases/download/v2.0/batrachomyomachia_v2.0.bin",
+   "file_sha256": "34d75490e6b00eafa19a1bddc300ddcb79b1276bef4c0a2bf3dcdaf89fa51b29",
+   "rom_sha256": "34d75490e6b00eafa19a1bddc300ddcb79b1276bef4c0a2bf3dcdaf89fa51b29",
+   "license_url": "https://raw.githubusercontent.com/ivanivorontsov-sudo/batrachomyomachia-md/6f04b791458bfcde78494fc1f3dcff58347c354b/LICENSE",
+   "license_sha256": "cb74885624bbceb6993d52669c99085007ff30c6c590c9bdbb019222183a0d1b",
+   "how": [
+    "Checkers between mice and frogs",
+    "The texts are in Russian"
+   ],
+   "controls": "dpad=move Y=choose start=start",
+   "notices": [
+    "Changes: the picture is shown in 1 bit (the picture mode is the player's choice); the ROM itself is the published one."
+   ],
+   "cover": {
+    "method": "fs",
+    "keys": "10-12 a",
+    "at": 280
+   },
+   "picture_hash": "d4858754"
+  },
+  {
+   "id": "klele-atoms",
+   "name": "KleleAtoms",
+   "genre": "board",
+   "year": 2022,
+   "author": "Nightwolf-47",
+   "license": "MIT",
+   "source": "https://github.com/Nightwolf-47/KleleAtoms-MD",
+   "file_url": "https://github.com/Nightwolf-47/KleleAtoms-MD/releases/download/v1.2.1/kleleatoms-md-121.bin",
+   "file_sha256": "d0660df5af9d39696272b0c6774f25f296ee38e86eacf8b52645eab3ea8b003a",
+   "rom_sha256": "d0660df5af9d39696272b0c6774f25f296ee38e86eacf8b52645eab3ea8b003a",
+   "license_url": "https://raw.githubusercontent.com/Nightwolf-47/KleleAtoms-MD/53f2344636c65b66ae0033e5345fa5502ebb0a21/LICENSE",
+   "license_sha256": "e869ac72871290e97285213ef2aab9ffb933b87afceda5578621038010fa5fbf",
+   "how": [
+    "Fill a cell and it bursts into its neighbors",
+    "Take over all atoms of the others"
+   ],
+   "controls": "dpad=move Y=place start=pause",
+   "notices": [
+    "Changes: the picture is shown in 1 bit (the picture mode is the player's choice); the ROM itself is the published one."
+   ],
+   "cover": {
+    "method": "fs",
+    "keys": "10-12 a",
+    "at": 280
+   },
+   "picture_hash": "c11e92b1"
+  }
+ ]
+}

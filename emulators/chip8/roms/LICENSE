@@ -1,0 +1,6 @@
+chip8Archive by John Earnest and contributors, https://github.com/JohnEarnest/chip8Archive
+commit 761e3ffc63f43e6a849e80714122feff2afca208
+
+Upstream Readme, section "Licensing":
+
+Chip8 software, like most console homebrew, tends to exist in a murky gray area of copyright. In the interest of ensuring that others will be able to freely build upon and remix the works in this archive, everything in this repository is placed under the [Creative Commons 0](https://creativecommons.org/share-your-work/public-domain/cc0/) "No Rights Reserved" license.

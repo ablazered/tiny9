@@ -1,0 +1,19 @@
+-- name: Sundial Isles
+-- id: sundial-isles
+-- how: Ⓑ palette: pick a building
+--   Ⓐ build it on the island
+--   ▲ plates: points from the neighbors
+--   ★ points move the sun to dusk
+--   ◐ dusk: choose the next pack
+--   ♥ no fitting building: last sunset
+--   ★ sunsets open new buildings, isles
+-- controls: dpad=cursor A=build, pick, start B=palette, new island left/right=island, pack, building
+-- screen: min 384x168
+-- difficulty: easy normal hard
+-- made-with: Tiny9 Lua
+-- hook: your score moves the sun; each sunset brings the night and a new pack, and every building's shadow sweeps the island as you build
+-- design: house: alone day 1, more day 2, clusters pay day 3, mixed day 4
+-- design: 2nd type of the kind (farm, sawmill, quarry, harbor, bridge): new day 2, more day 3, space runs out day 5, mixed day 6
+-- design: 3rd type (mill, lighthouse, dike, vineyard): new day 3, more day 4, crowding (repels its own kind) day 6, mixed day 7
+-- design: 4th..8th types (chapel, market, inn, abbey, castle): one new per day from day 4, capped by the unlocks; every 4th day calmer
+-- design: island kinds (meadow forest crag twins lagoon islets volcano): each adds one rule of its own, met on its first island

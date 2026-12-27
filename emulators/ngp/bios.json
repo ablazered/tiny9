@@ -1,0 +1,10 @@
+{
+ "title": "the BIOS of NgpCraft Emulator (hle_bios)",
+ "author": "Tixul",
+ "license": "MIT",
+ "source": "https://github.com/Tixul/Ngpcraft_emulator/tree/a73ca3dc8a4a40c81aacfd118ea86cae89569072/hle_bios",
+ "url": "https://raw.githubusercontent.com/Tixul/Ngpcraft_emulator/a73ca3dc8a4a40c81aacfd118ea86cae89569072/hle_bios/bios_hle.bin",
+ "sha256": "2c46dd94ca722caf9a2e50627eef0ab583acc22bd9fc3ac3dd26966ea81a5f5e",
+ "license_url": "https://raw.githubusercontent.com/Tixul/Ngpcraft_emulator/a73ca3dc8a4a40c81aacfd118ea86cae89569072/LICENSE",
+ "license_sha256": "a3c6060c357172f8b7f445a6b865b3d7ed8d8c8e3296ba4afc84efdbd5fe240f"
+}

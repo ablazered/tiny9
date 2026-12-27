@@ -1,0 +1,84 @@
+e=setmetatable({preserved3=3},my_meta)?e["preserved3"]
+g_my_table={preserved1=1,preserved2=2}g_my_table.preserved1+=1?g_my_table["preserved1"]
+g_my_table=setmetatable({preserved3=3},my_meta)?g_my_table["preserved3"]
+local e={assert=assert,add=add}do local _ENV=e assert(add({},1)==1)end do local _ENV={assert=assert,add=add}assert(add({},1)==1)end local e for _ENV in all{{x=1,y=5},{x=2,y=6}}dofile("test_setup.lua")
+
+local file1 = [=[
+    return function()
+        log("> Hello, I'm the original version of the function, and I return 5!")
+        return 5
+    end
+]=]
+
+local file2 = [=[
+    return function()
+        log("> Hello, I'm a new version of the function, and I return 10!")
+--[[
+Copyright 2012 Rackspace
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+-- entities/boundary-bottom.lua
+
+local world = require('world')
+
+return function(x_pos, y_pos)
+  local entity = {}
+  entity.body = love.physics.newBody(world, x_pos, y_pos, 'static')
+  entity.shape = love.physics.newRectangleShape(800, 10)
+  entity.fixture = love.physics.newFixture(entity.body, entity.shape)
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS-IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+                end
+            else
+                if v.callback(...) then
+                    return true
+                end
+            end
+        end
+    end
+
+    return false
+end
+
+---------------------------------------
+-- listen event
+-- @string name event name
+    _VERSION     = 'LuaNameGen - Lua Name Generator v1.0.0',
+    _DESCRIPTION = 'A name generator written in Lua',
+    _URL         = 'https://github.com/LukeMS/lua-namegen',
+    _LICENSE     = [[
+MIT LICENSE
+
+Copyright (c) 2017 Lucas Siqueira
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

@@ -1,0 +1,218 @@
+{
+ "database": "free homebrew games for the Master System, the Game Gear and the SG-1000: each license text is the LICENSE file of the game's repository at the commit named in its URL; each ROM is the file the author published (a release asset, the file in the repository at that commit, or the author's archive on smspower.org)",
+ "games": [
+  {
+   "id": "planet-sheep",
+   "name": "Planet Sheep",
+   "machine": "sg",
+   "genre": "puzzle",
+   "year": 2026,
+   "author": "Daniel Ölschlegel",
+   "license": "MIT",
+   "source": "https://github.com/amoibos/SheepASheep",
+   "file_url": "https://github.com/amoibos/SheepASheep/releases/download/v1.0.0/planetsheep-1.0.0.sg",
+   "license_url": "https://raw.githubusercontent.com/amoibos/SheepASheep/7b121982d0c9f52f355320d239f754cff88c208d/LICENSE",
+   "how": [
+    "Take free cards into the tray, three alike vanish",
+    "A full tray of seven ends the game"
+   ],
+   "controls": "dpad=move A=take B=take start=pause",
+   "notices": [
+    "The libraries SGlib and PSGlib in the ROM are in the public domain; the start-up code is GPL with a linking exception.",
+    "Changes: the picture is shown in 1 bit (the picture mode is the player's choice); the ROM itself is the published one."
+   ],
+   "file_sha256": "9ba11a96f582a2937359024cb2b01a271722d542f6ab39346cdb47382ed1234f",
+   "rom_sha256": "9ba11a96f582a2937359024cb2b01a271722d542f6ab39346cdb47382ed1234f",
+   "license_sha256": "850195e6599ac6e1e11bca29a70a47f3eeb9650d2259128bb4fa20756703d353",
+   "cover": {
+    "method": "fs",
+    "keys": "10-12 a",
+    "at": 250
+   },
+   "picture_hash": "4323c4cd"
+  },
+  {
+   "id": "gluf",
+   "name": "GLUF: Tesla Frog",
+   "machine": "gg",
+   "genre": "puzzle",
+   "year": 2026,
+   "author": "Toxa",
+   "license": "MIT",
+   "source": "https://github.com/untoxa/GLUF",
+   "file_url": "https://github.com/untoxa/GLUF/releases/download/v1.2/GLUF_tesla_frog.zip",
+   "member": "gg/GLUF_tesla_frog.gg",
+   "license_url": "https://raw.githubusercontent.com/untoxa/GLUF/0fa3c51177a75487f19d5c06ed2f808893ade3f7/LICENSE",
+   "how": [
+    "Charge at the batteries, walk over every circuit",
+    "Ten circuits a charge, 25 levels"
+   ],
+   "controls": "dpad=move A=button 2 B=button 1 start=start",
+   "notices": [
+    "Original ZX Spectrum game by RetroSouls, written by Denis Grachev. Music and effects recreated by Tronimal.",
+    "Changes: the picture is shown in 1 bit (the picture mode is the player's choice); the ROM itself is the published one."
+   ],
+   "file_sha256": "ed175ae383e4372030cecf8fe90312136ae0dd069a95b8d013bfd642472e2bf7",
+   "rom_sha256": "f9a5b40e2e7fe15916056ff2c8ad7b30a1384d859eda6d16ad7ab7dc4b19ac0d",
+   "license_sha256": "7be2c5388fdb734ad20781d1d93b84f15128b458cf8fa6899b2a775aa7e0aa32",
+   "cover": {
+    "method": "fs",
+    "keys": "10-12 a",
+    "at": 250
+   },
+   "picture_hash": "b3bfe6c9"
+  },
+  {
+   "id": "sushi-nights",
+   "name": "Sushi Nights",
+   "machine": "gg",
+   "genre": "platformer",
+   "year": 2024,
+   "author": "Zalo, port by Toxa",
+   "license": "MIT",
+   "source": "https://www.smspower.org/Homebrew/SushiNights-GG",
+   "file_url": "https://www.smspower.org/uploads/Homebrew/SushiNights-GG-20241225.zip",
+   "member": "SushiNights.gg",
+   "license_url": "https://raw.githubusercontent.com/untoxa/SushiNights/94e345e24b09e90eb713f27366818bc6facbd7b8/LICENSE",
+   "how": [
+    "Deliver the sushi before the time is up",
+    "Hook onto the roofs above and swing"
+   ],
+   "controls": "dpad=move A=jump B=hook start=pause",
+   "notices": [
+    "Game Gear port of the Game Boy game by Zalo (Monis Games). The port is published under the MIT license on its page.",
+    "Changes: the picture is shown in 1 bit (the picture mode is the player's choice); the ROM itself is the published one."
+   ],
+   "file_sha256": "46a1daa99b5ac916b12cfb57ccb1fdcc558278aebe7a1135d55bf0916fd6d082",
+   "rom_sha256": "7dac1f1742fc26c343271b0ef817b45fbf98ff6ce6acba4a32266477d6cedde6",
+   "license_sha256": "cd048df6cb038fa8c4f5bf0a949c4c43f791d527ccee7a413d02b6979decc141",
+   "cover": {
+    "method": "fs",
+    "keys": "10-12 a",
+    "at": 420
+   },
+   "picture_hash": "ff0d01b8"
+  },
+  {
+   "id": "wickfall",
+   "name": "Wickfall",
+   "machine": "sms",
+   "genre": "platformer",
+   "year": 2026,
+   "author": "Haroldo de Oliveira Pinheiro",
+   "license": "MIT",
+   "source": "https://github.com/haroldo-ok/wick-fall-sms",
+   "file_url": "https://raw.githubusercontent.com/haroldo-ok/wick-fall-sms/720c8541a7a67d42626520edcfd90172e261661e/wickfall.sms",
+   "license_url": "https://raw.githubusercontent.com/haroldo-ok/wick-fall-sms/720c8541a7a67d42626520edcfd90172e261661e/LICENSE",
+   "how": [
+    "Climb down the flue and light the Hearth",
+    "A street lamp refills you and saves the game",
+    "START shows the map"
+   ],
+   "controls": "dpad=walk, climb A=jump B=fire start=map",
+   "notices": [
+    "Changes: the picture is shown in 1 bit (the picture mode is the player's choice); the ROM itself is the published one."
+   ],
+   "file_sha256": "25a0c0bc679a1a9cb1e82833545c17397dc0d02a8b1bc020d4a030a6c3bf81a9",
+   "rom_sha256": "25a0c0bc679a1a9cb1e82833545c17397dc0d02a8b1bc020d4a030a6c3bf81a9",
+   "license_sha256": "eab688974587da4cdf250e8648b1d7e25778cefcf860843ed7122b58cfe4d316",
+   "cover": {
+    "method": "fs",
+    "keys": "10-12 a",
+    "at": 250
+   },
+   "picture_hash": "dfacd88a"
+  },
+  {
+   "id": "puck-orbit",
+   "name": "Puck Orbit",
+   "machine": "sms",
+   "genre": "sports",
+   "year": 2026,
+   "author": "Haroldo de Oliveira Pinheiro",
+   "license": "MIT",
+   "source": "https://github.com/haroldo-ok/puck-orbit-sms",
+   "file_url": "https://raw.githubusercontent.com/haroldo-ok/puck-orbit-sms/8cd246960b11ec46ad0de2ccd6e7e612a67bbe9e/Puck%20Orbit.sms",
+   "license_url": "https://raw.githubusercontent.com/haroldo-ok/puck-orbit-sms/8cd246960b11ec46ad0de2ccd6e7e612a67bbe9e/LICENSE",
+   "how": [
+    "Air hockey against three robots",
+    "The first to score 7 wins"
+   ],
+   "controls": "dpad=move A=dash B=start start=pause",
+   "notices": [
+    "Changes: the picture is shown in 1 bit (the picture mode is the player's choice); the ROM itself is the published one."
+   ],
+   "file_sha256": "426bfb4b3dd9a4cb29f2ca11cf72cb9b18ab15be0a79f392dcc73eda3cd70d4c",
+   "rom_sha256": "426bfb4b3dd9a4cb29f2ca11cf72cb9b18ab15be0a79f392dcc73eda3cd70d4c",
+   "license_sha256": "eab688974587da4cdf250e8648b1d7e25778cefcf860843ed7122b58cfe4d316",
+   "cover": {
+    "method": "fs",
+    "keys": "10-12 a",
+    "at": 250
+   },
+   "picture_hash": "5f492b46"
+  },
+  {
+   "id": "knuckle-meridian",
+   "name": "Knuckle Meridian",
+   "machine": "sms",
+   "genre": "fighting",
+   "year": 2026,
+   "author": "Haroldo de Oliveira Pinheiro",
+   "license": "MIT",
+   "source": "https://github.com/haroldo-ok/knuckle-meridian-sms",
+   "file_url": "https://raw.githubusercontent.com/haroldo-ok/knuckle-meridian-sms/96f47eab7bb36ec0d88024359ea1353544710976/KnuckleMeridian.sms",
+   "license_url": "https://raw.githubusercontent.com/haroldo-ok/knuckle-meridian-sms/96f47eab7bb36ec0d88024359ea1353544710976/LICENSE",
+   "how": [
+    "Hold back to guard, LEFT or RIGHT twice to dash",
+    "A and B together: the signature move"
+   ],
+   "controls": "dpad=move A=high kick B=jab start=pause",
+   "notices": [
+    "Changes: the picture is shown in 1 bit (the picture mode is the player's choice); the ROM itself is the published one."
+   ],
+   "file_sha256": "cb70a37f8837fc06dbf7633679010354432e7775901d8308d0d5ce5a75631a15",
+   "rom_sha256": "cb70a37f8837fc06dbf7633679010354432e7775901d8308d0d5ce5a75631a15",
+   "license_sha256": "eab688974587da4cdf250e8648b1d7e25778cefcf860843ed7122b58cfe4d316",
+   "cover": {
+    "method": "fs",
+    "keys": "10-12 a",
+    "at": 250
+   },
+   "picture_hash": "08f3b00b",
+   "page": false
+  },
+  {
+   "id": "raposa-do-sol",
+   "name": "Raposa do Sol",
+   "machine": "sms",
+   "genre": "arcade",
+   "year": 2024,
+   "author": "tibonev",
+   "license": "MIT",
+   "source": "https://github.com/jflores82/raposadosol",
+   "file_url": "https://github.com/jflores82/raposadosol/releases/download/v0.20/raposadosol_v20.zip",
+   "member": "raposadosol_v20.sms",
+   "license_url": "https://raw.githubusercontent.com/jflores82/raposadosol/edd4bef7f20b575c60b1b8a82211a0cdf7b1718c/LICENSE",
+   "how": [
+    "Collect the satellites, stay clear of the turrets",
+    "Mind the time"
+   ],
+   "controls": "dpad=steer A=button 2 B=speed start=pause",
+   "notices": [
+    "In the ROM: the effects player of sms-fxsample (MIT, kusfo) and the sample player of pcmenc (zlib license).",
+    "Changes: the picture is shown in 1 bit (the picture mode is the player's choice); the ROM itself is the published one."
+   ],
+   "page": false,
+   "file_sha256": "56510fc02d944ae0cacbb06957857cbf59423450d5b432ff2faa1d59d7ebfb1c",
+   "rom_sha256": "7d544cc395c8018b722fa7d9a1a250ceebaa7224949616ef8dd185f69319d389",
+   "license_sha256": "50bd6e85cf41e45117edca7ee49a4cf0bff147a4d04fa8109fe11ee9e4f36773",
+   "cover": {
+    "method": "fs",
+    "keys": "10-12 a",
+    "at": 250
+   },
+   "picture_hash": "3bf6bbe8"
+  }
+ ]
+}

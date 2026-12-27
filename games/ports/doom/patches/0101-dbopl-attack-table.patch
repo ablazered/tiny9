@@ -1,0 +1,17 @@
+diff -ruN a/opl/dbopl.c b/opl/dbopl.c
+--- a/opl/dbopl.c	2026-12-21 01:20:16.140270064 +0000
++++ b/opl/dbopl.c	2026-12-21 01:20:16.140401418 +0000
+@@ -1347,7 +1347,13 @@
+ 		self->linearRates[i] = (Bit32u)( scale * (EnvelopeIncreaseTable[ index ] << ( RATE_SH + ENV_EXTRA - shift - 3 )));
+ 	}
+ 	//Generate the best matching attack rate
++#ifdef DBOPL_ATTACK_RATES
++	// Tiny9: the table that the search below gives for the build's rate (tools/dbopl_rates.c): the search is more work than a call may do
++	for ( i = 0; i < 62; i++ ) self->attackRates[i] = DBOPL_ATTACK_RATES[i];
++	for ( i = 62; i < 62; i++ ) {
++#else
+ 	for ( i = 0; i < 62; i++ ) {
++#endif
+ 		Bit8u index, shift;
+ 		Bit32s original; // haleyjd 09/09/10: GNUisms out!
+ 		Bit32s guessAdd;

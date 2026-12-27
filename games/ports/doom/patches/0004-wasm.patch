@@ -1,0 +1,83 @@
+diff -ruN a/doomgeneric/d_main.c b/doomgeneric/d_main.c
+--- a/doomgeneric/d_main.c	2026-12-21 23:34:58.203730742 +0000
++++ b/doomgeneric/d_main.c	2026-12-21 23:34:58.257593787 +0000
+@@ -1180,6 +1180,9 @@
+ // D_DoomMainDone() is false until the last step has run. The locals are static because the steps are
+ // cases of one switch.
+ 
++// Tiny9: in WASM a call through a pointer of another function type traps
++static void D_CheckDemoStatusAtExit(void) { G_CheckDemoStatus(); }
++
+ static int dm_stage, dm_done;
+ boolean D_DoomMainDone(void) { return dm_done; }
+ int R_InitStep(void);
+@@ -1537,7 +1540,7 @@
+         printf("Playing demo %s.\n", file);
+     }
+ 
+-    I_AtExit((atexit_func_t) G_CheckDemoStatus, true);
++    I_AtExit(D_CheckDemoStatusAtExit, true);
+ 
+     // Generate the WAD hash table.  Speed things up a bit.
+     W_GenerateHashTable();
+diff -ruN a/doomgeneric/doomgeneric.c b/doomgeneric/doomgeneric.c
+--- a/doomgeneric/doomgeneric.c	2026-10-11 14:12:25.000000000 +0100
++++ b/doomgeneric/doomgeneric.c	2026-12-21 23:34:58.257729802 +0000
+@@ -18,7 +18,9 @@
+ 
+ 	M_FindResponseFile();
+ 
++#ifndef DOOMGENERIC_NO_SCREENBUFFER   // Tiny9: the host draws I_VideoBuffer itself
+ 	DG_ScreenBuffer = malloc(DOOMGENERIC_RESX * DOOMGENERIC_RESY * 4);
++#endif
+ 
+ 	DG_Init();
+ 
+diff -ruN a/doomgeneric/i_system.c b/doomgeneric/i_system.c
+--- a/doomgeneric/i_system.c	2026-10-11 14:12:25.000000000 +0100
++++ b/doomgeneric/i_system.c	2026-12-21 23:34:58.257973820 +0000
+@@ -155,7 +155,27 @@
+         min_ram = MIN_RAM;
+     }
+ 
+-    zonemem = AutoAllocMemory(size, default_ram, min_ram);
++    //!
++    // @arg <kb>
++    //
++    // Tiny9: the zone size in KiB, one allocation (no smaller retry).
++    //
++
++    p = M_CheckParmWithArgs("-kb", 1);
++
++    if (p > 0)
++    {
++        *size = atoi(myargv[p+1]) * 1024;
++        zonemem = malloc(*size);
++        if (zonemem == NULL)
++        {
++            I_Error("Unable to allocate %i KiB of RAM for zone", *size / 1024);
++        }
++    }
++    else
++    {
++        zonemem = AutoAllocMemory(size, default_ram, min_ram);
++    }
+ 
+     printf("zone memory: %p, %x allocated for zone\n", 
+            zonemem, *size);
+diff -ruN a/doomgeneric/i_video.c b/doomgeneric/i_video.c
+--- a/doomgeneric/i_video.c	2026-10-11 14:12:25.000000000 +0100
++++ b/doomgeneric/i_video.c	2026-12-21 23:34:58.257859840 +0000
+@@ -324,6 +324,12 @@
+     int x_offset, y_offset, x_offset_end;
+     unsigned char *line_in, *line_out;
+ 
++#ifdef DOOMGENERIC_NO_SCREENBUFFER
++    // Tiny9: the host draws I_VideoBuffer itself (no copy into DG_ScreenBuffer)
++    DG_DrawFrame();
++    return;
++#endif
++
+     /* Offsets in case FB is bigger than DOOM */
+     /* 600 = s_Fb heigt, 200 screenheight */
+     /* 600 = s_Fb heigt, 200 screenheight */

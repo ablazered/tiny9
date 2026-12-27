@@ -1,0 +1,58 @@
+{
+  "id": "fx-c3",
+  "name": "Fixture: C3 with an ST7567",
+  "status": "unverified",
+  "note": "Test fixture, not a real board.",
+  "chip": "esp32c3",
+  "limits": {
+    "heap_kb": 56,
+    "pool_kb": 16,
+    "file_max_kb": 4,
+    "body_kb": 4,
+    "store_kb": 2048,
+    "save_kb": 4,
+    "wasm": false,
+    "modem": false
+  },
+  "hardware": {
+    "flash_mb": 4,
+    "psram": null,
+    "panels": [
+      {
+        "variant": "fx-c3",
+        "name": "Fixture C3",
+        "panel": "st7567",
+        "bus": {
+          "host": 1,
+          "sclk": 6,
+          "mosi": 7,
+          "cs": 10,
+          "dc": 5,
+          "reset": 4
+        }
+      }
+    ],
+    "buttons": {
+      "active": "low",
+      "pull": "internal",
+      "map": {
+        "up": 2,
+        "down": 8,
+        "left": 9,
+        "right": 3,
+        "a": 0,
+        "b": 1
+      }
+    },
+    "reserved": {},
+    "sdkconfig": [
+      "CONFIG_ESP_CONSOLE_UART_DEFAULT=y",
+      "CONFIG_ESP_CONSOLE_UART_BAUDRATE=115200"
+    ],
+    "allow_strapping": {
+      "2": "button with pull-up: the pin is read at reset only",
+      "8": "button with pull-up (ROM boot log strap)",
+      "9": "button with pull-up (BOOT strap: a held button enters download mode)"
+    }
+  }
+}

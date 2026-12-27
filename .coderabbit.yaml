@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: en-US
+tone_instructions: Friendly, short and plain. Name the file and what to change. No praise, no jokes. This is a hobby project and many contributors are beginners.
+reviews:
+  profile: quiet
+  poem: false
+  in_progress_fortune: false
+  sequence_diagrams: false
+  suggested_reviewers: false
+  estimate_code_review_effort: false
+  auto_approvals:
+    enabled: false
+  auto_review:
+    enabled: true
+    drafts: false
+  slop_detection:
+    enabled: true
+  path_filters:
+    - "!engine/third_party/**"
+    - "!firmware/t9/components/**"
+    - "!boards/generated/**"
+    - "!games/**/blobs/**"
+    - "!games/ports/*/orig/**"
+  path_instructions:
+    - path: "**"
+      instructions: >-
+        Report bugs, security problems, missing licenses and broken rules of CONTRIBUTING.md. Skip matters of taste and code style, dense code is normal here.
+        Any code, picture, sound or text taken from another project needs its source and an MIT-compatible license named in the pull request. ROMs and assets of commercial games are not accepted.
+    - path: "games/**"
+      instructions: >-
+        The pull request needs a passing `tiny9 check` and screenshots of the game. The folder needs a README.md with the controls and a pack.sh.
+        A pack.sh may only join files of its own folder and call engine/tools/pack.py. Report network access, writes outside the folder and engine/build, and generated or encoded code.
+    - path: "engine/**"
+      instructions: >-
+        Carts made for 1.0 must keep working: functions, constants and header records are only added, never changed or removed (docs/versioning.md). A new function needs an entry in engine/tools/api.def and in docs/api.md, and a test.
+        Carts, links and ROMs are untrusted input: check lengths and offsets before memory is read or written.
+    - path: "boards/*.json"
+      instructions: Pins and memory must fit the chip, boards/generated must be updated by boards/tools/board_gen.py, and status is "verified" only when the pull request says that the board was run.
+    - path: ".github/**"
+      instructions: Report every change of permissions, secrets, triggers and third-party actions as critical.

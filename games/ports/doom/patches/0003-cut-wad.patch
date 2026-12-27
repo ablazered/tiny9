@@ -1,0 +1,48 @@
+diff -ruN a/doomgeneric/g_game.c b/doomgeneric/g_game.c
+--- a/doomgeneric/g_game.c	2026-10-11 14:12:25.000000000 +0100
++++ b/doomgeneric/g_game.c	2026-12-21 23:34:58.230705582 +0000
+@@ -1491,6 +1491,14 @@
+ //
+ // G_WorldDone 
+ //
++static char *G_MapLumpName (int episode, int map)
++{
++    static char name[9];
++
++    M_snprintf(name, sizeof(name), "E%iM%i", episode, map);
++    return name;
++}
++
+ void G_WorldDone (void) 
+ { 
+     gameaction = ga_worlddone; 
+@@ -1518,6 +1526,14 @@
+  
+ void G_DoWorldDone (void) 
+ {        
++    // Tiny9: the WAD is cut to some maps; when the next one is not there, the game goes back to the title loop
++    if (W_CheckNumForName(G_MapLumpName(gameepisode, wminfo.next+1)) < 0)
++    {
++        gameaction = ga_nothing;
++        D_StartTitle ();
++        return;
++    }
++
+     gamestate = GS_LEVEL; 
+     gamemap = wminfo.next+1; 
+     G_DoLoadLevel (); 
+@@ -2156,6 +2172,14 @@
+     int demoversion;
+ 	 
+     gameaction = ga_nothing; 
++
++    // Tiny9: the WAD is cut to some maps and leaves out the demos of the others
++    if (W_CheckNumForName(defdemoname) < 0)
++    {
++        D_AdvanceDemo ();
++        return;
++    }
++
+     demobuffer = demo_p = W_CacheLumpName (defdemoname, PU_STATIC); 
+ 
+     demoversion = *demo_p++;

@@ -1,0 +1,21 @@
+-- name: Mega Man 2
+-- id: mega-man-2
+-- how: left/right=move  A=jump  B=fire
+--   up/down=climb ladder
+--   START=weapon menu (up/down choose, START closes)
+--   defeat a boss: earn its weapon
+-- controls: left/right=move a=jump b=fire up/down=ladder/menu start=weapons
+-- screen: min 384x168
+-- difficulty: Normal Difficult
+-- made-with: Tiny9 Lua
+
+-- =============================================================================
+-- Mega Man 2 for Tiny9
+-- Port from: plasticsmoke/megaman2-disassembly-ca65 (MIT), tables extracted into blobs/.
+-- The world is 1:1 with the NES (16 px tiles, 256 px screens, 240 px high) and the game runs at the NES rate, 60
+-- updates per second, with the NES per-frame values: no scaling of speeds or timers.
+-- =============================================================================
+
+-- ---- Physics constants, NES px per frame at 60 fps --------------------------
+-- walk/air speeds: max_speed_hi/lo_table (bank0E:1325); gravity $40/256 and terminal velocity $F4: bank0E:1489,1631;
+-- the other values are from frameadvance.net/claims/mega-man-2 and are not verified against the original.

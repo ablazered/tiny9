@@ -1,0 +1,7 @@
+Tiny9 sample memo
+-----------------
+This file is a user's file of the kind the C example game opens (.memo).
+The console hands its bytes to the program; the program shows them.
+Press A to switch between text and hex, up and down to scroll.
+Each memo file keeps its own place: close this one, open it again,
+and the view comes back to the same row.

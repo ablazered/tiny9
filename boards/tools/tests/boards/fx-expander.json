@@ -1,0 +1,99 @@
+{
+  "id": "fx-expander",
+  "name": "Fixture: buttons on an I2C expander",
+  "status": "documented",
+  "note": "Test fixture, not a real board: buttons on an I2C expander, INT shared with an I2S pin, a panel reset on the expander, wake from the INT line, console on USB (UART0 pins free).",
+  "chip": "esp32s3",
+  "limits": {
+    "heap_kb": 1600,
+    "pool_kb": 1024,
+    "file_max_kb": 1216,
+    "body_kb": 1216,
+    "store_kb": 3968,
+    "save_kb": 64,
+    "wasm": true,
+    "modem": true
+  },
+  "hardware": {
+    "flash_mb": 8,
+    "psram": {
+      "mode": "octal",
+      "mhz": 80,
+      "mb": 8
+    },
+    "panels": [
+      {
+        "variant": "fx-expander",
+        "name": "Fixture expander",
+        "panel": "st7305-29",
+        "bus": {
+          "host": 1,
+          "hz": 8000000,
+          "sclk": 7,
+          "mosi": 9,
+          "cs": 8,
+          "dc": 43,
+          "reset": "GPA7"
+        }
+      }
+    ],
+    "buttons": {
+      "source": "mcp23017",
+      "active": "low",
+      "pull": "internal",
+      "addr": 32,
+      "sda": 5,
+      "scl": 6,
+      "hz": 400000,
+      "int": 4,
+      "int_shared_with": "audio.dout",
+      "map": {
+        "up": "GPA0",
+        "down": "GPA1",
+        "left": "GPA2",
+        "right": "GPA3",
+        "a": "GPA4",
+        "b": "GPA5",
+        "x": "GPA6",
+        "y": "GPB0",
+        "start": "GPB1",
+        "select": "GPB2",
+        "menu": "GPB3"
+      }
+    },
+    "wake": {
+      "gpio": 4,
+      "level": "low"
+    },
+    "audio": {
+      "i2s": 0,
+      "bclk": 2,
+      "ws": 3,
+      "dout": 4,
+      "din": 44,
+      "rate": 44100
+    },
+    "power": {
+      "battery_adc": 1,
+      "divider": 2.0,
+      "atten_db": 12,
+      "full_mv": 4200,
+      "empty_mv": 3300,
+      "low_mv": 3500
+    },
+    "reserved": {
+      "0": "strapping (BOOT)",
+      "19": "USB",
+      "20": "USB",
+      "35": "octal PSRAM",
+      "36": "octal PSRAM",
+      "37": "octal PSRAM"
+    },
+    "allow_strapping": {
+      "3": "I2S WS with a pull-down: read at reset only when the JTAG source eFuse is burned"
+    },
+    "sdkconfig": [
+      "CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y"
+    ]
+  }
+}

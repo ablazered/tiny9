@@ -1,0 +1,21 @@
+-- name: The Binding of Isaac
+-- id: isaac
+-- how: Ⓧ Ⓑ Ⓨ Ⓐ: cry tears
+--   Cleared room: doors open
+--   SELECT: drop a bomb
+--   START: use the active item
+--   SELECT+START: card or pill
+--   Bombs open cracked walls
+--   Keys: locked doors, gold chests
+--   Walk over a price to buy
+--   Devil deals cost heart containers
+--   Find the boss, take the trapdoor
+-- controls: dpad=move x=shoot up b=shoot down y=shoot left a=shoot right select=bomb start=active item
+-- screen: min 384x168
+-- difficulty: easy normal hard
+-- made-with: Tiny9 Lua
+-- hook: every item changes your tears, and they stack: by the Womb Isaac is a monster of his own making
+-- design: tears: room 1 empty with the item pedestal, first enemies alone (flies), then gapers, then shooters
+-- design: bombs: first bomb free, cracked wall seen on floor 1, rocks block items only from floor 2
+-- design: keys: shop and treasure open on floor 1, locked from floor 2
+-- design: bosses: one move each in chapter 1, two moves chapter 2, three from chapter 3
