@@ -54,6 +54,7 @@ For an agent with only a browser, open the page with `?debug=1`. In the console 
 | [Critique and fixes](prompts/critique.md) | The review loop and the critic prompt. Give it to an agent before its first round |
 | [Genres](prompts/genres.md) | Timings for platformers, shooters, puzzles, card games, racing and RPGs |
 | [Drawing](prompts/art.md) | When the graphics look flat |
+| [3D, light and big scenes](prompts/advanced-graphics.md) | For 3D, night, reflections and fog, with a list of games to read as examples |
 | [Demakes](prompts/demake.md) | To recreate a known game closely, with an agent that has tools |
 | [Advanced API](ai-advanced.md) | Sheets, maps, columns and music in more depth |
 | [Polish checklist](polish-checklist.md) | A last pass over a finished game |

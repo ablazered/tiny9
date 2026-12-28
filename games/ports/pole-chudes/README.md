@@ -1,6 +1,6 @@
 # Pole Chudes (Wheel of Fortune)
 
-The Russian version of Wheel of Fortune ("Поле чудес"), a port of the DOS game by Vadim Bashurov (Вадим Башуров, POLE2.EXE, 1993). Three players spin the wheel, guess the letters of a hidden word and play for prizes in 8 rounds. The game itself is in Russian, as the original.
+The Russian version of Wheel of Fortune ("Поле чудес"), a port of the DOS game by Vadim Bashurov (Вадим Башуров, POLE2.EXE, 1993), which was played all over the former USSR in the 1990s. Three players spin the wheel, guess the letters of a hidden word and play for prizes in 8 rounds. The game itself is in Russian, as the original.
 
 ## Controls
 

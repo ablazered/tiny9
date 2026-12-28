@@ -240,6 +240,11 @@ def check_paste(env):
     hp.click("#ai-roll")
     hp.wait_for_function("was => document.getElementById('ai-prompt').innerText !== was", arg=prompt, timeout=4000)
     env.expect(hp.inner_text("#ai-prompt").split("\n\n")[0] == prompt.split("\n\n")[0], "the die gives another idea in the same prompt")
+    prompt = hp.inner_text("#ai-prompt")
+    hp.check("#ai-graphics")
+    env.expect(hp.inner_text("#ai-prompt").startswith(prompt) and "/ai/prompts/advanced-graphics.md" in hp.inner_text("#ai-prompt"), "the graphics box adds its page to the prompt and keeps the idea")
+    hp.uncheck("#ai-graphics")
+    env.expect(hp.inner_text("#ai-prompt") == prompt, "without the box the prompt is as before")
     for link, want in (("https://github.com/a/b/blob/main/x/g.lua", raw + "a/b/main/x/g.lua"), ("https://gist.github.com/me/0123abcd", "https://gist.githubusercontent.com/me/0123abcd/raw"), (raw + "a/b/main/g.lua", raw + "a/b/main/g.lua")):
         env.expect(hp.evaluate("a => TCPaste.detect(a).url", link) == want, f"{link} is read from {want}")
     hp.click("#game-clear")

@@ -41,9 +41,10 @@ The tests run on the Linux x86_64 binary. The other four are built from the same
 | `tiny9 pack ROM` | pack a ROM, tape or snapshot as a data cart for the program that handles its extension (CHIP-8 is built in, other programs need `--for PROGRAM` or `--target PROGRAM.t9`) |
 | `tiny9 image IN.png -o NAME.sheet` | convert a picture to a 1-bit sheet blob for `sheet()` and `data()` (`tiny9 image --help`) |
 | `tiny9 boards` | list boards with their display, chip and memory limits |
-| `tiny9 docs [ai\|advanced\|checklist\|input\|skill]` | print the embedded documents |
+| `tiny9 docs NAME` | print an embedded document: `ai`, `advanced`, `api`, `graphics`, `short`, `critique`, `art`, `genres`, `demake`, `checklist`, `input`, `skill`, or `c` for the header `tc_api.h` |
+| `tiny9 examples [NAME\|all]` | list the examples and original games, or write the source of one into a folder (`--out DIR`) |
 
-`check`, `run`, `gif` and `pack` also accept a `.wasm` module or any `.t9` cartridge, including Lua games with blobs and data carts such as CHIP-8 ROMs. Only the CHIP-8 program is built in: for a data cart of another program, pass that program with `--target`.
+`check`, `run`, `gif` and `pack` also accept a game in C (`game.c`, compiled with the `ziglang` Python package: `pip install ziglang`), a `.wasm` module (`pack` takes its title from `--name` and `--id`) or any `.t9` cartridge, including Lua games with blobs and data carts such as CHIP-8 ROMs. Only the CHIP-8 program is built in: for a data cart of another program, pass that program with `--target`.
 
 For games that read files with `data("name")`, `--blob-dir DIR` makes each file in `DIR` available as a blob. Pass `--data DATA.t9` once per cart.
 
@@ -178,6 +179,7 @@ Command output appears in `<pre id="tiny9-report">`, followed by `verdict: ...`.
 Run from the root of the repository:
 
     python3 cli/tests/test_kit.py [path/to/tiny9]       # check, run, gif, pack, docs
+    python3 cli/tests/test_c.py [path/to/tiny9]         # a game in C, tiny9 examples; needs a Python with ziglang
     python3 cli/tests/test_kbd.py [path/to/tiny9]       # system keyboard records and the check's own answers
     PLAYWRIGHT_BROWSERS_PATH=<dir> python3 cli/tests/test_console.py   # the console in the CLI and in the page
 

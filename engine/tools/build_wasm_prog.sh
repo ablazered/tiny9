@@ -9,5 +9,5 @@ out="$(cd "$(dirname "$2")" && pwd)/$(basename "$2")"
 cd "$(dirname "$0")/.."
 export ZIG_GLOBAL_CACHE_DIR="$PWD/.zig-cache" ZIG_LOCAL_CACHE_DIR="$PWD/.zig-cache"
 PY="${PY:-$PWD/../.venv/bin/python}"
-"$PY" -W ignore -m ziglang cc -std=c11 -Oz -fno-builtin -Wall -Wextra -Werror --target=wasm32-freestanding -nostdlib \
+"$PY" -W ignore -m ziglang cc -std=c11 -Oz -fno-builtin -Wall -Wextra -Werror --target=wasm32-freestanding -nostdlib -Iinclude \
     -Wl,--no-entry -Wl,--gc-sections -Wl,-z,stack-size=8192 "$src" -o "$out"

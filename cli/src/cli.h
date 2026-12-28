@@ -25,6 +25,13 @@ int cmd_gif(const Opts *o);
 int cmd_pack(const Opts *o);
 int cover_from_opts(const Opts *o, Buf *rec, char *err, size_t errn);   /* Makes the cover record (TLV 0x0C) from --cover FILE. Returns 1 on success, 0 without --cover, -1 on failure (message in err). */
 int cmd_docs(const char *name);
+typedef struct { const char *group, *path; const unsigned char *z; size_t zlen, len; } Example;
+extern const Example examples_all[];                    /* Ends with a NULL group. */
+int cmd_examples(int argc, char **argv);
+extern const char *cli_self;                            /* argv[0] */
+int is_c_file(const char *path);
+int c_compile(const char *path, Buf *wasm, Buf *meta);  /* meta: the header comment lines of the file in the Lua form. Returns 0, or -1 with a message on stderr. */
+int c_cart(const char *path, Buf *cart);                /* The same, packed as a cart. */
 int cmd_image(int argc, char **argv);
 int cmd_console(const char *script);                    /* A NULL script means that commands are read from stdin. */
 #endif

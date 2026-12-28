@@ -17,7 +17,9 @@ sh ../emulators/chip8/build.sh build/chip8/chip8.wasm
 sh ../emulators/chip8/pack.sh "$KIT/build/chip8.t9"
 PY="$PY" sh tools/instruments.sh "$KIT/build/instruments.t9"
 "$PY" "$KIT/gen_targets.py" "$KIT/build/targets_data.c" "$KIT/build/instruments.t9" chip8="$KIT/build/chip8.t9"
-"$PY" "$KIT/gen_docs.py" "$KIT/build/docs_data.c" ../ai/ai.md ../ai/ai-advanced.md ../ai/polish-checklist.md ../ai/skill/make-tiny9-game/SKILL.md
+"$PY" "$KIT/gen_docs.py" "$KIT/build/docs_data.c" ../ai/ai.md ../ai/ai-advanced.md ../ai/polish-checklist.md ../ai/skill/make-tiny9-game/SKILL.md \
+    ../ai/prompts/short.md ../ai/prompts/critique.md ../ai/prompts/art.md ../ai/prompts/genres.md ../ai/prompts/demake.md ../ai/prompts/advanced-graphics.md ../docs/api.md include/tc_api.h
+"$PY" "$KIT/gen_examples.py" "$KIT/build/examples_data.c"
 targets="${*:-linux-x86_64 linux-aarch64 macos-aarch64 macos-x86_64 windows-x86_64}"
 for t in $targets; do
     case $t in
@@ -30,7 +32,7 @@ for t in $targets; do
     esac
     CC="$PY -m ziglang cc -target $zt -ffp-contract=off"      # Without -ffp-contract=off, ARM fuses multiply and add, and the last bits differ from those of the web page and a board.
     objs="$(third_party_objs "$KIT/build/obj-$t" -O2) $(run_objs "$KIT/build/obj-$t-run" "-O2 -Wall -Wextra" -O2 -D_FORTIFY_SOURCE=0) $(launch_objs "$KIT/build/obj-$t-run" "-O2 -Wall -Wextra" -O2 -D_FORTIFY_SOURCE=0)"
-    $CC -std=c11 -O2 -Wall -Wextra -D_POSIX_C_SOURCE=200809L -D_FORTIFY_SOURCE=0 -DTC_ARENA_HOST=1 -DTC_SCREEN_HOST=1 -DTC_LEASE_HOST=1 $LUA_FLAGS -Icore -I"$KIT/src" $SRC $KSRC "$KIT/build/docs_data.c" "$KIT/build/targets_data.c" $objs -s -lm -o "$KIT/dist/tiny9-$t$ext"
+    $CC -std=c11 -O2 -Wall -Wextra -D_POSIX_C_SOURCE=200809L -D_FORTIFY_SOURCE=0 -DTC_ARENA_HOST=1 -DTC_SCREEN_HOST=1 -DTC_LEASE_HOST=1 $LUA_FLAGS -Icore -I"$KIT/src" $SRC $KSRC "$KIT/build/docs_data.c" "$KIT/build/targets_data.c" "$KIT/build/examples_data.c" $objs -s -lm -o "$KIT/dist/tiny9-$t$ext"
     rm -f "$KIT/dist/tiny9-$t.pdb" "$KIT/dist/tiny9-$t.lib"
     echo "built dist/tiny9-$t$ext ($(wc -c < "$KIT/dist/tiny9-$t$ext") bytes)"
 done

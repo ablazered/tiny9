@@ -8,7 +8,7 @@
 #include "board_json.h"
 enum { TC_KIT_SONGS = 32 };
 
-#define TINYK_VERSION "1.0"      /* the release: cli/wheels.py takes it from here, and the release workflow compares it with the tag */
+#define TINYK_VERSION "1.0.1"      /* the release: cli/wheels.py takes it from here, and the release workflow compares it with the tag */
 
 typedef struct { uint8_t *p; size_t n, cap; } Buf;
 void buf_put(Buf *b, const void *d, size_t n);
@@ -35,6 +35,7 @@ void gif_frame(Gif *g, const Frame *f);                                  /* A fr
 int gif_close(Gif *g);
 
 int cart_build(const char *src, size_t n, const Buf *blobs, const char *id, const char *name, const Buf *cover, int min_engine, Buf *out, char *err, size_t errn);   /* blobs: NULL or a blobs_body() body. cover: NULL or a cover_record() record. min_engine is raised to the version the program needs. */
+int cart_build_wasm(const Buf *wasm, const Buf *meta, const char *id, const char *name, const Buf *cover, int min_engine, Buf *out, char *err, size_t errn);   /* meta: `-- key: value` lines with the help and the screen. The cart is marked as compiled (docs/cart.md). */
 int cart_build_file(const uint8_t *file, size_t n, const char *target, const char *name, const char *ext, const Buf *cover, Buf *out, char *err, size_t errn);   /* Builds a data cart for `target` from a user file (docs/cart.md, "User files"). */
 void src_identity(const char *src, size_t n, char *id, size_t idn, char *name, size_t namen);
 void base64url(const uint8_t *d, size_t n, Buf *out);

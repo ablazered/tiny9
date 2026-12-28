@@ -74,10 +74,12 @@ A C game is compiled to WebAssembly, and the commented [`examples/c-example/main
 The engine functions are declared in [`engine/include/tc_api.h`](../engine/include/tc_api.h), and there is no libc.
 
 ```sh
-sh engine/tools/build_wasm_prog.sh examples/c-example/main.c game.wasm    # from the repository root, after ./t9 build
-tiny9 check game.wasm
-python3 engine/tools/pack.py --type wasm --id mygame --name "My game" game.wasm mygame.t9
+pip install tiny9 ziglang
+tiny9 check game.c --out out/
+tiny9 pack game.c --out dist/
 ```
+
+With `tiny9` you can use `game.c` wherever you use `game.lua`. The title and the help are taken from `// name:`, `// id:`, `// how:` and `// controls:` lines at the top of the file.
 
 A module can be up to 512 KB, and its memory while running is limited by the board's Lua heap size, which is set in the board file.
 

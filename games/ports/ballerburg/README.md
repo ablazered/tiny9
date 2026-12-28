@@ -1,6 +1,6 @@
 # Ballerburg
 
-A port of Ballerburg (Eckhard Kruse, Atari ST, 1987, the version of 1989). Two castles stand on both sides of a mountain. Take turns, set the angle and the powder of a gun, watch the wind, and hit the enemy King. Play against one of the seven computer players of the original or against a second person with the same buttons.
+A port of Ballerburg (Eckhard Kruse, Atari ST, 1987, the version of 1989), a cult classic in Germany. Two castles stand on both sides of a mountain. Take turns, set the angle and the powder of a gun, watch the wind, and hit the enemy King. Play against one of the seven computer players of the original or against a second person with the same buttons.
 
 ## How to play
 
@@ -39,4 +39,4 @@ With `sh pack.sh` you join the files in `src/` and pack the cart. Run the tests 
 
 ## Rights
 
-The original is by Eckhard Kruse (https://www.eckhardkruse.net/atari_st/baller.html), who released it as public domain and offers its source code on that page. His exact words, those of the program's information window included, are in [LICENSE](LICENSE). The castles, the rules, the prices, the computer players, the words of the King and the victory music come from his source code and data. The code, the pictures and the sound effects of this port are new and are under the MIT license of the repository.
+The original is by [Eckhard Kruse](https://www.eckhardkruse.net), who released it as public domain and offers its source code on [its page](https://www.eckhardkruse.net/atari_st/baller.html). This port is shared with his permission. His exact words, those of the program's information window included, are in [LICENSE](LICENSE). The castles, the rules, the prices, the computer players, the words of the King and the victory music come from his source code and data. The code, the pictures and the sound effects of this port are new and are under the MIT license of the repository.

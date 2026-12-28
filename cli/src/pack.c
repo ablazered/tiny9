@@ -101,7 +101,7 @@ static void make_head(Buf *h, int type, const char *target, int min_engine, int 
     size_t nl = strlen(name), tl = strlen(target), il = strlen(id), hl = 24 + 3 + nl + tl + il + tlv->n;
     h->n = 0;
     buf_put(h, "TCRT", 4);
-    uint8_t fx[8] = {TC_CART_FORMAT_VERSION, (uint8_t)type, (uint8_t)flags, 0, (uint8_t)min_engine, (uint8_t)(min_engine >> 8), (uint8_t)hl, (uint8_t)(hl >> 8)};
+    uint8_t fx[8] = {TC_CART_FORMAT_VERSION, (uint8_t)type, (uint8_t)flags, type == TC_CART_WASM ? TC_CART_XFLAG_COMPILED : 0, (uint8_t)min_engine, (uint8_t)(min_engine >> 8), (uint8_t)hl, (uint8_t)(hl >> 8)};
     buf_put(h, fx, 8); put32(h, (uint32_t)bl); put32(h, (uint32_t)n); put32(h, crc);
     uint8_t l = (uint8_t)nl; buf_put(h, &l, 1); buf_put(h, name, nl);
     l = (uint8_t)tl; buf_put(h, &l, 1); buf_put(h, target, tl);
@@ -194,6 +194,17 @@ int cart_build(const char *src, size_t n, const Buf *blobs, const char *id, cons
     if (need > min_engine) min_engine = need;
     if (min_engine < 1) min_engine = 1;
     int e = cart_finish(2, "", min_engine, blobs ? 2 : 0, raw, rn, name, id, &tlv, out, err, errn);
+    buf_free(&tlv);
+    return e;
+}
+int cart_build_wasm(const Buf *wasm, const Buf *meta, const char *id, const char *name, const Buf *cover, int min_engine, Buf *out, char *err, size_t errn) {
+    Buf tlv = {0};
+    const char *bad = help_records((const char *)meta->p, meta->n, &tlv);
+    if (bad) { snprintf(err, errn, "%s", bad); buf_free(&tlv); return 1; }
+    if (cover) buf_put(&tlv, cover->p, cover->n);
+    int need = engine_need_wasm(wasm->p, wasm->n);
+    if (need > min_engine) min_engine = need;
+    int e = cart_finish(TC_CART_WASM, "", min_engine < 1 ? 1 : min_engine, 0, wasm->p, wasm->n, name, id, &tlv, out, err, errn);
     buf_free(&tlv);
     return e;
 }

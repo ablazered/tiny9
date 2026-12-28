@@ -5,7 +5,7 @@ const TCIdeas = (() => {
   // The turn that brings a side of the die to the front, 1 to 6.
   const SIDES = [[0, 0], [-90, 0], [0, -90], [0, 90], [90, 0], [0, 180]], ROLL_MS = 800, SWAP_MS = 260;
   const $ = id => document.getElementById(id), pick = list => list[Math.floor(Math.random() * list.length)];
-  let idea = {}, url = "", turnX = 0, turnY = 0, side = 0;
+  let idea = {}, url = "", graphics = "", turnX = 0, turnY = 0, side = 0;
 
   function invent() {
     const rest = SLOTS.filter(s => s.slot !== ALWAYS), next = { [ALWAYS]: pick(SLOTS.find(s => s.slot === ALWAYS).items) };
@@ -22,7 +22,7 @@ const TCIdeas = (() => {
     if (ru) return `Сделай для Tiny9 ${format ?? "игру"}, где ${part("character") ?? "персонаж"}${setting ? " " + setting : ""} ${part("activity")}.` + (extra.length ? ` Попробуй добавить ${extra.join(", а ещё ")}.` : "");
     return `Make ${format ?? "a game"} for Tiny9${setting ? " set " + setting : ""} where ${part("character") ?? "the player"} ${part("activity")}.` + (extra.length ? ` Try adding ${extra.join(", along with ")}.` : "");
   }
-  const prompt = () => TCI18n.t("ai.prompt", url, sentence());
+  const prompt = () => TCI18n.t("ai.prompt", url, sentence()) + ($("ai-graphics").checked ? "\n\n" + TCI18n.t("ai.graphics.prompt", graphics) : "");
 
   function roll() {
     side = (side + 1 + Math.floor(Math.random() * 5)) % 6;       // never the same side twice
@@ -37,10 +37,11 @@ const TCIdeas = (() => {
   }
 
   function bind(skill) {
-    url = skill;
+    url = skill; graphics = new URL("../../prompts/advanced-graphics.md", skill).href;
     invent();
     TCI18n.text($("ai-prompt"), prompt);
     $("ai-roll").addEventListener("click", roll);
+    $("ai-graphics").addEventListener("change", () => TCI18n.text($("ai-prompt"), prompt));
   }
   return { bind, prompt };
 })();

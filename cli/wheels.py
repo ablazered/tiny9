@@ -19,7 +19,10 @@ The command-line tool of [Tiny9](https://github.com/ablazered/tiny9), a free 1-b
 pip install tiny9
 tiny9 check game.lua --out out/
 tiny9 docs ai
+tiny9 examples
 ```
+
+Games are written in Lua or in C. For C, install the compiler too: `pip install tiny9 ziglang`.
 
 [Making a game with AI](https://github.com/ablazered/tiny9/blob/main/ai/README.md) and [the documentation](https://github.com/ablazered/tiny9/blob/main/docs/README.md) are in the repository.
 """
@@ -31,7 +34,7 @@ def wheel(version: str, system: str, tool: Path, out: Path) -> Path:
     files = {
         f"tiny9-{version}.data/scripts/tiny9{tool.suffix}": tool.read_bytes(),
         f"{info}/METADATA": ("Metadata-Version: 2.1\nName: tiny9\n" f"Version: {version}\n" "Summary: Run, check and pack games for Tiny9, a 1-bit game engine for ESP32 boards and the browser\n"
-                             "License: MIT\nProject-URL: Homepage, https://ablazered.github.io/tiny9/\nProject-URL: Source, https://github.com/ablazered/tiny9\n"
+                             "License: MIT\nProvides-Extra: c\nRequires-Dist: ziglang; extra == \"c\"\nProject-URL: Homepage, https://ablazered.github.io/tiny9/\nProject-URL: Source, https://github.com/ablazered/tiny9\n"
                              "Requires-Python: >=3.8\nDescription-Content-Type: text/markdown\n\n" + README).encode(),
         f"{info}/WHEEL": f"Wheel-Version: 1.0\nGenerator: tiny9 cli/wheels.py\nRoot-Is-Purelib: false\n{platforms}".encode(),
         f"{info}/licenses/LICENSE": (ROOT / "LICENSE").read_bytes(),

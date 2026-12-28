@@ -8,7 +8,7 @@
  *   4. pcm_push: raw samples into the mixer, used once, for the click of the mode switch (an emulator calls it every frame).
  * No libc: numbers are written by hand (tc_api.h has print, not printf). The header texts of a Lua game are flags of pack.py here.
  * Build: sh examples/c-example/build.sh   Pack with a sample file: sh examples/c-example/pack.sh */
-#include "../../engine/include/tc_api.h"
+#include "tc_api.h"
 
 enum { BUF_MAX = 4096, CH = 10, CW = 6, COLS_MAX = 78 };   /* font 0: a cell of 6 x 10 pixels */
 

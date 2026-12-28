@@ -11,18 +11,27 @@ You write ONE Lua 5.4 file for the Tiny9 console. The engine is the real one; `t
 
 ## In a chat, without a shell
 If you can open links but cannot run commands at all, do only this (a chat with a container goes on with "Setup"):
-1. Open and read https://raw.githubusercontent.com/ablazered/tiny9/main/ai/ai.md (the API) and https://raw.githubusercontent.com/ablazered/tiny9/main/ai/prompts/short.md (how to make the game good). If a page comes back cut off, open the rest of it. If you cannot open them, say so and ask the user to paste them: do not write the game from memory.
+1. Open and read https://raw.githubusercontent.com/ablazered/tiny9/main/ai/ai.md (the API) and https://raw.githubusercontent.com/ablazered/tiny9/main/ai/prompts/short.md (how to make the game good). For more than flat shapes and sprites there is https://raw.githubusercontent.com/ablazered/tiny9/main/ai/prompts/advanced-graphics.md (3D, light, landscapes, reflections, techniques, and finished games of the repository as examples of working code). If a page comes back cut off, open the rest of it. If you cannot open them, say so and ask the user to paste them: do not write the game from memory.
 2. Write the whole game, with its texts in the language of the request, and answer with ONE Lua code block that has the complete file.
 3. Tell the user to paste it into https://ablazered.github.io/tiny9/ and press "Run", and to send you the text from "Copy the report for the AI" if the page finds problems. Answer a report with the whole fixed file.
 Skip the rest of this document.
 
 ## In a chat with a container
-Work as described below, with the CLI. The user does not see your container, so end your answer with ONE Lua code block that has the complete file, and tell the user to paste it into https://ablazered.github.io/tiny9/ and press "Run".
+Work as described below, with the CLI. The user does not see your container, so end your answer with ONE Lua code block that has the complete file, and tell the user to paste it into https://ablazered.github.io/tiny9/ and press "Run". A game in C is given as the `.t9` file from `tiny9 pack`: the user opens it there with "Choose a file".
 
 ## Setup (once)
-- The CLI is `tiny9`, one executable file. Check for it: `tiny9 --version`. If it is missing, run `pip install tiny9`: this also works in the ChatGPT container, which cannot reach GitHub. Without pip, download it yourself from https://github.com/ablazered/tiny9/releases/latest/download/ + `tiny9-linux-x86_64`, `tiny9-linux-aarch64`, `tiny9-macos-aarch64`, `tiny9-macos-x86_64` or `tiny9-windows-x86_64.exe`, make it executable and call it by its path. In a clone of the repository `./t9 build` builds it into `cli/dist/`. Without a shell, use the console page with `?debug=1` instead (step 4).
+- The CLI is `tiny9`, one executable file. Check for it: `tiny9 --version`. If it is missing, run `pip install tiny9`. Without pip, download it yourself from https://github.com/ablazered/tiny9/releases/latest/download/ + `tiny9-linux-x86_64`, `tiny9-linux-aarch64`, `tiny9-macos-aarch64`, `tiny9-macos-x86_64` or `tiny9-windows-x86_64.exe`, make it executable and call it by its path. In a clone of the repository `./t9 build` builds it into `cli/dist/`. Without a shell, use the console page with `?debug=1` instead (step 4).
+- Everything you need is in the tool, without a clone and without access to GitHub: the documents are printed with `tiny9 docs NAME`, the source of finished games is written into a folder with `tiny9 examples NAME`. The names below (`ai.md`, `ai/prompts/short.md`) are the names of these files in the repository.
 - Read the API once: `tiny9 docs ai` (the same text is ai.md). Advanced (sheets, maps, `life()`, `astar()`): `tiny9 docs advanced`. Hard facts: 400x240 screen, 1 bit per pixel, 10 buttons (use d-pad + A/B), 30 fps `_update()`/`_draw()`, no mouse, no files, per-frame budget about 25 to 40 thousand Lua instructions (more in a game with a small Lua heap).
-- Read `ai/prompts/short.md` (next to ai.md in the engine repository, about 4,000 tokens): it is the default for every model. Open the other files only when needed: `critique.md` (exact commands, the rubric and the critic prompt: read it before round 1), `art.md` when the art looks flat (helpers and 18 recipes), `genres.md` for the numbers of the genre. These files are in the folder `ai/prompts/` of the Tiny9 repository and not in `tiny9 docs`. Without a clone, download them: https://raw.githubusercontent.com/ablazered/tiny9/main/ai/prompts/short.md, and `critique.md`, `art.md` and `genres.md` at the same address.
+- Read `tiny9 docs short` (`ai/prompts/short.md`, about 4,000 tokens): it is the default for every model. Open the others when you need them:
+  - `tiny9 docs critique`: exact commands, the rubric and the critic prompt. Read it before round 1.
+  - `tiny9 docs art`: helpers and 18 recipes, when the art looks flat.
+  - `tiny9 docs genres`: the numbers of the genre.
+  - `tiny9 docs demake`: to recreate a known game closely.
+  - `tiny9 docs graphics` (`ai/prompts/advanced-graphics.md`): 3D, light, landscapes, reflections, techniques, and games in C for speed.
+  - `tiny9 docs api`: the reference of every function.
+- `tiny9 examples` prints the list of finished, working games and examples whose source you can read, `tiny9 examples gnomon --out ref/` writes one of them.
+- A `tiny9` older than 1.0.1 does not have all of this: update it with `pip install -U tiny9`, or read the documents at https://raw.githubusercontent.com/ablazered/tiny9/main/ai/prompts/short.md and next to it.
 
 ## The loop (not optional)
 1. **Write** the whole game to `game.lua`, with its texts in the language of the request. Start with `-- name: Title`, `-- id: short-id`, `-- how:` (one short item per line, at most 6 words each) and `-- controls: A=jump left/right=move`; then the concept lines of `ai/prompts/short.md` (`-- hook:`, `-- design:`). The console draws the "How to play" screen from `how` and `controls`, so the instructions go there, complete and true for every button the game reads; the game draws no help screen and no list of buttons. Start from the minimal game in ai.md section 2, not from a blank file.

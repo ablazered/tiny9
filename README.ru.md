@@ -105,10 +105,11 @@ Tiny9 - маленький движок, устроенный так, чтобы
 
 ## Отдельное спасибо
 
-- [Вадиму Башурову](https://bashurov.net), автору DOS-игры «Поле чудес» 1993 года. [Порт](games/ports/pole-chudes/) выложен с его благословения
+- [Вадиму Башурову](https://bashurov.net), автору DOS-игры «Поле чудес», в которую в девяностых играли по всему бывшему СССР. [Порт](games/ports/pole-chudes/) выложен с его благословения
 - [Денису Ширяеву](https://shir-man.com), чей [pole-chudes-2](https://github.com/DenisSergeevitch/pole-chudes-2) вдохновил меня на этот порт
+- [Экхарду Крузе](https://www.eckhardkruse.net), автору [Ballerburg](https://www.eckhardkruse.net/atari_st/baller.html) (1987), культовой в Германии игры для Atari ST. Он любезно разрешил выложить здесь её [порт](games/ports/ballerburg/)
 - Джозефу Уайту, создателю [PICO-8](https://www.lexaloffle.com/pico-8.php)
-- [Экхарду Крузе](https://www.eckhardkruse.net/atari_st/baller.html) (Ballerburg) и [Мирославу Немечеку](https://www.breatharian.eu/sw/vlak/index.html) (Vlak) за разрешение распространять и портировать их игры
+- [Мирославу Немечеку](https://www.breatharian.eu/sw/vlak/index.html), автору Vlak, который разрешает делиться своими играми и портировать их
 - Всем, чей код попал в обучающие данные
 
 Авторы остальных игр, эмуляторов, шрифтов и библиотек перечислены в [THIRD-PARTY.md](THIRD-PARTY.md).

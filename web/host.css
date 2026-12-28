@@ -133,6 +133,10 @@ body.keys .k { display: block; }
 .icon .done, .icon.ok .copy { display: none; } .icon.ok .done { display: inline; }
 #game-clear { position: relative; height: 28px; margin: -3px 0; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--white); color: var(--ink); font-size: 12px; font-weight: 600; cursor: pointer; }
 #game-clear:hover, #game-clear:focus-visible { border-color: var(--ink-soft); }
+.roll { display: flex; align-items: center; gap: 14px; }
+.graphics { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; line-height: 1.3; cursor: pointer; }
+.graphics input { flex: none; width: 16px; height: 16px; margin: 0; accent-color: var(--ink); cursor: pointer; }
+.graphics small { display: block; font-size: 11px; color: var(--ink-soft); }
 #ai-prompt { min-height: calc(11 * 1.45em + 18px); margin: 0; padding: 8px 40px 8px 8px; background: var(--field); border: 1px solid var(--line); border-radius: 8px; font: 11px/1.45 var(--label); white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
 #add .row > .hint { flex-basis: 100%; }
 @media (pointer: coarse) { #add .row > .hint:has(span) { flex-basis: auto; margin-left: auto; } #add .hint span { display: none; } }       /* a file is not dropped with a finger */

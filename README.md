@@ -103,10 +103,11 @@ Naturally, I had it write the engine as well. I decided what the engine should d
 
 ## Special thanks
 
-- [Vadim Bashurov](https://bashurov.net), who made the 1993 DOS game "Поле чудес" (Russian Wheel of Fortune). The [port](games/ports/pole-chudes/) is here with his blessing
+- [Vadim Bashurov](https://bashurov.net), who made "Поле чудес" (Russian Wheel of Fortune), a 1993 DOS game played all over the former USSR. The [port](games/ports/pole-chudes/) is here with his blessing
 - [Denis Shiryaev](https://shir-man.com), whose [pole-chudes-2](https://github.com/DenisSergeevitch/pole-chudes-2) inspired that port
+- [Eckhard Kruse](https://www.eckhardkruse.net), who made [Ballerburg](https://www.eckhardkruse.net/atari_st/baller.html), a 1987 Atari ST game and a cult classic in Germany, and kindly let me share a [port](games/ports/ballerburg/) of it
 - Joseph White, who made [PICO-8](https://www.lexaloffle.com/pico-8.php)
-- [Eckhard Kruse](https://www.eckhardkruse.net/atari_st/baller.html) (Ballerburg) and [Miroslav Němeček](https://www.breatharian.eu/sw/vlak/index.html) (Vlak) for letting others share and port their games
+- [Miroslav Němeček](https://www.breatharian.eu/sw/vlak/index.html), who made Vlak and lets others share and port his games
 - Everyone whose code ended up in the training data
 
 The authors of the other games, emulators, fonts and libraries used here are credited in the [third-party notices](THIRD-PARTY.md).

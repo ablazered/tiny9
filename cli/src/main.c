@@ -24,12 +24,16 @@ static const char *USAGE =
     "  (check, run and gif also take a packed game instead of game.lua: a .t9 cartridge of any kind (Lua with blobs and parts, WASM, or a data cart such as a CHIP-8 ROM) or a .wasm module;\n"
     "   a data cart runs inside its program: the built-in CHIP-8 one, or --target FILE.t9; the report is the same for every kind)\n"
     "  tiny9 image IN.png|IN.jpg [options] -o NAME.sheet   a picture into a 1-bit sheet blob for sheet()/data() (`tiny9 image --help`)\n"
-    "  tiny9 docs [ai|advanced|checklist|input|skill]      the documents an agent needs (ai.md, ai-advanced.md, polish checklist, input format)\n\n"
+    "  tiny9 docs [NAME]                                   the documents an agent needs: ai (default), advanced, api (every function), graphics (3D, light, C), short (game design), critique, art, genres, demake,\n"
+    "                                                     checklist, input (the input format), skill, c (the header tc_api.h of the games in C)\n"
+    "  tiny9 examples [NAME|all] [--out DIR]               source code of finished games and examples: the list, or the files of one of them\n"
+    "  (check, run, gif and pack also take a game in C: game.c is compiled first, which needs `pip install ziglang`; `// name:`, `// id:`, `// how:`, `// controls:` lines at its top)\n\n"
     "  tiny9 boards                                        the boards of the catalog (display, chip and how far its speed numbers are measured, memory limits)\n"
     "boards: --board ID (default esp32s3-ls027b7dh01-400x240, 400x240) or --board FILE[:ID], a board JSON (`python3 boards/tools/board_gen.py --variants boards/mine.json > mine.json`). --seed N changes the game's own rnd seed (default fixed).\n"
     "Exit code: 0 pass / ok, 1 the game has problems (check) or the file cannot be loaded (pack), 2 usage error.\n\n";
 
 int load_game(const char *path, Buf *src) {
+    if (is_c_file(path)) return c_cart(path, src);
     if (file_read(path, src)) { fprintf(stderr, "tiny9: cannot read %s\n", path); return -1; }
     return 0;
 }
@@ -75,11 +79,13 @@ static int use_board(Opts *o) {
     return 0;
 }
 int main(int argc, char **argv) {
+    cli_self = argv[0];
     if (argc < 2) return cmd_console(NULL);
     if (!strcmp(argv[1], "-c")) { if (argc != 3) { fputs("tiny9: -c needs one argument: the commands\n", stderr); return 2; } return cmd_console(argv[2]); }
     if (!strcmp(argv[1], "--help") || !strcmp(argv[1], "-h") || !strcmp(argv[1], "help")) { fputs(USAGE, stdout); return 0; }
     if (!strcmp(argv[1], "--version") || !strcmp(argv[1], "version")) { puts("tiny9 " TINYK_VERSION); return 0; }
     const char *cmd = argv[1];
+    if (!strcmp(cmd, "examples")) return cmd_examples(argc - 2, argv + 2);
     if (!strcmp(cmd, "docs")) return cmd_docs(argc > 2 ? argv[2] : "ai");
     if (!strcmp(cmd, "image")) return cmd_image(argc - 2, argv + 2);
     if (!strcmp(cmd, "boards")) { board_list(print_line, NULL); return 0; }
