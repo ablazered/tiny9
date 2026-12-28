@@ -1,13 +1,14 @@
 <p align="center"><img src="docs/img/logo.png" width="400" alt="Tiny9"></p>
 
+<p align="center"><sub><a href="README.ru.md">Русская версия</a></sub></p>
+
 <p align="center"><b>A free, open-source 1-bit game engine that runs on ESP32 boards and in your browser.</b></p>
 
 <p align="center">
 <a href="https://ablazered.github.io/tiny9/">Play</a> ·
 <a href="ai/README.md">Make a game</a> ·
 <a href="docs/README.md">Docs</a> ·
-<a href="https://github.com/ablazered/tiny9/releases">Releases</a> ·
-<a href="README.ru.md">Русский</a>
+<a href="https://github.com/ablazered/tiny9/releases">Releases</a>
 </p>
 
 <p align="center">
