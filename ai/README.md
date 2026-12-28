@@ -12,6 +12,18 @@ and make me a Tiny9 game: you are a cat, and you have to knock everything off th
 
 If your chatbot cannot open links, paste the [API guide](ai.md) and the [short game-design guide](prompts/short.md) into the chat yourself, with your request before and after them.
 
+## Advanced graphics
+
+For 3D, light and big scenes, tick "Advanced graphics" next to the idea generator on the [page](https://ablazered.github.io/tiny9/), or add this to your prompt:
+
+```
+Make the graphics advanced: use everything the engine can do that fits this game. What it can do and where it is described: https://raw.githubusercontent.com/ablazered/tiny9/main/ai/prompts/advanced-graphics.md
+
+Do not simplify and do not stop at a minimal version.
+```
+
+It usually takes 3-5 times more time and tokens.
+
 ## A second opinion
 
 Ask a second model in a new chat to look at the screenshots: you will get a longer list of problems than from the first one.
@@ -51,10 +63,10 @@ For an agent with only a browser, open the page with `?debug=1`. In the console 
 
 | Guide | When |
 |---|---|
+| [Advanced graphics](prompts/advanced-graphics.md) | For 3D, light, landscapes, reflections and fog, and for games in C. Finished games are listed there as examples |
 | [Critique and fixes](prompts/critique.md) | The review loop and the critic prompt. Give it to an agent before its first round |
 | [Genres](prompts/genres.md) | Timings for platformers, shooters, puzzles, card games, racing and RPGs |
 | [Drawing](prompts/art.md) | When the graphics look flat |
-| [3D, light and big scenes](prompts/advanced-graphics.md) | For 3D, night, reflections and fog, with a list of games to read as examples |
 | [Demakes](prompts/demake.md) | To recreate a known game closely, with an agent that has tools |
 | [Advanced API](ai-advanced.md) | Sheets, maps, columns and music in more depth |
 | [Polish checklist](polish-checklist.md) | A last pass over a finished game |

@@ -96,6 +96,10 @@ cd tiny9 && ./t9 build
 
 Then open `web/dist/index.html` in a browser. The `tiny9` command-line tool is in `cli/dist/`. To build the firmware, see [Build it yourself](docs/device.md#build-it-yourself).
 
+## Trailer
+
+https://github.com/user-attachments/assets/3145a66d-d38e-4ba3-8cf1-90fa6bc2ac30
+
 ## Sloppify!
 
 Tiny9 is a tiny game engine designed around the way language models write code - and an LLM is, as they say, just a glorified T9. Hence the name.
